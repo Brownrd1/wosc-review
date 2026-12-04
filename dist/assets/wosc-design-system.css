@@ -171,7 +171,7 @@ html body.ds .brand-intro::before,html body.ds .brand-close::before{content:none
 html body.ds .brand-intro>*,html body.ds .brand-close>*{background:none!important;box-shadow:none!important}
 html body.ds .brand-intro .intro-statement,html body.ds .brand-close h2{padding:0!important}
 html body.ds .brand-intro p:not(.intro-statement):not(.brand-kicker){padding:0!important}
-html body.ds :is(.blend-collection,.shop-intro,.product-editorial.tint,main.planning-page){
+html body.ds :is(.shop-intro,.product-editorial.tint,main.planning-page){
  background-color:#FAF6EE!important;background-image:url(wosc-wave-foam.svg)!important;background-size:56px 28px!important;background-repeat:repeat!important}
 /* ---- Indigo pair: deep indigo is the brand colour (text, bands, footer); WOSC's original #2A2D5A is a supporting tone ---- */
 :root{--ds-indigo:#1D1F52;--ds-indigo-deep:#14163D;--ds-indigo-soft:#2A2D5A;--ds-ink:#181A44}
@@ -217,3 +217,4 @@ html body.ds .wosc-footer::before{content:none!important;display:none!important}
 
 /* intro statement is a <p>, so it was picking up body-copy colour; make it a full-strength heading */
 html body.ds.ds.ds .brand-intro .intro-statement{color:var(--ds-indigo)!important;opacity:1!important;font-weight:800!important}
+html body.ds.ds .blend-collection{background-image:none!important;background-color:var(--ds-cream)!important}
