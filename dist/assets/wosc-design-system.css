@@ -3,13 +3,13 @@
  --ds-indigo:#2A2D5A; --ds-indigo-deep:#1E2147; --ds-cream:#FAF6EE; --ds-cream-2:#F3EDE0;
  --ds-white:#fff; --ds-cherry:#80131E; --ds-green:#4A7C59; --ds-ink:#23254A; --ds-line:rgba(42,45,90,.16);
  --ds-sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
- --ds-script:"Monotype Corsiva","Apple Chancery","Cormorant Garamond",Georgia,serif;
+ --ds-script:"Alex Brush","Monotype Corsiva","Apple Chancery","Cormorant Garamond",Georgia,serif;
 }
 html body.ds{background:var(--ds-cream);color:var(--ds-ink);font-family:var(--ds-sans)}
 html body.ds h1,html body.ds h2,html body.ds h3,html body.ds h4{font-family:var(--ds-sans);font-weight:800;letter-spacing:-.02em;color:var(--ds-indigo)}
 html body.ds p,html body.ds li,html body.ds a,html body.ds span,html body.ds b,html body.ds strong,html body.ds summary{font-family:var(--ds-sans)}
 html body.ds em,html body.ds .script{font-family:var(--ds-script);font-style:italic;font-weight:600;color:var(--ds-cherry);letter-spacing:0}
-html body.ds .script{font-size:1.18em}
+
 html body.ds h1 .script,html body.ds h2 .script{font-weight:600}
 /* kickers: small, tracked, indigo; cherry only on the dot */
 html body.ds .brand-kicker,html body.ds .footer-kicker,html body.ds .route-number{font:700 11px/1.4 var(--ds-sans);letter-spacing:.16em;color:var(--ds-cherry);text-transform:uppercase}
@@ -128,3 +128,4 @@ html body.ds button[data-pack][aria-pressed="true"] *{color:#fff!important}
 html body.ds .site .header-title,html body.ds .header-logo .header-title{font-family:var(--ds-sans)!important}
 html body.ds.ds.ds :is(h1,h2,h3,h4){color:var(--ds-indigo)!important}
 html body.ds.ds.ds :is(.wosc-footer,.wholesale-band) :is(h1,h2,h3,h4),html body.ds.ds.ds .service-cards a:nth-child(2) h3{color:#fff!important}
+html body.ds .script{font-style:normal!important;font-weight:400!important;font-size:1.3em;line-height:1}
