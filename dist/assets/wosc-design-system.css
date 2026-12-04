@@ -204,3 +204,10 @@ html body.ds.ds.ds .brand-intro .intro-statement,html body.ds.ds.ds .brand-close
 }
 /* script accent must not push its line apart */
 html body.ds .script{line-height:0!important;vertical-align:baseline}
+/* ---- Boxed cards that had a border but no inner spacing ---- */
+html body.ds .launch-teaser,html body.ds .machine-routes article{padding:32px 36px 34px!important;border:1px solid var(--ds-line)!important;border-top:3px solid var(--ds-indigo)!important;border-radius:2px;background:#fff!important}
+html body.ds .launch-teaser{margin-top:36px}
+html body.ds .launch-teaser h3,html body.ds .machine-routes article h3{margin:10px 0 12px!important;font-size:clamp(22px,2vw,28px)!important;line-height:1.2!important}
+html body.ds .launch-teaser p:not(.brand-kicker),html body.ds .machine-routes article p{margin:0 0 20px!important;max-width:46ch}
+html body.ds .machine-routes{gap:18px!important}
+@media(max-width:640px){html body.ds .launch-teaser,html body.ds .machine-routes article{padding:24px 22px 26px!important}}
