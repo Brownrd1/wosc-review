@@ -426,3 +426,17 @@ html body.ds.ds.ds.ds .home-experience :is(.section-intro,.venue-opening){paddin
 html body.ds.ds.ds .site-footer.wosc-footer{padding-left:max(24px,calc((100% - 1296px) / 2))!important;padding-right:max(24px,calc((100% - 1296px) / 2))!important}
 /* Active filter pill: indigo in both shops */
 html body.ds.ds.ds.ds .category-bar .cat-btn.active{background:var(--ds-indigo)!important;border-color:var(--ds-indigo)!important;color:#fff!important}
+
+/* One review banner at the top of every page, in place of notes scattered through the pages */
+html body.ds .concept-banner{display:block!important;background:#EFE7D6!important;color:rgba(24,26,68,.78)!important;font-size:12.5px!important;line-height:1.45!important;text-align:center!important;padding:8px max(24px,calc((100% - 1296px) / 2))!important;border-bottom:1px solid rgba(24,26,68,.08)!important;font-weight:500!important;letter-spacing:0!important}
+html body.ds .concept-banner strong{font-weight:800!important;color:var(--ds-indigo)!important;letter-spacing:.06em;text-transform:uppercase;font-size:11px!important}
+html body.ds.ds.ds.ds .venue-opening .venue-cta{margin-top:18px!important}
+/* Home: showroom photo and strip span the content width; machine route cards reach the right edge */
+html body.ds.ds.ds.ds .home-experience :is(.venue-wide,.venue-editorial-footer){margin-left:0!important;margin-right:0!important;width:auto!important;max-width:none!important}
+html body.ds.ds.ds.ds .home-experience .machine-routes{padding-right:0!important}
+/* Home coffee cards: readable details */
+html body.ds.ds.ds.ds .home-experience .blend-origin{font-size:12.5px!important;letter-spacing:.02em!important}
+html body.ds.ds.ds.ds .home-experience .blend-flavour{font-size:15px!important;line-height:1.55!important}
+html body.ds.ds.ds.ds .home-experience .blend-bottom{font-size:13px!important}
+html body.ds.ds.ds.ds .home-experience .blend-body :is(small,span,dt,dd,label){font-size:12.5px!important}
+@media (max-width:760px){html body.ds.ds.ds.ds .home-experience .machine-routes{padding-left:0!important}}
