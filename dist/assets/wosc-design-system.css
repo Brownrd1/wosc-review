@@ -220,6 +220,12 @@ html body.ds.ds.ds .brand-intro .intro-statement{color:var(--ds-indigo)!importan
 html body.ds.ds .blend-collection{background-image:none!important;background-color:var(--ds-cream)!important}
 /* ===== Commercial pages (machines, wholesale, café launch, equipment services): deep indigo hero, solid, no texture ===== */
 html body.ds.commercial :is(section.hero,section.machine-hero){background:var(--ds-indigo)!important;background-image:none!important;border:0!important}
+/* machine shop hero sits inside .wrap: paint the indigo full width without moving the text, and give it room */
+html body.ds.ds.commercial section.machine-hero{box-shadow:0 0 0 100vmax var(--ds-indigo)!important;clip-path:inset(0 -100vmax)!important;padding:72px 0 80px!important;margin-bottom:56px!important}
+html body.ds.ds.commercial section.machine-hero .intro-lead{max-width:62ch;margin-top:20px!important}
+html body.ds.ds.commercial section.machine-hero h1{margin:14px 0 0!important}
+@media(max-width:640px){html body.ds.ds.commercial section.machine-hero{padding:48px 0 56px!important;margin-bottom:36px!important}}
+html body.ds.ds .machine-compat-filter-box{border:1px solid rgba(29,31,82,.14)!important;border-top:3px solid var(--ds-indigo)!important;border-radius:10px!important;background:#fff!important;box-shadow:0 10px 30px -18px rgba(20,22,61,.35)!important}
 html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(h1,h2,h3,b,strong){color:#fff!important}
 html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(p,li,span:not(.script),.lead,.intro-lead,.intro,.note,.line){color:rgba(250,246,238,.86)!important}
 html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.kicker,.brand-kicker){color:var(--ds-cream)!important;opacity:.75}
