@@ -142,3 +142,21 @@ html body.ds .wosc-footer .footer-news a:hover{background:#fff!important;color:v
 /* legacy .section{padding:80px 0} was overriding .wrap's side padding on some pages */
 html body.ds .section.wrap{padding-left:24px;padding-right:24px}
 html body.ds .wosc-footer .footer-location{color:var(--ds-cream)!important;opacity:.8}
+/* ---- Cherry as the action colour (trial) ---- */
+:root{--ds-cherry-dark:#5E0E16}
+html body.ds.ds .cta:not(.secondary),
+html body.ds.ds .brand-hero .cta:not(.secondary),
+html body.ds.ds .header-account-nav a.header-cta-btn,
+html body.ds.ds .purchase-action{background:var(--ds-cherry)!important;border-color:var(--ds-cherry)!important;color:#fff!important}
+html body.ds.ds .cta:not(.secondary):hover,
+html body.ds.ds .brand-hero .cta:not(.secondary):hover,
+html body.ds.ds .header-account-nav a.header-cta-btn:hover,
+html body.ds.ds .purchase-action:hover{background:var(--ds-cherry-dark)!important;border-color:var(--ds-cherry-dark)!important;color:#fff!important}
+/* on the indigo wholesale band the primary stays cream so red does not clash */
+html body.ds.ds .wholesale-band a.cta:not(.secondary){background:var(--ds-cream)!important;border-color:var(--ds-cream)!important;color:var(--ds-indigo)!important}
+html body.ds.ds .wholesale-band a.cta:not(.secondary):hover{background:#fff!important;color:var(--ds-cherry)!important}
+/* product badges */
+html body.ds.ds .blend-image span,html body.ds.ds .card-badge{background:var(--ds-cherry)!important;color:#fff!important}
+/* header button stays indigo so red is reserved for page actions */
+html body.ds.ds .header-account-nav a.header-cta-btn{background:var(--ds-indigo)!important;border-color:var(--ds-indigo)!important;color:#fff!important}
+html body.ds.ds .header-account-nav a.header-cta-btn:hover{background:var(--ds-cherry)!important;border-color:var(--ds-cherry)!important}
