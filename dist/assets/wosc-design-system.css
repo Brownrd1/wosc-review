@@ -282,6 +282,17 @@ html body.ds .rent-own-info p{margin:12px 4px 0!important;font-size:14px!importa
 html body.ds .rent-own-placeholder{margin:10px 4px 0!important;font-size:12px!important;color:rgba(24,26,68,.55)!important;font-style:italic}
 @media(max-width:640px){html body.ds .rent-own{padding:12px}html body.ds .rent-own-terms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}html body.ds.ds .rent-term{padding:10px 4px!important;font-size:12.5px!important;text-align:center}html body.ds .rent-own-panel{padding:16px}}
 html body.ds .rent-own-placeholder[hidden],html body.ds .rent-own-info[hidden]{display:none!important}
+/* Our Roasts: two-column "Roastery Advantage" band stacks on small screens (it overflowed phones) */
+/* Dark (indigo) content boxes: light text. The site-wide heading and body colours are dark, so they must be undone inside these. */
+html body.ds.ds.ds.ds :is(.section-dark,.b2b-navy-band,section.callout,.roastery-advantage,tr[style*="#1D1F52"]) :is(h1,h2,h3,h4,h5,h6,th,b,strong){color:#fff!important}
+html body.ds.ds.ds.ds :is(.section-dark,.b2b-navy-band,section.callout,.roastery-advantage) :is(p,li,em,td,small,label){color:rgba(250,246,238,.86)!important}
+html body.ds.ds.ds.ds :is(.section-dark,.b2b-navy-band,section.callout,.roastery-advantage) :is(.kicker,.eyebrow,[class*="step"],p:first-child:is([class*="kicker"])){color:rgba(250,246,238,.72)!important}
+html body.ds.ds.ds.ds tr[style*="#1D1F52"]>th{background:transparent!important}
+/* plain italics in running text stay readable italics; the script font is only for .script accent words */
+html body.ds.ds.ds em:not(.script){font-family:inherit!important;font-weight:inherit!important;color:inherit!important;font-style:italic!important;letter-spacing:inherit}
+/* cherry does not sit on indigo: accents there are bold cream */
+html body.ds.ds.ds.ds :is(.section-dark,.b2b-navy-band,section.callout,.roastery-advantage) :is(.accent,.script){color:var(--ds-cream)!important}
+@media(max-width:760px){html body.ds .roastery-advantage{grid-template-columns:1fr!important;gap:24px!important}html body.ds .roastery-advantage>*{min-width:0}}
 /* hardware page: pointer to the café pantry in the coffee shop */
 html body.ds .pantry-pointer{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin:48px 0 8px;padding:32px 36px 34px;background:#fff;border:1px solid rgba(29,31,82,.14);border-top:3px solid var(--ds-indigo);border-radius:10px}
 html body.ds .pantry-pointer>div{flex:1 1 420px}
