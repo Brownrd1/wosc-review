@@ -8,7 +8,7 @@
     <span class="header-title">WOSC</span>
   </a>
   <nav class="header-main-nav" aria-label="Main navigation">
-    <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html" class="active" aria-current="page">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-membership.html">Membership</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
+    <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html" class="active" aria-current="page">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
   </nav>
   <div class="header-account-nav" aria-label="Account and cart">
     <a href="wosc-account-notes.html">My Account</a>
@@ -18,7 +18,7 @@
   <details class="header-mobile-menu">
     <summary><span class="menu-lines" aria-hidden="true"></span>Menu</summary>
     <nav aria-label="Mobile navigation">
-      <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html" class="active" aria-current="page">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-membership.html">Membership</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
+      <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html" class="active" aria-current="page">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
       <a href="wosc-account-notes.html" style="margin-top:8px; font-weight:bold;">My Account</a>
       <a href="wosc-basket-notes.html" style="font-weight:bold;">Cart</a>
       <a href="wosc-contact-notes.html" style="font-weight:bold; color:var(--copper);">Book Consultation ↗</a>
@@ -55,7 +55,6 @@
       <h3>Turnkey Café & B2B</h3>
       <a href="wosc-cafe-launch.html">Start a Café (Turnkey Launch)</a>
       <a href="wosc-learning.html">Café Launch eLearning (11 Modules)</a>
-      <a href="wosc-membership.html">Supplier Membership (5–10% Off)</a>
       <a href="wosc-business.html">Wholesale Coffee Supply</a>
       <a href="wosc-partner-events-notes.html">Venue Hire & Partner Events</a>
       <a href="wosc-events-notes.html">Coffee Events</a>
@@ -94,7 +93,6 @@ const crumb = $('#product-crumb');
 if (crumb) crumb.textContent = x.name;
 
 const isCommercial = x.price > 15000;
-const memberPrice = money(x.price * 0.90);
 
 // Find compatible accessories if this is a machine
 let compatibleCardsHtml = '';
@@ -123,10 +121,15 @@ if (x.supported_parts && x.supported_parts.length > 0) {
   </section>`;
 }
 
-// Rent-to-own: machines only. Amounts come from the rent-to-own provider, so they are NOT calculated here.
-// To show real figures, give the product a rent object, e.g. rent: { '60m': 2114.71, '12m': ..., '6m': ..., '6w': ... }
+// Rent-to-own: machines only.
+// EXAMPLE RATES for the concept, NOT WOSC's real rates. Each is a share of the cash price:
+//   6 weeks  = 4 payments of 25%
+//   6 months = 18.5% a month, 12 months = 9.8% a month, 60 months = 2.45% a month
+// When the provider's real figures arrive, give the product a rent object, e.g. rent: { '60m': 2114.71, '12m': ..., '6m': ..., '6w': ... }
+// and the example note disappears for that product.
+const RENT_EXAMPLE_RATES = { '6w': 0.25, '6m': 0.185, '12m': 0.098, '60m': 0.0245 };
 const rentTerms = [
-  { key: '6w', label: '6 weeks', unit: 'over 6 weeks' },
+  { key: '6w', label: '6 weeks', unit: '× 4 payments · over 6 weeks' },
   { key: '6m', label: '6 months', unit: 'per month · 6 months' },
   { key: '12m', label: '12 months', unit: 'per month · 12 months' },
   { key: '60m', label: '60 months', unit: 'per month · 60 months' }
@@ -152,7 +155,7 @@ if (x.category === 'machines') {
     <div class="rent-own-info" id="rent-own-info" hidden>
       <p>Spread the cost of ${x.name} over a fixed term instead of paying upfront. Terms, approval and the final amount are set by our rent-to-own partner.</p>
     </div>
-    <p class="rent-own-placeholder" id="rent-placeholder">Concept: monthly amounts will come from the rent-to-own provider.</p>
+    <p class="rent-own-placeholder" id="rent-placeholder">Example rates for the concept. Real amounts will come from WOSC's rent-to-own partner.</p>
   </div>`;
 }
 
@@ -179,9 +182,6 @@ $('#product-page').innerHTML = `
     ${partHostHtml}
     <div style="margin: 16px 0 20px;">
       <p class="product-price" id="selected-price">${money(x.price)}</p>
-      <p style="font-size:13.5px; color:#1a6b38; font-weight:600; margin-top:4px;">
-        ★ Supplier Member Price: ${memberPrice} <small style="color:#4A4D75; font-weight:normal;">(Save ${money(x.price * 0.10)} with Wholesale Tier)</small>
-      </p>
     </div>
     <div class="product-choices">
       <label>Configuration
@@ -214,7 +214,6 @@ $('#product-page').innerHTML = `
       <tr><th>Model Name</th><td>${x.name}</td></tr>
       <tr><th>Category</th><td>${x.category.toUpperCase()}</td></tr>
       <tr><th>Standard Price</th><td>${money(x.price)}</td></tr>
-      <tr><th>Wholesale Member Price</th><td>${memberPrice} (10% discount)</td></tr>
       <tr><th>Power & Water</th><td>Single / 3-Phase Compatible · Requires filtered potable water supply</td></tr>
       <tr><th>Warranty</th><td>12-Month Commercial Parts & Labour warranty in Cape Town</td></tr>
     </tbody>
@@ -223,12 +222,6 @@ $('#product-page').innerHTML = `
 
 ${compatibleCardsHtml}
 
-<section class="product-editorial tint">
-  <p class="brand-kicker">SUPPLIER MEMBERSHIP</p>
-  <h2>Save <span class="accent">10%</span> on Commercial Machinery</h2>
-  <p>Join the WOSC Café Supplier Membership program to save ${money(x.price * 0.10)} on this item, plus 10% on ongoing coffee bean orders, cups, and preventative maintenance.</p>
-  <a class="btn-card" style="display:inline-block; width:auto; padding:12px 24px;" href="wosc-membership.html">View Membership Details ↗</a>
-</section>
 `;
 
 $('#product-action').onclick = () => {
@@ -240,7 +233,7 @@ if ($('#rent-own')) {
   const rentMoney = n => 'R ' + n.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const showTerm = key => {
     const t = rentTerms.find(r => r.key === key);
-    const amount = x.rent && x.rent[key];
+    const amount = x.rent ? x.rent[key] : x.price * RENT_EXAMPLE_RATES[key];
     document.querySelectorAll('.rent-term').forEach(b => {
       const on = b.dataset.term === key;
       b.classList.toggle('is-active', on);
@@ -248,7 +241,7 @@ if ($('#rent-own')) {
     });
     $('#rent-amount').textContent = amount ? rentMoney(amount) : 'R —';
     $('#rent-unit').textContent = t.unit;
-    $('#rent-note').textContent = key === '6w' ? 'Short-term rental over 6 weeks.' : 'Predictable monthly rental over ' + t.label + '.';
+    $('#rent-note').textContent = key === '6w' ? 'Four payments, two weeks apart.' : 'Predictable monthly rental over ' + t.label + '.';
   };
   document.querySelectorAll('.rent-term').forEach(b => b.addEventListener('click', () => showTerm(b.dataset.term)));
   showTerm('60m');

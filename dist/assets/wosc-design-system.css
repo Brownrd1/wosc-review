@@ -282,6 +282,9 @@ html body.ds .rent-own-info p{margin:12px 4px 0!important;font-size:14px!importa
 html body.ds .rent-own-placeholder{margin:10px 4px 0!important;font-size:12px!important;color:rgba(24,26,68,.55)!important;font-style:italic}
 @media(max-width:640px){html body.ds .rent-own{padding:12px}html body.ds .rent-own-terms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}html body.ds.ds .rent-term{padding:10px 4px!important;font-size:12.5px!important;text-align:center}html body.ds .rent-own-panel{padding:16px}}
 html body.ds .rent-own-placeholder[hidden],html body.ds .rent-own-info[hidden]{display:none!important}
+html body.ds.ds .machine-card .price-rent{margin-top:6px!important;font-size:13px!important;line-height:1.4!important;color:rgba(24,26,68,.72)!important;font-weight:500!important}
+html body.ds.ds .machine-card .price-rent strong{color:var(--ds-indigo)!important;font-weight:800!important}
+html body.ds.ds .machine-card .price-rent span{display:inline-block;margin-left:6px;font-size:10.5px!important;font-weight:800!important;letter-spacing:.08em;text-transform:uppercase;color:var(--ds-cherry)!important}
 /* Our Roasts: two-column "Roastery Advantage" band stacks on small screens (it overflowed phones) */
 /* Dark (indigo) content boxes: light text. The site-wide heading and body colours are dark, so they must be undone inside these. */
 html body.ds.ds.ds.ds :is(.section-dark,.b2b-navy-band,section.callout,.roastery-advantage,tr[style*="#1D1F52"]) :is(h1,h2,h3,h4,h5,h6,th,b,strong){color:#fff!important}
@@ -329,4 +332,11 @@ html body.ds.ds h2 .script,html body.ds.ds h3 .script{color:var(--ds-cherry)!imp
  html body.ds.ds .site-header .header-mobile-menu{display:block!important}
  html body.ds.ds .site-header.refined-header{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between;gap:16px}
  html body.ds .header-logo{margin-right:auto}
+}
+
+/* Contact and enquiry pages: the inline two-column form layout stacks on phones */
+@media (max-width:760px){
+  html body.ds.ds div[style*="grid-template-columns:1.2fr 0.8fr"]{grid-template-columns:1fr!important;padding:24px!important;gap:24px!important}
+  html body.ds.ds form[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+  html body.ds.ds form[style*="grid-template-columns:1fr 1fr"] > *{grid-column:auto!important}
 }
