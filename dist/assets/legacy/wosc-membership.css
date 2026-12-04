@@ -1,10 +1,10 @@
 
     :root {
-      --navy: #2A2D5A;
-      --navy-light: #3A3E78;
+      --navy: #1D1F52;
+      --navy-light: #2A2D5A;
       --navy-dark: #1E2147;
-      --espresso: #23254A;
-      --espresso-dark: #23254A;
+      --espresso: #181A44;
+      --espresso-dark: #181A44;
       --cream-bg: #FAF6EE;
       --cream-card: #FAF6EE;
       --cream-subtle: #F3EDE0;
@@ -114,7 +114,7 @@
     .billing-btn.active {
       background: var(--navy);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(42,45,90,0.2);
+      box-shadow: 0 2px 8px rgba(29,31,82,0.2);
     }
     .save-badge {
       font-size: 11px;
@@ -144,7 +144,7 @@
     }
     .pricing-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(42,45,90,0.08);
+      box-shadow: 0 12px 32px rgba(29,31,82,0.08);
     }
     .pricing-card.featured {
       border: 2px solid var(--copper);

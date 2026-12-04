@@ -1,10 +1,10 @@
 
     :root {
-      --navy: #2A2D5A;
-      --navy-light: #3A3E78;
+      --navy: #1D1F52;
+      --navy-light: #2A2D5A;
       --navy-dark: #1E2147;
-      --espresso: #23254A;
-      --espresso-dark: #23254A;
+      --espresso: #181A44;
+      --espresso-dark: #181A44;
       --cream-bg: #FAF6EE;
       --cream-card: #FAF6EE;
       --cream-subtle: #F3EDE0;
@@ -161,7 +161,7 @@
       border-radius: 8px;
       overflow: hidden;
       margin-top: 36px;
-      box-shadow: 0 4px 20px rgba(42,45,90,0.04);
+      box-shadow: 0 4px 20px rgba(29,31,82,0.04);
     }
     .cost-table {
       width: 100%;
@@ -268,7 +268,7 @@
     }
     .journey-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(42,45,90,0.07);
+      box-shadow: 0 8px 24px rgba(29,31,82,0.07);
     }
     .journey-num {
       font: 700 12px Arial;

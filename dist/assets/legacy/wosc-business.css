@@ -1,9 +1,9 @@
 
     :root {
-      --navy: #2A2D5A;
-      --navy-light: #3A3E78;
+      --navy: #1D1F52;
+      --navy-light: #2A2D5A;
       --navy-dark: #1E2147;
-      --espresso: #23254A;
+      --espresso: #181A44;
       --cream-bg: #FAF6EE;
       --surface-white: #fffdfa;
       --surface-alabaster: #FAF6EE;
@@ -106,12 +106,12 @@
       padding: 34px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 18px rgba(35,37,74,0.04);
+      box-shadow: 0 4px 18px rgba(24,26,68,0.04);
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .service-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(42,45,90,0.08);
+      box-shadow: 0 12px 28px rgba(29,31,82,0.08);
     }
     .service-num {
       font: 700 10.5px Arial, sans-serif;
@@ -140,7 +140,7 @@
       padding: 26px 22px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 14px rgba(35,37,74,0.03);
+      box-shadow: 0 4px 14px rgba(24,26,68,0.03);
     }
     .step-badge {
       display: inline-flex;
@@ -204,7 +204,7 @@
       grid-template-columns: 1.35fr 0.65fr;
       align-items: center;
       gap: 36px;
-      box-shadow: 0 12px 32px rgba(42,45,90,0.12);
+      box-shadow: 0 12px 32px rgba(29,31,82,0.12);
     }
     .b2b-navy-band h2 {
       font-size: clamp(26px, 3vw, 36px);

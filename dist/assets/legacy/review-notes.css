@@ -2,10 +2,10 @@
     :root {
       --bg: #FAF6EE;
       --card-bg: #fffdfa;
-      --ink: #23254A;
+      --ink: #181A44;
       --muted: #4A4D75;
-      --navy: #2A2D5A;
-      --navy-light: #3A3E78;
+      --navy: #1D1F52;
+      --navy-light: #2A2D5A;
       --copper: #80131E;
       --border: #E8E1D2;
       --soft: #F3EDE0;
@@ -73,7 +73,7 @@
     }
     .card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(42,45,90,0.08);
+      box-shadow: 0 12px 28px rgba(29,31,82,0.08);
     }
     .card .badge {
       font: 11px Arial;

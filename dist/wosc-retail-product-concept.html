@@ -230,7 +230,7 @@ $('#retail-quantity').oninput = update;
 $('#retail-add').onclick = () => {
   let choice = update();
   cart.push({name: product.name, ...choice});
-  $('#retail-cart-feedback').innerHTML = '<div class="retail-cart" style="background:#eef4f9; border:1px solid #c9daea; padding:12px; margin-top:12px; border-radius:4px;">Added: ' + product.name + ' (' + choice.option + ')<br>Line total: ' + money(choice.unit * choice.quantity) + '<br><a href="wosc-basket-notes.html" style="font-weight:bold; color:#2A2D5A; text-decoration:underline;">Continue to cart / checkout preview →</a></div>';
+  $('#retail-cart-feedback').innerHTML = '<div class="retail-cart" style="background:#eef4f9; border:1px solid #c9daea; padding:12px; margin-top:12px; border-radius:4px;">Added: ' + product.name + ' (' + choice.option + ')<br>Line total: ' + money(choice.unit * choice.quantity) + '<br><a href="wosc-basket-notes.html" style="font-weight:bold; color:#1D1F52; text-decoration:underline;">Continue to cart / checkout preview →</a></div>';
   document.querySelectorAll('.cart-count').forEach(c => c.textContent = cart.length);
 };
 update();

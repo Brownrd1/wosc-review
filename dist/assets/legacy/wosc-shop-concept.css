@@ -1,10 +1,10 @@
 
     :root {
-      --navy: #2A2D5A;
-      --navy-light: #3A3E78;
+      --navy: #1D1F52;
+      --navy-light: #2A2D5A;
       --navy-dark: #1E2147;
-      --espresso: #23254A;
-      --espresso-dark: #23254A;
+      --espresso: #181A44;
+      --espresso-dark: #181A44;
       --cream-bg: #FAF6EE;
       --cream-card: #FAF6EE;
       --cream-subtle: #F3EDE0;
@@ -60,7 +60,7 @@
 
     /* Store Switcher Banner */
     .store-switcher {
-      background: #2A2D5A;
+      background: #1D1F52;
       color: #ffffff;
       padding: 10px 20px;
       font-size: 13px;
@@ -228,7 +228,7 @@
     }
     .shop-product-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(42,45,90,0.08);
+      box-shadow: 0 8px 24px rgba(29,31,82,0.08);
       border-color: var(--copper);
     }
     .card-img-wrap {
@@ -253,7 +253,7 @@
       top: 12px;
       left: 12px;
       background: #F3EDE0;
-      color: #23254A;
+      color: #181A44;
       border: 1px solid #E8E1D2;
       font: 700 10px Arial;
       letter-spacing: 1px;
