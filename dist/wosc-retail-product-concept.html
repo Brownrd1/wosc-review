@@ -92,6 +92,18 @@ const packs = [{name: '250 g', factor: 1}, {name: '500 g', factor: 1.85}, {name:
 const intensityNames = ['', 'Delicate', 'Smooth', 'Balanced', 'Bold', 'Intense'];
 const money = n => 'R' + Math.round(n).toLocaleString('en-ZA');
 const coffee = product.type === 'coffee';
+// The coffee shop's own categories (same as data-category on wosc-shop-concept.html). Keep in step with that page.
+const shopCategory = {
+  'aeropress': 'machines', 'coffee-plunger': 'machines',
+  'alternative-milk-vegan-1lt': 'cafe', 'coffee-freezo': 'cafe', 'honey-craft-squeez-1kg': 'cafe', 'hot-choc-powders': 'cafe',
+  'instabean-powder-blends-1kg': 'cafe', 'instant-foamer-250g': 'cafe', 'rooibos-tea': 'cafe', 'spicy-chai': 'cafe',
+  'sugar-tubes-brown-1000': 'cafe', 'sugar-tubes-white-1000': 'cafe', 'sweetener-sachet-ba-1000': 'cafe',
+  'brew-coffee-timer-scale-lithium': 'tools', 'measure-s-s-espresso-90mm': 'tools', 'milk-pitcher': 'tools',
+  'lizzard-flasks': 'flasks',
+  'pods-colombia': 'pods', 'pods-decaf': 'pods', 'pods-imani': 'pods', 'pods-mixed-variety': 'pods'
+};
+const inShop = p => p.type === 'coffee' || shopCategory[p.id];
+const sameShelf = p => shopCategory[product.id] ? shopCategory[p.id] === shopCategory[product.id] : p.type === product.type;
 
 document.title = product.name + ' | WOSC Shop Concept';
 const crumb = $('#retail-crumb');
@@ -103,7 +115,7 @@ $('#retail-product').innerHTML = `
 <section class="product-top">
   <div class="product-gallery">
     <img src="${product.image}" alt="${product.name} concept product image" onerror="this.src='assets/9e535c2fbbc8e87ee833.png'">
-    <p class="gallery-caption">Speciality product · roasted & supplied in Cape Town</p>
+    <p class="gallery-caption">${coffee ? 'Speciality coffee · roasted & supplied in Cape Town' : 'Supplied by WOSC · Cape Town'}</p>
   </div>
   <div class="product-purchase">
     <p class="brand-kicker">${coffee ? 'OUR COFFEE COLLECTION' : 'ACCESSORIES & ESSENTIALS'}</p>
@@ -137,11 +149,7 @@ $('#retail-product').innerHTML = `
           <option>AeroPress grind</option>
         </select>
       </label>` : `
-      <label>Option
-        <select id="retail-format">
-          <option>Single unit / set</option>
-        </select>
-      </label>`}
+      <input type="hidden" id="retail-format" value="Single unit">`}
       <label>Quantity
         <input id="retail-quantity" type="number" min="1" max="20" value="1">
       </label>
@@ -195,10 +203,10 @@ ${coffee ? `
 
 <section class="product-editorial tint retail-recommendations">
   <p class="brand-kicker">KEEP EXPLORING THE COLLECTION</p>
-  <h2>You Might Also Enjoy</h2>
-  <p>Fresh Cape Town roasts and essentials to complete your coffee bar.</p>
+  <h2>${coffee ? 'You Might Also Enjoy' : 'You Might Also Need'}</h2>
+  <p>${coffee ? 'Fresh Cape Town roasts and essentials to complete your coffee bar.' : 'More essentials to keep your coffee bar stocked.'}</p>
   <div class="blend-grid">
-    ${retailProducts.filter(p => p.type === 'coffee' && p.id !== product.id).slice(0, 3).map(p => `
+    ${(() => { const others = retailProducts.filter(p => p.id !== product.id && inShop(p)); const same = others.filter(sameShelf); return (same.length >= 3 ? same : same.concat(others.filter(p => !sameShelf(p) && p.type === 'coffee'))).slice(0, 3); })().map(p => `
     <a class="blend-card" href="wosc-retail-product-concept.html?product=${p.id}">
       <div class="blend-image">
         <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='assets/9e535c2fbbc8e87ee833.png'">
@@ -208,7 +216,7 @@ ${coffee ? `
         <p class="blend-flavour">${p.flavour}</p>
         <div class="blend-bottom">
           <span>From ${money(p.price)}</span>
-          <b>View roast ↗</b>
+          <b>${p.type === 'coffee' ? 'View roast ↗' : 'View product ↗'}</b>
         </div>
       </div>
     </a>`).join('')}
