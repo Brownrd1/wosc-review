@@ -1,17 +1,17 @@
 
     :root {
-      --navy: #142b45;
-      --navy-light: #1e3d61;
-      --navy-dark: #0d1e31;
-      --espresso: #403026;
-      --espresso-dark: #2c2018;
-      --cream-bg: #fbf8f3;
-      --cream-card: #fbf9f5;
-      --cream-subtle: #f5eee6;
-      --copper: #8b684e;
-      --copper-light: #c29a77;
-      --text-muted: #6a5a4f;
-      --border-warm: #ded2c4;
+      --navy: #2A2D5A;
+      --navy-light: #3A3E78;
+      --navy-dark: #1E2147;
+      --espresso: #23254A;
+      --espresso-dark: #23254A;
+      --cream-bg: #FAF6EE;
+      --cream-card: #FAF6EE;
+      --cream-subtle: #F3EDE0;
+      --copper: #80131E;
+      --copper-light: #80131E;
+      --text-muted: #4A4D75;
+      --border-warm: #E8E1D2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -35,7 +35,7 @@
       z-index: 100;
     }
     .logo-wrap { display: flex; align-items: center; gap: 12px; }
-    .logo { font: bold 26px/1 Georgia, serif; letter-spacing: 1px; color: var(--navy); }
+    .logo { font: bold 26px/1 "Plus Jakarta Sans",system-ui,sans-serif; letter-spacing: 1px; color: var(--navy); }
     .logo-badge {
       font: 600 11px/1 sans-serif;
       text-transform: uppercase;
@@ -60,7 +60,7 @@
 
     /* Store Switcher Banner */
     .store-switcher {
-      background: #142b45;
+      background: #2A2D5A;
       color: #ffffff;
       padding: 10px 20px;
       font-size: 13px;
@@ -80,7 +80,7 @@
       font-size: 12px;
       transition: background 0.2s;
     }
-    .switcher-btn:hover { background: #f0e6dc; }
+    .switcher-btn:hover { background: #F3EDE0; }
 
     /* Layout */
     .wrap { max-width: 1280px; margin: auto; padding: 0 24px; }
@@ -100,7 +100,7 @@
       display: block;
     }
     h1 {
-      font: 42px/1.15 Georgia, serif;
+      font: 42px/1.15 "Plus Jakarta Sans",system-ui,sans-serif;
       color: var(--navy-dark);
       margin-bottom: 12px;
     }
@@ -115,7 +115,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      background: #fbf8f3;
+      background: #FAF6EE;
       border: 1px solid var(--border-warm);
       border-left: 4px solid var(--copper);
       padding: 10px 18px;
@@ -150,7 +150,7 @@
       gap: 6px;
       transition: all 0.2s;
     }
-    .cat-btn:hover { border-color: var(--navy); background: #faf6f1; }
+    .cat-btn:hover { border-color: var(--navy); background: #FAF6EE; }
     .cat-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
     .cat-btn .badge {
       font-size: 11px;
@@ -228,18 +228,18 @@
     }
     .shop-product-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(20, 43, 69, 0.08);
+      box-shadow: 0 8px 24px rgba(42,45,90,0.08);
       border-color: var(--copper);
     }
     .card-img-wrap {
       position: relative;
-      background: #faf6f1;
+      background: #FAF6EE;
       height: 240px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border-bottom: 1px solid #f0e6dc;
+      border-bottom: 1px solid #F3EDE0;
     }
     .card-img-wrap img {
       max-height: 80%;
@@ -252,9 +252,9 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background: #f8f4ee;
-      color: #382a21;
-      border: 1px solid #e4d9cc;
+      background: #F3EDE0;
+      color: #23254A;
+      border: 1px solid #E8E1D2;
       font: 700 10px Arial;
       letter-spacing: 1px;
       padding: 3px 8px;
@@ -274,7 +274,7 @@
       display: block;
     }
     .card-title {
-      font-family: Georgia, serif;
+      font-family: "Plus Jakarta Sans",system-ui,sans-serif;
       font-size: 19px;
       color: var(--navy-dark);
       margin-bottom: 8px;
@@ -289,12 +289,12 @@
       flex-grow: 1;
     }
     .card-pricing {
-      border-top: 1px solid #f0e6dc;
+      border-top: 1px solid #F3EDE0;
       padding-top: 14px;
       margin-bottom: 16px;
     }
     .price-regular {
-      font: bold 21px Georgia, serif;
+      font: bold 21px "Plus Jakarta Sans",system-ui,sans-serif;
       color: var(--navy);
     }
     .price-member {
@@ -333,7 +333,7 @@
 
     .legacy-unused-footer { background: var(--navy); color: #ffffff; padding: 60px 6% 30px; font-size: 14px; margin-top: 60px; }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
-    .footer-col h4 { font-family: Georgia, serif; font-size: 17px; margin-bottom: 16px; color: #ffffff; }
+    .footer-col h4 { font-family: "Plus Jakarta Sans",system-ui,sans-serif; font-size: 17px; margin-bottom: 16px; color: #ffffff; }
     .footer-col a { display: block; color: #b7cbdd; margin-bottom: 10px; font-size: 13.5px; }
     .footer-col a:hover { color: #ffffff; }
     .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; display: flex; justify-content: space-between; color: #8da4ba; font-size: 12.5px; flex-wrap: wrap; gap: 16px; }

@@ -104,16 +104,16 @@ if (x.supported_parts && x.supported_parts.length > 0) {
   <section class="product-editorial" id="compatible-parts" style="background:#ffffff; border-top:2px solid var(--copper); padding:40px 0;">
     <div style="max-width:1240px; margin:auto; padding:0 24px;">
       <p class="brand-kicker" style="color:var(--copper); font-weight:bold; letter-spacing:1.5px;">OFFICIAL ECOSYSTEM & SPARE PARTS</p>
-      <h2 style="font-family:Georgia,serif; font-size:28px; color:var(--navy); margin-bottom:12px;">Verified Compatible Parts for ${x.name}</h2>
+      <h2 style="font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-size:28px; color:var(--navy); margin-bottom:12px;">Verified Compatible Parts for ${x.name}</h2>
       <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:28px;">
         These accessories, replacement filters, and maintenance items are engineered and verified to fit your ${x.name} setup.
       </p>
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:20px;">
         ${partItems.map(p => `
-        <div style="background:#faf6f1; border:1px solid #e0d4c5; border-radius:6px; padding:20px; display:flex; flex-direction:column;">
+        <div style="background:#FAF6EE; border:1px solid #E8E1D2; border-radius:6px; padding:20px; display:flex; flex-direction:column;">
           <img src="${p.image}" alt="${p.name}" style="height:140px; width:100%; object-fit:contain; margin-bottom:12px;" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
           <span style="font-size:10px; font-weight:bold; color:var(--copper); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">VERIFIED FIT</span>
-          <h4 style="font-family:Georgia,serif; font-size:16px; color:var(--navy); margin-bottom:6px;">${p.name}</h4>
+          <h4 style="font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-size:16px; color:var(--navy); margin-bottom:6px;">${p.name}</h4>
           <p style="font-size:12.5px; color:var(--text-muted); line-height:1.4; margin-bottom:12px; flex-grow:1;">${p.description}</p>
           <div style="font-weight:bold; font-size:16px; color:var(--espresso); margin-bottom:10px;">${money(p.price)}</div>
           <a href="wosc-machine-product-concept.html?product=${p.id}" style="display:block; text-align:center; padding:8px 12px; background:var(--navy); color:#fff; border-radius:3px; font-size:12px; font-weight:600;">View Part Details ↗</a>
@@ -129,7 +129,7 @@ if (x.compatible_machines && x.compatible_machines.length > 0) {
   partHostHtml = `
   <div style="background:#eef7f0; border:1px solid #bce2c7; border-left:4px solid #1f7a3f; padding:14px 18px; border-radius:4px; margin:16px 0;">
     <strong style="color:#176534; font-size:13.5px; display:block; margin-bottom:4px;">✓ Verified Compatibility:</strong>
-    <span style="font-size:13px; color:#2c3e50;">Engineered for seamless fit with: <strong>${x.compatible_machines.join(' · ')}</strong></span>
+    <span style="font-size:13px; color:#3A3E78;">Engineered for seamless fit with: <strong>${x.compatible_machines.join(' · ')}</strong></span>
   </div>`;
 }
 
@@ -147,7 +147,7 @@ $('#product-page').innerHTML = `
     <div style="margin: 16px 0 20px;">
       <p class="product-price" id="selected-price">${money(x.price)}</p>
       <p style="font-size:13.5px; color:#1a6b38; font-weight:600; margin-top:4px;">
-        ★ Supplier Member Price: ${memberPrice} <small style="color:#6a5e54; font-weight:normal;">(Save ${money(x.price * 0.10)} with Wholesale Tier)</small>
+        ★ Supplier Member Price: ${memberPrice} <small style="color:#4A4D75; font-weight:normal;">(Save ${money(x.price * 0.10)} with Wholesale Tier)</small>
       </p>
     </div>
     <div class="product-choices">
@@ -198,6 +198,6 @@ ${compatibleCardsHtml}
 `;
 
 $('#product-action').onclick = () => {
-  $('#cart-feedback').innerHTML = '<div style="background:#eef4f9; border:1px solid #c9daea; padding:12px; margin-top:12px; border-radius:4px;"><strong>Enquiry Recorded:</strong> ' + x.name + '<br>Our Cape Town commercial equipment advisor will contact you with package pricing and installation specs.<br><a href="wosc-contact-notes.html" style="color:#142b45; font-weight:bold; text-decoration:underline;">Proceed to Consultation Form →</a></div>';
+  $('#cart-feedback').innerHTML = '<div style="background:#eef4f9; border:1px solid #c9daea; padding:12px; margin-top:12px; border-radius:4px;"><strong>Enquiry Recorded:</strong> ' + x.name + '<br>Our Cape Town commercial equipment advisor will contact you with package pricing and installation specs.<br><a href="wosc-contact-notes.html" style="color:#2A2D5A; font-weight:bold; text-decoration:underline;">Proceed to Consultation Form →</a></div>';
 };
 </script></body></html>

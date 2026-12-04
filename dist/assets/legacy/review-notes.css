@@ -1,14 +1,14 @@
 
     :root {
-      --bg: #fbf8f3;
+      --bg: #FAF6EE;
       --card-bg: #fffdfa;
-      --ink: #403026;
-      --muted: #6a5e54;
-      --navy: #142b45;
-      --navy-light: #1e3d61;
-      --copper: #8b684e;
-      --border: #e5dacf;
-      --soft: #f5eee6;
+      --ink: #23254A;
+      --muted: #4A4D75;
+      --navy: #2A2D5A;
+      --navy-light: #3A3E78;
+      --copper: #80131E;
+      --border: #E8E1D2;
+      --soft: #F3EDE0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -35,7 +35,7 @@
       margin-bottom: 8px;
     }
     h1 {
-      font: 44px/1.12 Georgia, serif;
+      font: 44px/1.12 "Plus Jakarta Sans",system-ui,sans-serif;
       color: var(--navy);
       margin-bottom: 12px;
     }
@@ -73,7 +73,7 @@
     }
     .card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(20, 43, 69, 0.08);
+      box-shadow: 0 12px 28px rgba(42,45,90,0.08);
     }
     .card .badge {
       font: 11px Arial;
@@ -84,7 +84,7 @@
       margin-bottom: 10px;
     }
     .card h2 {
-      font: 23px/1.25 Georgia, serif;
+      font: 23px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;
       color: var(--navy);
       margin-bottom: 12px;
     }
@@ -111,7 +111,7 @@
       background: var(--copper);
     }
     h2.section-title {
-      font: 28px Georgia, serif;
+      font: 28px "Plus Jakarta Sans",system-ui,sans-serif;
       margin: 36px 0 18px;
       color: var(--navy);
       border-bottom: 1px solid var(--border);
@@ -136,7 +136,7 @@
     }
     .link-list a:hover {
       border-color: var(--navy);
-      background: #faf6f1;
+      background: #FAF6EE;
     }
     .legacy-unused-footer {
       border-top: 1px solid var(--border);

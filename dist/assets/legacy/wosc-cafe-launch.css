@@ -1,17 +1,17 @@
 
     :root {
-      --navy: #142b45;
-      --navy-light: #1e3d61;
-      --navy-dark: #0d1e31;
-      --espresso: #403026;
-      --espresso-dark: #2c2018;
-      --cream-bg: #fbf8f3;
-      --cream-card: #fbf9f5;
-      --cream-subtle: #f5eee6;
-      --copper: #8b684e;
-      --copper-light: #c29a77;
-      --text-muted: #6a5a4f;
-      --border-warm: #ded2c4;
+      --navy: #2A2D5A;
+      --navy-light: #3A3E78;
+      --navy-dark: #1E2147;
+      --espresso: #23254A;
+      --espresso-dark: #23254A;
+      --cream-bg: #FAF6EE;
+      --cream-card: #FAF6EE;
+      --cream-subtle: #F3EDE0;
+      --copper: #80131E;
+      --copper-light: #80131E;
+      --text-muted: #4A4D75;
+      --border-warm: #E8E1D2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -40,7 +40,7 @@
       gap: 12px;
     }
     .logo {
-      font: bold 26px/1 Georgia, serif;
+      font: bold 26px/1 "Plus Jakarta Sans",system-ui,sans-serif;
       letter-spacing: 1px;
       color: var(--navy);
     }
@@ -90,7 +90,7 @@
       display: block;
     }
     .section-dark .kicker { color: var(--copper-light); }
-    h1, h2, h3, h4 { font-family: Georgia, serif; font-weight: 400; line-height: 1.2; }
+    h1, h2, h3, h4 { font-family: "Plus Jakarta Sans",system-ui,sans-serif; font-weight: 400; line-height: 1.2; }
     h1 { font-size: clamp(38px, 4.5vw, 64px); margin-bottom: 22px; color: var(--navy-dark); }
     h2 { font-size: clamp(30px, 3.5vw, 44px); margin-bottom: 16px; color: var(--navy-dark); }
     .section-dark h2 { color: #ffffff; }
@@ -104,7 +104,7 @@
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       min-height: 560px;
-      background: #fbf8f3;
+      background: #FAF6EE;
       border-bottom: 1px solid var(--border-warm);
     }
     .hero-content {
@@ -130,7 +130,7 @@
       padding-top: 28px;
       border-top: 1px solid var(--border-warm);
     }
-    .stat-box b { display: block; font-size: 24px; font-family: Georgia, serif; color: var(--navy); font-weight: 600; }
+    .stat-box b { display: block; font-size: 24px; font-family: "Plus Jakarta Sans",system-ui,sans-serif; color: var(--navy); font-weight: 600; }
     .stat-box span { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
 
     /* CTA Buttons */
@@ -152,7 +152,7 @@
     .btn-light { background: #ffffff; color: var(--navy); font-weight: 700; }
     .btn-light:hover { background: #f0f4f8; }
     .btn-copper { background: var(--copper); color: #fff; }
-    .btn-copper:hover { background: #73533c; }
+    .btn-copper:hover { background: #4A4D75; }
 
     /* Cost Breakdown Table */
     .table-container {
@@ -161,7 +161,7 @@
       border-radius: 8px;
       overflow: hidden;
       margin-top: 36px;
-      box-shadow: 0 4px 20px rgba(20, 43, 69, 0.04);
+      box-shadow: 0 4px 20px rgba(42,45,90,0.04);
     }
     .cost-table {
       width: 100%;
@@ -173,7 +173,7 @@
       background: var(--navy);
       color: #ffffff;
       padding: 16px 22px;
-      font-family: Georgia, serif;
+      font-family: "Plus Jakarta Sans",system-ui,sans-serif;
       font-weight: normal;
       letter-spacing: 0.5px;
       font-size: 15px;
@@ -181,13 +181,13 @@
     .cost-table th.num, .cost-table td.num { text-align: right; }
     .cost-table td {
       padding: 15px 22px;
-      border-bottom: 1px solid #eee5dc;
+      border-bottom: 1px solid #E8E1D2;
       color: var(--espresso);
     }
     .cost-table tr:last-child td { border-bottom: none; }
-    .cost-table tr:hover td { background: #faf6f0; }
+    .cost-table tr:hover td { background: #FAF6EE; }
     .cost-table .total-row td {
-      background: #f7f0e7;
+      background: #F3EDE0;
       font-weight: 700;
       color: var(--navy-dark);
       font-size: 16px;
@@ -228,7 +228,7 @@
       position: absolute;
       top: 24px;
       right: 24px;
-      font: bold 22px Georgia, serif;
+      font: bold 22px "Plus Jakarta Sans",system-ui,sans-serif;
       color: var(--copper-light);
     }
     .comp-card h3 { font-size: 20px; margin-bottom: 12px; padding-right: 40px; }
@@ -268,7 +268,7 @@
     }
     .journey-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(20, 43, 69, 0.07);
+      box-shadow: 0 8px 24px rgba(42,45,90,0.07);
     }
     .journey-num {
       font: 700 12px Arial;
@@ -315,7 +315,7 @@
 
     /* Membership Banner */
     .membership-banner {
-      background: #f8f4ee;
+      background: #F3EDE0;
       border: 1px solid var(--border-warm);
       border-radius: 8px;
       padding: 44px;
@@ -340,7 +340,7 @@
       margin-bottom: 40px;
     }
     .footer-col h4 {
-      font-family: Georgia, serif;
+      font-family: "Plus Jakarta Sans",system-ui,sans-serif;
       font-size: 17px;
       margin-bottom: 16px;
       color: #ffffff;

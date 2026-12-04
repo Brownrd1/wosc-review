@@ -1,16 +1,16 @@
 
     :root {
-      --navy: #142b45;
-      --navy-light: #1e3d61;
-      --navy-dark: #0d1e31;
-      --espresso: #403026;
-      --cream-bg: #fbf8f3;
-      --cream-card: #fbf9f5;
-      --cream-subtle: #f5eee6;
-      --copper: #8b684e;
-      --copper-light: #c29a77;
-      --text-muted: #6a5a4f;
-      --border-warm: #ded2c4;
+      --navy: #2A2D5A;
+      --navy-light: #3A3E78;
+      --navy-dark: #1E2147;
+      --espresso: #23254A;
+      --cream-bg: #FAF6EE;
+      --cream-card: #FAF6EE;
+      --cream-subtle: #F3EDE0;
+      --copper: #80131E;
+      --copper-light: #80131E;
+      --text-muted: #4A4D75;
+      --border-warm: #E8E1D2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -34,7 +34,7 @@
       z-index: 100;
     }
     .logo-wrap { display: flex; align-items: center; gap: 12px; }
-    .logo { font: bold 26px/1 Georgia, serif; letter-spacing: 1px; color: var(--navy); }
+    .logo { font: bold 26px/1 "Plus Jakarta Sans",system-ui,sans-serif; letter-spacing: 1px; color: var(--navy); }
     .logo-badge {
       font: 600 11px/1 sans-serif;
       text-transform: uppercase;
@@ -72,7 +72,7 @@
       display: block;
     }
     .section-dark .kicker { color: var(--copper-light); }
-    h1, h2, h3, h4 { font-family: Georgia, serif; font-weight: 400; line-height: 1.2; }
+    h1, h2, h3, h4 { font-family: "Plus Jakarta Sans",system-ui,sans-serif; font-weight: 400; line-height: 1.2; }
     h1 { font-size: clamp(38px, 4.5vw, 62px); margin-bottom: 20px; color: var(--navy-dark); }
     h2 { font-size: clamp(30px, 3.5vw, 42px); margin-bottom: 16px; color: var(--navy-dark); }
     .section-dark h2 { color: #ffffff; }
@@ -86,7 +86,7 @@
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       min-height: 540px;
-      background: #fbf8f3;
+      background: #FAF6EE;
       border-bottom: 1px solid var(--border-warm);
     }
     .hero-content { padding: 80px 8% 80px 10%; align-self: center; }
@@ -110,7 +110,7 @@
     .btn-secondary:hover { background: var(--navy); color: #fff; }
     .btn-light { background: #ffffff; color: var(--navy); font-weight: 700; }
     .btn-copper { background: var(--copper); color: #fff; }
-    .btn-copper:hover { background: #73533c; }
+    .btn-copper:hover { background: #4A4D75; }
 
     /* Course Cards */
     .course-overview-grid {
@@ -128,7 +128,7 @@
     }
     .course-card.highlight {
       border: 2px solid var(--copper);
-      background: linear-gradient(180deg, #ffffff 0%, #faf5ef 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #FAF6EE 100%);
     }
     .badge-course {
       display: inline-block;
@@ -167,18 +167,18 @@
       user-select: none;
       background: #ffffff;
     }
-    .module-header:hover { background: #faf6f1; }
+    .module-header:hover { background: #FAF6EE; }
     .module-title-wrap { display: flex; align-items: baseline; gap: 16px; }
     .module-num { font: 700 13px Arial; color: var(--copper); letter-spacing: 1.5px; }
-    .module-name { font-family: Georgia, serif; font-size: 19px; color: var(--navy); }
+    .module-name { font-family: "Plus Jakarta Sans",system-ui,sans-serif; font-size: 19px; color: var(--navy); }
     .module-meta { font-size: 13px; color: var(--text-muted); display: flex; gap: 14px; }
     .toggle-icon { font-size: 18px; color: var(--copper); transition: transform 0.2s; }
 
     .module-body {
       padding: 0 28px 28px;
       display: none;
-      border-top: 1px solid #f0e6dc;
-      background: #fdfaf6;
+      border-top: 1px solid #F3EDE0;
+      background: #FAF6EE;
     }
     .module-item.open .module-body { display: block; }
     .module-item.open .toggle-icon { transform: rotate(45deg); }
@@ -237,7 +237,7 @@
     /* Footer */
     .legacy-unused-footer { background: var(--navy); color: #ffffff; padding: 60px 6% 30px; font-size: 14px; }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
-    .footer-col h4 { font-family: Georgia, serif; font-size: 17px; margin-bottom: 16px; color: #ffffff; }
+    .footer-col h4 { font-family: "Plus Jakarta Sans",system-ui,sans-serif; font-size: 17px; margin-bottom: 16px; color: #ffffff; }
     .footer-col a { display: block; color: #b7cbdd; margin-bottom: 10px; font-size: 13.5px; }
     .footer-col a:hover { color: #ffffff; }
     .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; display: flex; justify-content: space-between; color: #8da4ba; font-size: 12.5px; flex-wrap: wrap; gap: 16px; }

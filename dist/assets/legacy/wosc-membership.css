@@ -1,17 +1,17 @@
 
     :root {
-      --navy: #142b45;
-      --navy-light: #1e3d61;
-      --navy-dark: #0d1e31;
-      --espresso: #403026;
-      --espresso-dark: #2c2018;
-      --cream-bg: #fbf8f3;
-      --cream-card: #fbf9f5;
-      --cream-subtle: #f5eee6;
-      --copper: #8b684e;
-      --copper-light: #c29a77;
-      --text-muted: #6a5a4f;
-      --border-warm: #ded2c4;
+      --navy: #2A2D5A;
+      --navy-light: #3A3E78;
+      --navy-dark: #1E2147;
+      --espresso: #23254A;
+      --espresso-dark: #23254A;
+      --cream-bg: #FAF6EE;
+      --cream-card: #FAF6EE;
+      --cream-subtle: #F3EDE0;
+      --copper: #80131E;
+      --copper-light: #80131E;
+      --text-muted: #4A4D75;
+      --border-warm: #E8E1D2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -35,7 +35,7 @@
       z-index: 100;
     }
     .logo-wrap { display: flex; align-items: center; gap: 12px; }
-    .logo { font: bold 26px/1 Georgia, serif; letter-spacing: 1px; color: var(--navy); }
+    .logo { font: bold 26px/1 "Plus Jakarta Sans",system-ui,sans-serif; letter-spacing: 1px; color: var(--navy); }
     .logo-badge {
       font: 600 11px/1 sans-serif;
       text-transform: uppercase;
@@ -73,7 +73,7 @@
       display: block;
     }
     .section-dark .kicker { color: var(--copper-light); }
-    h1, h2, h3, h4 { font-family: Georgia, serif; font-weight: 400; line-height: 1.2; }
+    h1, h2, h3, h4 { font-family: "Plus Jakarta Sans",system-ui,sans-serif; font-weight: 400; line-height: 1.2; }
     h1 { font-size: clamp(38px, 4.5vw, 62px); margin-bottom: 20px; color: var(--navy-dark); }
     h2 { font-size: clamp(30px, 3.5vw, 42px); margin-bottom: 16px; color: var(--navy-dark); }
     .section-dark h2 { color: #ffffff; }
@@ -86,7 +86,7 @@
     .hero {
       text-align: center;
       padding: 90px 24px 70px;
-      background: linear-gradient(180deg, #fffdfa 0%, #fbf8f3 100%);
+      background: linear-gradient(180deg, #fffdfa 0%, #FAF6EE 100%);
       border-bottom: 1px solid var(--border-warm);
     }
     .hero .lead { margin: 0 auto 30px; }
@@ -114,7 +114,7 @@
     .billing-btn.active {
       background: var(--navy);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(20,43,69,0.2);
+      box-shadow: 0 2px 8px rgba(42,45,90,0.2);
     }
     .save-badge {
       font-size: 11px;
@@ -144,11 +144,11 @@
     }
     .pricing-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(20, 43, 69, 0.08);
+      box-shadow: 0 12px 32px rgba(42,45,90,0.08);
     }
     .pricing-card.featured {
       border: 2px solid var(--copper);
-      background: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #FAF6EE 100%);
     }
     .featured-tag {
       position: absolute;
@@ -163,7 +163,7 @@
       padding: 4px 12px;
       border-radius: 12px;
     }
-    .tier-name { font-family: Georgia, serif; font-size: 26px; color: var(--navy); margin-bottom: 8px; }
+    .tier-name { font-family: "Plus Jakarta Sans",system-ui,sans-serif; font-size: 26px; color: var(--navy); margin-bottom: 8px; }
     .tier-target { font-size: 13.5px; color: var(--text-muted); margin-bottom: 24px; min-height: 40px; }
     
     .price-box {
@@ -171,7 +171,7 @@
       padding-bottom: 24px;
       border-bottom: 1px solid var(--border-warm);
     }
-    .price-num { font: bold 46px/1 Georgia, serif; color: var(--navy-dark); }
+    .price-num { font: bold 46px/1 "Plus Jakarta Sans",system-ui,sans-serif; color: var(--navy-dark); }
     .price-period { font-size: 14px; color: var(--text-muted); }
     .discount-callout {
       display: inline-block;
@@ -221,7 +221,7 @@
     .btn-secondary { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
     .btn-secondary:hover { background: var(--navy); color: #fff; }
     .btn-copper { background: var(--copper); color: #fff; }
-    .btn-copper:hover { background: #73533c; }
+    .btn-copper:hover { background: #4A4D75; }
 
     /* Category Discount Eligibility Table */
     .cat-grid {
@@ -276,7 +276,7 @@
     /* Footer */
     .legacy-unused-footer { background: var(--navy); color: #ffffff; padding: 60px 6% 30px; font-size: 14px; }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
-    .footer-col h4 { font-family: Georgia, serif; font-size: 17px; margin-bottom: 16px; color: #ffffff; }
+    .footer-col h4 { font-family: "Plus Jakarta Sans",system-ui,sans-serif; font-size: 17px; margin-bottom: 16px; color: #ffffff; }
     .footer-col a { display: block; color: #b7cbdd; margin-bottom: 10px; font-size: 13.5px; }
     .footer-col a:hover { color: #ffffff; }
     .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; display: flex; justify-content: space-between; color: #8da4ba; font-size: 12.5px; flex-wrap: wrap; gap: 16px; }
