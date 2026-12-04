@@ -1,0 +1,130 @@
+/* WOSC design system: Indigo + Cream. Opt-in: <body class="ds">. Overrides legacy styles. */
+:root{
+ --ds-indigo:#2A2D5A; --ds-indigo-deep:#1E2147; --ds-cream:#FAF6EE; --ds-cream-2:#F3EDE0;
+ --ds-white:#fff; --ds-cherry:#80131E; --ds-green:#4A7C59; --ds-ink:#23254A; --ds-line:rgba(42,45,90,.16);
+ --ds-sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ --ds-script:"Monotype Corsiva","Apple Chancery","Cormorant Garamond",Georgia,serif;
+}
+html body.ds{background:var(--ds-cream);color:var(--ds-ink);font-family:var(--ds-sans)}
+html body.ds h1,html body.ds h2,html body.ds h3,html body.ds h4{font-family:var(--ds-sans);font-weight:800;letter-spacing:-.02em;color:var(--ds-indigo)}
+html body.ds p,html body.ds li,html body.ds a,html body.ds span,html body.ds b,html body.ds strong,html body.ds summary{font-family:var(--ds-sans)}
+html body.ds em,html body.ds .script{font-family:var(--ds-script);font-style:italic;font-weight:600;color:var(--ds-cherry);letter-spacing:0}
+html body.ds .script{font-size:1.18em}
+html body.ds h1 .script,html body.ds h2 .script{font-weight:600}
+/* kickers: small, tracked, indigo; cherry only on the dot */
+html body.ds .brand-kicker,html body.ds .footer-kicker,html body.ds .route-number{font:700 11px/1.4 var(--ds-sans);letter-spacing:.16em;color:var(--ds-cherry);text-transform:uppercase}
+/* header */
+html body.ds .site-header.refined-header{background:var(--ds-cream);border-bottom:1px solid var(--ds-line);box-shadow:none}
+html body.ds .header-main-nav a,html body.ds .header-account-nav a,html body.ds .header-title,html body.ds .header-mobile-menu summary{font:600 13px var(--ds-sans);color:var(--ds-indigo);letter-spacing:.01em}
+html body.ds .header-main-nav a:hover{color:var(--ds-cherry)}
+html body.ds .header-cta-btn{background:var(--ds-indigo);color:#fff!important;border-radius:2px;border:0}
+html body.ds .header-cta-btn:hover{background:var(--ds-cherry)}
+/* buttons */
+html body.ds .cta{background:var(--ds-indigo);color:#fff;border:1px solid var(--ds-indigo);border-radius:2px;font:700 13px var(--ds-sans);letter-spacing:.06em;transition:background .2s,color .2s,border-color .2s}
+html body.ds .cta:hover{background:var(--ds-cherry);border-color:var(--ds-cherry);color:#fff}
+html body.ds .cta.secondary{background:transparent;color:var(--ds-indigo)}
+html body.ds .cta.secondary:hover{background:var(--ds-indigo);border-color:var(--ds-indigo);color:#fff}
+html body.ds .text-action{color:var(--ds-indigo);font:700 13px var(--ds-sans);text-decoration-color:var(--ds-cherry)}
+/* hero: light split layout kept; text indigo */
+html body.ds .brand-hero{background:var(--ds-cream)}
+html body.ds .hero-shade{display:none}
+html body.ds .brand-hero h1{color:var(--ds-indigo);font-size:clamp(40px,5.2vw,76px);line-height:1.04}
+html body.ds .brand-hero p{color:var(--ds-ink)}
+html body.ds .brand-hero .hero-foot{color:var(--ds-indigo);opacity:.7;letter-spacing:.18em}
+/* section bands: alternate white / cream / patterned cream */
+html body.ds section{background:var(--ds-cream)}
+html body.ds .service-paths,html body.ds .brand-intro,html body.ds .event-feature,html body.ds .learning-story{background:var(--ds-white)}
+html body.ds .brand-intro,html body.ds .brand-close{background-image:url(wosc-seigaiha-cream.svg);background-color:var(--ds-cream);background-size:48px 24px;text-align:center}
+html body.ds .brand-intro>*,html body.ds .brand-close>*{position:relative}
+html body.ds .brand-intro .intro-statement,html body.ds .brand-close h2{background:var(--ds-cream);display:inline-block;padding:.25em .6em;box-shadow:0 0 0 18px var(--ds-cream);color:var(--ds-indigo);font:800 clamp(30px,4vw,52px)/1.12 var(--ds-sans)}
+html body.ds .brand-intro p:not(.intro-statement):not(.brand-kicker){background:var(--ds-cream);display:block;max-width:620px;margin:34px auto 0;padding:10px 20px;box-shadow:0 0 0 12px var(--ds-cream)}
+html body.ds .brand-intro .brand-kicker,html body.ds .brand-close .brand-kicker{background:var(--ds-cream);display:inline-block;padding:4px 10px;box-shadow:0 0 0 10px var(--ds-cream)}
+html body.ds .brand-close .cta{margin:34px 6px 0}
+html body.ds .wholesale-band{background:var(--ds-indigo)}
+html body.ds .wholesale-band h2,html body.ds .wholesale-band p{color:var(--ds-cream)}
+html body.ds .wholesale-band .brand-kicker{color:#fff;opacity:.85}
+html body.ds .wholesale-band .cta{background:var(--ds-cream);color:var(--ds-indigo);border-color:var(--ds-cream)}
+html body.ds .wholesale-band .cta:hover{background:#fff;color:var(--ds-cherry)}
+/* cards */
+html body.ds .service-cards a{background:var(--ds-cream);color:var(--ds-indigo);border:1px solid var(--ds-line);border-top:3px solid var(--ds-indigo);border-radius:2px;transition:transform .2s,box-shadow .2s}
+html body.ds .service-cards a:nth-child(2){background:var(--ds-indigo);color:var(--ds-cream);border-color:var(--ds-indigo)}
+html body.ds .service-cards a h3,html body.ds .service-cards a span,html body.ds .service-cards a b{color:inherit}
+html body.ds .service-cards h3{font:800 24px/1.2 var(--ds-sans)}
+html body.ds .service-cards a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,45,90,.14)}
+html body.ds .service-cards b{text-decoration-color:var(--ds-cherry)}
+html body.ds .blend-collection{background:var(--ds-cream)}
+html body.ds .blend-card{background:#fff;border:1px solid var(--ds-line);border-radius:2px;box-shadow:none;transition:transform .2s,box-shadow .2s}
+html body.ds .blend-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,45,90,.14)}
+html body.ds .blend-card h3{font:800 22px var(--ds-sans);color:var(--ds-indigo)}
+html body.ds .blend-image span{background:var(--ds-indigo);color:#fff;border-radius:2px;font:700 10px var(--ds-sans);letter-spacing:.12em}
+html body.ds .blend-scale i{background:var(--ds-line)}
+html body.ds .blend-scale i.filled{background:var(--ds-indigo)}
+html body.ds .blend-bottom b{color:var(--ds-cherry)}
+html body.ds .machine-routes article,html body.ds .launch-teaser{background:#fff;border:1px solid var(--ds-line);border-radius:2px}
+html body.ds figcaption{font:500 11px var(--ds-sans);color:rgba(35,37,74,.7)}
+html body.ds .tag{display:none}
+/* footer: indigo with pattern edge */
+html body.ds .wosc-footer{background:var(--ds-indigo);color:var(--ds-cream);position:relative;padding-top:56px}
+html body.ds .wosc-footer::before{content:"";position:absolute;inset:0 0 auto 0;height:48px;background:url(wosc-seigaiha-indigo.svg) 0 0/48px 24px}
+html body.ds .wosc-footer h2,html body.ds .wosc-footer h3{font-family:var(--ds-sans);color:#fff}
+html body.ds .wosc-footer p,html body.ds .wosc-footer a,html body.ds .wosc-footer span{color:var(--ds-cream);font-family:var(--ds-sans)}
+html body.ds .wosc-footer .footer-kicker{color:#fff;opacity:.8}
+html body.ds .wosc-footer a:hover{color:#fff;text-decoration-color:var(--ds-cherry)}
+html body.ds :focus-visible{outline:2px solid var(--ds-cherry);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html body.ds *{transition:none!important}}
+html body.ds .header-title,html body.ds .footer-wordmark,html body.ds .wosc-footer .footer-brand .footer-wordmark{font-family:var(--ds-sans);font-weight:800;letter-spacing:.04em;color:var(--ds-indigo)}
+html body.ds .wosc-footer .footer-wordmark{color:#fff}
+html body.ds .wosc-footer .footer-wordmark span{font-weight:500;letter-spacing:.14em;color:var(--ds-cream);opacity:.8}
+html body.ds .wosc-footer .footer-news{background:rgba(250,246,238,.06);border:1px solid rgba(250,246,238,.18);border-radius:2px}
+html body.ds .wosc-footer .footer-location,html body.ds .wosc-footer .footer-talk{color:var(--ds-cream)}
+/* ---- catch-all so legacy page-level styles cannot leak brown/Georgia ---- */
+html body.ds,html body.ds *{font-family:var(--ds-sans)!important}
+html body.ds em,html body.ds .script{font-family:var(--ds-script)!important}
+html body.ds :is(h1,h2,h3,h4){color:var(--ds-indigo)!important}
+html body.ds :is(p,li,figcaption,summary,.blend-flavour,.blend-origin,.status-line,.venue-planned){color:rgba(35,37,74,.84)!important}
+html body.ds :is(.brand-kicker,.route-number){color:var(--ds-cherry)!important}
+html body.ds .tag{display:none!important}
+html body.ds .blend-bottom b,html body.ds .blend-note{color:var(--ds-cherry)!important}
+html body.ds .blend-note{color:rgba(35,37,74,.7)!important}
+html body.ds :is(.wosc-footer,.wholesale-band) :is(h1,h2,h3,h4){color:#fff!important}
+html body.ds :is(.wosc-footer,.wholesale-band) :is(p,li,a,span){color:var(--ds-cream)!important}
+html body.ds .wosc-footer :is(.footer-kicker,.brand-kicker){color:#fff!important;opacity:.8}
+html body.ds .wholesale-band .brand-kicker{color:#fff!important;opacity:.85}
+html body.ds .wholesale-band .cta{color:var(--ds-indigo)!important}
+html body.ds .service-cards a:nth-child(2) :is(h3,p,span,b){color:var(--ds-cream)!important}
+html body.ds .service-cards a:not(:nth-child(2)) :is(span,b){color:var(--ds-indigo)!important}
+html body.ds .cta:not(.secondary){color:#fff!important}
+html body.ds .cta.secondary{color:var(--ds-indigo)!important}
+html body.ds .cta.secondary:hover{color:#fff!important}
+html body.ds .brand-hero .cta:not(.secondary){color:#fff!important}
+html body.ds .header-main-nav a,html body.ds .header-account-nav a:not(.header-cta-btn),html body.ds .header-title{color:var(--ds-indigo)!important}
+html body.ds .header-cta-btn,html body.ds .blend-image span{color:#fff!important}
+html body.ds .wholesale-band a.cta:not(.secondary){color:var(--ds-indigo)!important}
+html body.ds .wholesale-band a.cta:not(.secondary):hover{color:var(--ds-cherry)!important}
+html body.ds :is(h1,h2,h3,h4){font-weight:800!important}
+html body.ds .wholesale-band,html body.ds .wosc-footer,html body.ds .wosc-footer .footer-bottom{background-color:var(--ds-indigo)!important}
+html body.ds .site-header.refined-header{background:var(--ds-cream)!important}
+html body.ds main.site header.site-header .header-logo .header-title,html body.ds footer.site-footer .footer-wordmark,html body.ds footer.site-footer :is(h2,h3){font-family:var(--ds-sans)!important;font-weight:800!important}
+html body.ds main.site header.site-header .header-logo .header-title{color:var(--ds-indigo)!important;letter-spacing:.06em}
+/* ---- re-map legacy tokens so every old rule inherits the new palette ---- */
+body.ds{
+ --bg-paper:#FAF6EE;--bg-site:#FAF6EE;--bg-elevated:#fff;--bg-alabaster:#FAF6EE;--bg-whisper:#F3EDE0;--bg-soft:#F3EDE0;--bg-subtle:#EBE4D4;--bg-dark:#2A2D5A;
+ --ink-espresso:#23254A;--ink-brown:#23254A;--ink-muted:#4A4D75;--ink-light:#FAF6EE;
+ --navy:#2A2D5A;--navy-light:#3A3E78;--navy-dark:#1E2147;--copper:#80131E;--copper-light:#B04A55;--copper-kicker:#80131E;--copper-gold:#FAF6EE;
+ --verified-ink:#4A7C59;--border-warm:rgba(42,45,90,.14);--border-subtle:rgba(42,45,90,.1);--border-strong:rgba(42,45,90,.24);
+ --ink:#23254A;--green:#2A2D5A;--paper:#FAF6EE;--line:rgba(42,45,90,.14);--soft:#F3EDE0;--muted:#4A4D75;--accent:#FAF6EE;
+ --shadow-card:0 4px 18px rgba(42,45,90,.05);--shadow-hover:0 12px 30px rgba(42,45,90,.12);
+}
+html body.ds .wosc-footer::before{z-index:1}
+html body.ds .site .wosc-footer .footer-top h2,html body.ds .site .wosc-footer .footer-news h3,html body.ds .site .wosc-footer .footer-brand .footer-wordmark{font-family:var(--ds-sans)!important;font-weight:800!important;letter-spacing:-.02em}
+html body.ds .site .wosc-footer .footer-brand .footer-wordmark{letter-spacing:.06em}
+
+/* ---- product page ---- */
+html body.ds .purchase-action{background:var(--ds-indigo)!important;color:#fff!important;border:1px solid var(--ds-indigo)!important;border-radius:2px!important;font-weight:700!important;letter-spacing:.06em;transition:background .2s}
+html body.ds .purchase-action:hover{background:var(--ds-cherry)!important;border-color:var(--ds-cherry)!important}
+html body.ds button[data-pack]{border-radius:2px;border:1px solid var(--ds-line);background:#fff;color:var(--ds-indigo)!important;font-weight:600}
+html body.ds button[data-pack][aria-pressed="true"]{background:var(--ds-indigo);border-color:var(--ds-indigo);color:#fff!important}
+html body.ds button[data-pack][aria-pressed="true"] *{color:#fff!important}
+html body.ds .site .header-title,html body.ds .header-logo .header-title{font-family:var(--ds-sans)!important}
+html body.ds.ds.ds :is(h1,h2,h3,h4){color:var(--ds-indigo)!important}
+html body.ds.ds.ds :is(.wosc-footer,.wholesale-band) :is(h1,h2,h3,h4),html body.ds.ds.ds .service-cards a:nth-child(2) h3{color:#fff!important}
