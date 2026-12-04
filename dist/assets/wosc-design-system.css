@@ -199,3 +199,11 @@ html body.ds.ds.ds .wholesale-band p{color:rgba(250,246,238,.86)!important}
 html body.ds.ds.ds .site :is(.service-heading h2,.blend-heading h2,.section-intro h2,.story-copy h2,.people-story h2,.venue-editorial h2){font-size:clamp(36px,4.4vw,60px)!important;line-height:1.05!important;letter-spacing:-.025em}
 html body.ds.ds.ds .brand-intro .intro-statement,html body.ds.ds.ds .brand-close h2{font-size:clamp(34px,4.4vw,58px)!important;line-height:1.08!important}
 @media(min-width:900px){html body.ds .site :is(.service-paths,.blend-collection,.brand-section,.venue-editorial){padding-top:120px!important;padding-bottom:120px!important}}
+/* ---- Phone header: logo, Cart and Menu only; Account and Book Consultation live in the menu ---- */
+@media(max-width:640px){
+ html body.ds .site-header.refined-header{display:flex!important;align-items:center;gap:10px;padding-left:16px!important;padding-right:16px!important;flex-wrap:nowrap!important}
+ html body.ds .header-logo{flex:1 1 auto;min-width:0}
+ html body.ds.ds .header-account-nav a:not(.cart-link){display:none!important}
+ html body.ds .header-account-nav{display:flex!important;flex:0 0 auto;border:0!important;padding:0!important;margin:0!important}
+ html body.ds .header-mobile-menu{flex:0 0 auto;display:block!important}
+}
