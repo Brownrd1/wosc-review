@@ -226,15 +226,20 @@ html body.ds.ds.commercial section.machine-hero{box-shadow:0 0 0 100vmax var(--d
 html body.ds.ds.ds section.hero.hero--photo{display:flex!important;align-items:center;position:relative;isolation:isolate;overflow:hidden;min-height:clamp(560px,76vh,760px)!important;background:var(--ds-indigo-deep)!important;padding:0!important}
 html body.ds.ds.ds section.hero.hero--photo .hero-image-wrap{position:absolute!important;inset:0!important;z-index:-2;margin:0!important;height:auto!important;border-radius:0!important;box-shadow:none!important}
 html body.ds.ds.ds section.hero.hero--photo .hero-image-wrap::before,html body.ds.ds.ds section.hero.hero--photo .hero-image-wrap::after{display:none!important}
-html body.ds.ds.ds section.hero.hero--photo .hero-image-wrap img{width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;object-fit:cover;object-position:75% 60%;border-radius:0!important}
+html body.ds.ds.ds section.hero.hero--photo :is(.hero-image-wrap img,>img){width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;object-fit:cover;object-position:var(--hero-photo-pos,75% 60%);border-radius:0!important}
+/* layout where the photo is a direct child of the hero (equipment services) */
+html body.ds.ds.ds section.hero.hero--photo>img{position:absolute!important;inset:0!important;z-index:-2;margin:0!important;grid-area:auto!important}
 html body.ds.ds.ds section.hero.hero--photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,22,61,.97) 0,rgba(29,31,82,.92) 36%,rgba(29,31,82,.55) 66%,rgba(29,31,82,.25) 100%)}
-html body.ds.ds.ds section.hero.hero--photo .hero-content{position:relative;width:100%;max-width:1320px;margin:0 auto!important;padding:104px clamp(24px,5vw,72px) 96px!important;background:none!important}
-html body.ds.ds.ds section.hero.hero--photo .hero-content>*{max-width:760px}
+html body.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy){position:relative;width:100%;max-width:1320px;margin:0 auto!important;padding:104px clamp(24px,5vw,72px) 96px!important;background:none!important}
+html body.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy)>*{max-width:760px}
+/* a lone hero button is the main action: solid cream */
+html body.ds.ds.ds.ds section.hero .hero-copy>a.btn:first-of-type{background:var(--ds-cream)!important;color:var(--ds-indigo)!important;border-color:var(--ds-cream)!important}
+html body.ds.ds.ds.ds section.hero .hero-copy>a.btn:first-of-type:hover{background:#fff!important;color:var(--ds-cherry)!important}
 @media(max-width:900px){
 html body.ds.ds.ds section.hero.hero--photo{min-height:0!important}
 html body.ds.ds.ds section.hero.hero--photo::after{background:linear-gradient(180deg,rgba(20,22,61,.88) 0,rgba(29,31,82,.92) 55%,rgba(20,22,61,.97) 100%)}
-html body.ds.ds.ds section.hero.hero--photo .hero-image-wrap img{object-position:60% 40%}
-html body.ds.ds.ds section.hero.hero--photo .hero-content{padding:64px 24px 56px!important}
+html body.ds.ds.ds section.hero.hero--photo :is(.hero-image-wrap img,>img){object-position:var(--hero-photo-pos-sm,60% 40%)}
+html body.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy){padding:64px 24px 56px!important}
 }
 /* full-bleed bands are sized with vw, which includes the scrollbar: never let that make the page scroll sideways */
 html:has(body.ds.commercial),html body.ds.commercial{overflow-x:clip}
@@ -289,6 +294,6 @@ html body.ds.ds h2 .script,html body.ds.ds h3 .script{color:var(--ds-cherry)!imp
 @media(max-width:1359px){
  html body.ds.ds .site-header .header-main-nav{display:none!important}
  html body.ds.ds .site-header .header-mobile-menu{display:block!important}
- html body.ds .site-header.refined-header{display:flex!important;align-items:center;justify-content:space-between;gap:16px}
+ html body.ds.ds .site-header.refined-header{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between;gap:16px}
  html body.ds .header-logo{margin-right:auto}
 }
