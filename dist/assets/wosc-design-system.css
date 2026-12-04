@@ -293,6 +293,19 @@ html body.ds.ds.ds em:not(.script){font-family:inherit!important;font-weight:inh
 /* cherry does not sit on indigo: accents there are bold cream */
 html body.ds.ds.ds.ds :is(.section-dark,.b2b-navy-band,section.callout,.roastery-advantage) :is(.accent,.script){color:var(--ds-cream)!important}
 @media(max-width:760px){html body.ds .roastery-advantage{grid-template-columns:1fr!important;gap:24px!important}html body.ds .roastery-advantage>*{min-width:0}}
+/* product pages: content held to 1240px on wide screens (backgrounds stay full width); image and type scaled to the page */
+html body.ds.ds.ds :is(.product-crumb,.product-top,.product-editorial:not(#compatible-parts)){padding-left:max(24px,calc((100% - 1240px) / 2))!important;padding-right:max(24px,calc((100% - 1240px) / 2))!important}
+@media(min-width:900px){
+html body.ds.ds.ds .product-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:56px!important;align-items:start}
+html body.ds.ds.ds .product-gallery{padding:28px!important;border-radius:12px;position:sticky;top:96px}
+html body.ds.ds.ds .product-gallery img{width:100%!important;height:auto!important;max-height:min(520px,62vh)!important;object-fit:contain!important;display:block;margin:0 auto}
+}
+html body.ds.ds.ds .product-gallery{background:#fff!important;border:1px solid rgba(29,31,82,.10)!important;box-shadow:none!important}
+html body.ds.ds.ds .product-gallery img{background:transparent!important}
+@media(max-width:899px){html body.ds.ds.ds .product-gallery{padding:16px!important;border-radius:12px}html body.ds.ds.ds .product-gallery img{max-height:300px!important;width:100%!important;object-fit:contain!important}}
+html body.ds.ds.ds .product-purchase h1{font-size:clamp(28px,2.6vw,40px)!important;line-height:1.1!important}
+html body.ds.ds.ds .product-price{font-size:clamp(24px,2vw,28px)!important}
+html body.ds.ds.ds .product-editorial>h2,html body.ds.ds.ds .product-editorial h2{font-size:clamp(26px,2.4vw,34px)!important}
 /* product page: description and details side by side in one section (replaces the jump-link row) */
 html body.ds.ds .product-about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 html body.ds.ds .product-about h3{margin:0 0 14px!important;font-size:18px!important;font-weight:800!important;color:var(--ds-indigo)!important}
