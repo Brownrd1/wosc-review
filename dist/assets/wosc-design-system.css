@@ -222,6 +222,8 @@ html body.ds.ds .blend-collection{background-image:none!important;background-col
 html body.ds.commercial :is(section.hero,section.machine-hero){background:var(--ds-indigo)!important;background-image:none!important;border:0!important}
 /* machine shop hero sits inside .wrap: paint the indigo full width without moving the text, and give it room */
 html body.ds.ds.commercial section.machine-hero{box-shadow:0 0 0 100vmax var(--ds-indigo)!important;clip-path:inset(0 -100vmax)!important;padding:72px 0 80px!important;margin-bottom:56px!important;position:relative;isolation:isolate}
+/* full-bleed bands are sized with vw, which includes the scrollbar: never let that make the page scroll sideways */
+html:has(body.ds.commercial),html body.ds.commercial{overflow-x:clip}
 /* photo band: machine image behind a deep indigo fade (solid under the text, opening to the right) */
 html body.ds.ds.commercial section.machine-hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:linear-gradient(90deg,rgba(20,22,61,.97) 0,rgba(29,31,82,.93) 38%,rgba(29,31,82,.55) 72%,rgba(29,31,82,.35) 100%),url(9235140dc08cf4ed0133.jpg) right 8% center/cover no-repeat}
 @media(max-width:900px){html body.ds.ds.commercial section.machine-hero::before{background:linear-gradient(180deg,rgba(20,22,61,.9) 0,rgba(29,31,82,.86) 100%),url(9235140dc08cf4ed0133.jpg) center 45%/cover no-repeat}}
@@ -242,6 +244,11 @@ html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.stat-box,.hero-stats
 html body.ds.ds.ds.commercial .hero-stats-banner{border-top:1px solid rgba(250,246,238,.2)!important}
 /* ===== Cherry accents on cream ===== */
 html body.ds .accent{color:var(--ds-cherry)!important}
+/* hardware page: pointer to the café pantry in the coffee shop */
+html body.ds .pantry-pointer{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin:48px 0 8px;padding:32px 36px 34px;background:#fff;border:1px solid rgba(29,31,82,.14);border-top:3px solid var(--ds-indigo);border-radius:10px}
+html body.ds .pantry-pointer>div{flex:1 1 420px}
+html body.ds .pantry-pointer h3{margin:8px 0 8px!important;color:var(--ds-indigo)!important;font-size:clamp(20px,2vw,24px)!important;font-weight:800!important}
+html body.ds .pantry-pointer p{margin:0!important;max-width:60ch}
 html body.ds.ds.ds .card-tag{background:var(--ds-cherry)!important;color:#fff!important;border-color:var(--ds-cherry)!important}
 html body.ds.ds .step-badge{background:var(--ds-cherry)!important;color:#fff!important;border-color:var(--ds-cherry)!important}
 html body.ds.ds h2 .script,html body.ds.ds h3 .script{color:var(--ds-cherry)!important;font-weight:400!important}

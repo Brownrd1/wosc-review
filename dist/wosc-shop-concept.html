@@ -59,7 +59,7 @@
     <section class="section">
       <div class="category-bar">
         <button class="cat-btn active" data-category="all">
-          All Retail Products <span class="badge">29</span>
+          All Retail Products <span class="badge">32</span>
         </button>
         <button class="cat-btn" data-category="coffee">
           Roasted Beans <span class="badge">10</span>
@@ -68,7 +68,7 @@
           Coffee Pods <span class="badge">4</span>
         </button>
         <button class="cat-btn" data-category="cafe">
-          Café Pantry & Hot Chocs <span class="badge">9</span>
+          Café Pantry & Hot Chocs <span class="badge">12</span>
         </button>
         <button class="cat-btn" data-category="brewing">
           Home Brewers & Flasks <span class="badge">6</span>
@@ -81,7 +81,7 @@
           <button id="search-clear" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:12px;">Clear</button>
         </div>
         <div class="sort-wrap">
-          <span class="count-text" id="product-count-display">Showing 29 products</span>
+          <span class="count-text" id="product-count-display">Showing 32 products</span>
           <label for="shop-sort" style="margin-left:14px;">Sort by:</label>
           <select id="shop-sort" class="sort-select">
             <option value="featured">Featured / Default</option>
@@ -579,6 +579,60 @@
         </div>
       </div>
     </article>
+<article class="shop-product-card" data-category="cafe" data-id="sweetener-sachet-ba-1000" data-price="216.25">
+      <div class="card-img-wrap">
+        <img src="assets/products/sweetener-sachet-ba-1000.jpg" alt="SWEETENER SACHET BA (1000)" loading="lazy" onerror="this.src='assets/9e535c2fbbc8e87ee833.png'">
+        <span class="card-tag">PANTRY & CARE</span>
+      </div>
+      <div class="card-body">
+        <span class="card-cat-label">CAFE · TRADE PACK</span>
+        <h3 class="card-title">SWEETENER SACHET BA (1000)</h3>
+        <p class="card-desc">Wholesale beverage powders, alternative dairy, sugar service and certified equipment detergents.</p>
+        <div class="card-pricing">
+          <div class="price-regular">R216.25</div>
+          <div class="price-member">Member: R194.62 <small>(10% off)</small></div>
+        </div>
+        <div class="card-action">
+          <a class="btn-card" href="wosc-retail-product-concept.html?product=sweetener-sachet-ba-1000">View Coffee / Gear ↗</a>
+        </div>
+      </div>
+    </article>
+<article class="shop-product-card" data-category="cafe" data-id="sugar-tubes-white-1000" data-price="199.85">
+      <div class="card-img-wrap">
+        <img src="assets/products/sugar-tubes-white-1000.jpg" alt="SUGAR TUBES WHITE 1000" loading="lazy" onerror="this.src='assets/9e535c2fbbc8e87ee833.png'">
+        <span class="card-tag">PANTRY & CARE</span>
+      </div>
+      <div class="card-body">
+        <span class="card-cat-label">CAFE · TRADE PACK</span>
+        <h3 class="card-title">SUGAR TUBES WHITE 1000</h3>
+        <p class="card-desc">Wholesale beverage powders, alternative dairy, sugar service and certified equipment detergents.</p>
+        <div class="card-pricing">
+          <div class="price-regular">R199.85</div>
+          <div class="price-member">Member: R179.87 <small>(10% off)</small></div>
+        </div>
+        <div class="card-action">
+          <a class="btn-card" href="wosc-retail-product-concept.html?product=sugar-tubes-white-1000">View Coffee / Gear ↗</a>
+        </div>
+      </div>
+    </article>
+<article class="shop-product-card" data-category="cafe" data-id="sugar-tubes-brown-1000" data-price="199.85">
+      <div class="card-img-wrap">
+        <img src="assets/products/sugar-tubes-brown-1000.jpg" alt="SUGAR TUBES BROWN 1000" loading="lazy" onerror="this.src='assets/9e535c2fbbc8e87ee833.png'">
+        <span class="card-tag">PANTRY & CARE</span>
+      </div>
+      <div class="card-body">
+        <span class="card-cat-label">CAFE · TRADE PACK</span>
+        <h3 class="card-title">SUGAR TUBES BROWN 1000</h3>
+        <p class="card-desc">Wholesale beverage powders, alternative dairy, sugar service and certified equipment detergents.</p>
+        <div class="card-pricing">
+          <div class="price-regular">R199.85</div>
+          <div class="price-member">Member: R179.87 <small>(10% off)</small></div>
+        </div>
+        <div class="card-action">
+          <a class="btn-card" href="wosc-retail-product-concept.html?product=sugar-tubes-brown-1000">View Coffee / Gear ↗</a>
+        </div>
+      </div>
+    </article>
 <article class="shop-product-card" data-category="coffee" data-id="decaf-ethiopia-swiss-water-coffee" data-price="179.0">
       <div class="card-img-wrap">
         <img src="assets/products/decaf-ethiopia-swiss-water-coffee.png" alt="DECAF ETHIOPIA SWISS WATER COFFEE" loading="lazy" onerror="this.src='assets/9e535c2fbbc8e87ee833.png'">
@@ -775,7 +829,13 @@
         filterAndSort();
       };
 
-      filterAndSort();
+      // open a category from the link, e.g. wosc-shop-concept.html#cafe
+      const startBtn = location.hash && document.querySelector('.category-bar .cat-btn[data-category="' + location.hash.slice(1) + '"]');
+      if (startBtn) {
+        startBtn.click();
+      } else {
+        filterAndSort();
+      }
     })();
   </script>
 </body>
