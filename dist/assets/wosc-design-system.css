@@ -178,23 +178,18 @@ html body.ds :is(.blend-collection,.shop-intro,.product-editorial.tint,main.plan
 html body.ds.ds .cta.secondary:hover{background:var(--ds-indigo-soft)!important;border-color:var(--ds-indigo-soft)!important}
 html body.ds.ds .header-account-nav a.header-cta-btn{background:var(--ds-indigo)!important}
 html body.ds .service-cards a:nth-child(2),html body.ds .wosc-footer .footer-news{border-color:var(--ds-indigo-soft)!important}
-/* ===== Bold homepage: deep indigo hero + wholesale band with tone-on-tone wave, bigger type ===== */
-:root{--ds-rose:#E3A3A9}
-html body.ds.ds.ds .brand-hero,html body.ds.ds.ds .wholesale-band{
- background-color:var(--ds-indigo)!important;background-image:url(wosc-wave-indigo.svg)!important;background-size:96px 48px!important;background-repeat:repeat!important}
-html body.ds.ds.ds .brand-hero h1{color:#fff!important;font-size:clamp(46px,6vw,84px)!important;line-height:1.02!important;letter-spacing:-.03em!important}
-html body.ds.ds.ds .brand-hero h1 .script{color:var(--ds-rose)!important}
-html body.ds.ds.ds .brand-hero .hero-copy>p:not(.brand-kicker){color:rgba(250,246,238,.86)!important;font-size:18px!important}
-html body.ds.ds.ds .brand-hero .brand-kicker,html body.ds.ds.ds .wholesale-band .brand-kicker{color:var(--ds-rose)!important;opacity:1}
-html body.ds.ds.ds .brand-hero .hero-foot{color:rgba(250,246,238,.55)!important}
-html body.ds.ds.ds :is(.brand-hero,.wholesale-band) .cta:not(.secondary){background:var(--ds-cherry)!important;border:1px solid rgba(250,246,238,.35)!important;color:#fff!important}
-html body.ds.ds.ds :is(.brand-hero,.wholesale-band) .cta:not(.secondary):hover{background:var(--ds-cherry-dark)!important}
-html body.ds.ds.ds .brand-hero .cta.secondary{background:transparent!important;border:1px solid rgba(250,246,238,.7)!important;color:var(--ds-cream)!important}
-html body.ds.ds.ds .brand-hero .cta.secondary:hover{background:var(--ds-cream)!important;color:var(--ds-indigo)!important}
+/* ===== Bold homepage: cream hero with large type; wholesale band solid deep indigo (no texture on indigo) ===== */
+html body.ds.ds.ds .brand-hero{background:var(--ds-cream)!important}
+html body.ds.ds.ds .brand-hero h1{color:var(--ds-indigo)!important;font-size:clamp(46px,6vw,84px)!important;line-height:1.02!important;letter-spacing:-.03em!important}
+html body.ds.ds.ds .brand-hero h1 .script{color:var(--ds-cherry)!important}
+html body.ds.ds.ds .brand-hero .hero-copy>p:not(.brand-kicker){font-size:18px!important}
 html body.ds.ds.ds .brand-hero .cta{padding:16px 26px!important;font-size:14px!important}
-html body.ds.ds.ds .wholesale-band{padding:110px 7%!important}
+html body.ds.ds.ds .wholesale-band{background:var(--ds-indigo)!important;padding:110px 7%!important}
 html body.ds.ds.ds .wholesale-band h2{font-size:clamp(36px,4.6vw,62px)!important;line-height:1.05!important;color:#fff!important}
 html body.ds.ds.ds .wholesale-band p{color:rgba(250,246,238,.86)!important}
+html body.ds.ds.ds .wholesale-band .brand-kicker{color:var(--ds-cream)!important;opacity:.75}
+html body.ds.ds.ds .wholesale-band a.cta:not(.secondary){background:var(--ds-cream)!important;border-color:var(--ds-cream)!important;color:var(--ds-indigo)!important}
+html body.ds.ds.ds .wholesale-band a.cta:not(.secondary):hover{background:#fff!important;color:var(--ds-cherry)!important}
 /* bigger section headlines and more air across the homepage */
 html body.ds.ds.ds .site :is(.service-heading h2,.blend-heading h2,.section-intro h2,.story-copy h2,.people-story h2,.venue-editorial h2){font-size:clamp(36px,4.4vw,60px)!important;line-height:1.05!important;letter-spacing:-.025em}
 html body.ds.ds.ds .brand-intro .intro-statement,html body.ds.ds.ds .brand-close h2{font-size:clamp(34px,4.4vw,58px)!important;line-height:1.08!important}
