@@ -86,12 +86,12 @@ const retailProducts = [{"id": "lebrew-burrs", "name": "LEBREW BURRS", "type": "
 const $ = s => document.querySelector(s);
 const id = new URLSearchParams(location.search).get('product') || 'vreugde-coffee';
 const product = retailProducts.find(x => x.id === id) || retailProducts[0];
-let pack = 0;
 let cart = [];
-const packs = [{name: '250 g', factor: 1}, {name: '500 g', factor: 1.85}, {name: '1 kg', factor: 3.5}];
+// One price per product, as in the system. No extra pack sizes until each has a real price.
 const intensityNames = ['', 'Delicate', 'Smooth', 'Balanced', 'Bold', 'Intense'];
 const money = n => 'R' + Math.round(n).toLocaleString('en-ZA');
 const coffee = product.type === 'coffee';
+const isPods = product.id.startsWith('pods-');
 // The coffee shop's own categories (same as data-category on wosc-shop-concept.html). Keep in step with that page.
 const shopCategory = {
   'aeropress': 'machines', 'coffee-plunger': 'machines',
@@ -134,13 +134,9 @@ $('#retail-product').innerHTML = `
         ${Array.from({length: 5}, (_, i) => '<i class="' + (i < product.intensity ? 'on' : '') + '"></i>').join('')}
       </div>
       <small>Flavour strength and body, rather than caffeine content.</small>
-    </div>
-    <p class="retail-pack-label">Choose your pack size</p>
-    <div class="pack-options">
-      ${packs.map((p, i) => `<button type="button" data-pack="${i}" aria-pressed="${i === 0}">${p.name}<small>${money(product.price * p.factor)}</small></button>`).join('')}
     </div>` : ''}
     <div class="product-choices">
-      ${coffee ? `
+      ${coffee && !isPods ? `
       <label>Coffee format
         <select id="retail-format">
           <option>Whole beans</option>
@@ -149,7 +145,7 @@ $('#retail-product').innerHTML = `
           <option>AeroPress grind</option>
         </select>
       </label>` : `
-      <input type="hidden" id="retail-format" value="Single unit">`}
+      <input type="hidden" id="retail-format" value="${isPods ? 'Pack' : 'Single unit'}">`}
       <label>Quantity
         <input id="retail-quantity" type="number" min="1" max="20" value="1">
       </label>
@@ -215,7 +211,7 @@ ${coffee ? `
         <h3>${p.name}</h3>
         <p class="blend-flavour">${p.flavour}</p>
         <div class="blend-bottom">
-          <span>From ${money(p.price)}</span>
+          <span>${money(p.price)}</span>
           <b>${p.type === 'coffee' ? 'View roast ↗' : 'View product ↗'}</b>
         </div>
       </div>
@@ -226,17 +222,11 @@ ${coffee ? `
 
 function update() {
   let quantity = Math.min(20, Math.max(1, Number($('#retail-quantity').value) || 1));
-  let unit = product.price * (coffee ? packs[pack].factor : 1);
+  let unit = product.price;
   $('#retail-price').textContent = money(unit);
-  $('#retail-selection').textContent = (coffee ? packs[pack].name + ' · ' : '') + $('#retail-format').value + ' · Qty ' + quantity;
+  $('#retail-selection').textContent = $('#retail-format').value + ' · Qty ' + quantity;
   return {quantity, unit: Math.round(unit), option: $('#retail-selection').textContent};
 }
-
-document.querySelectorAll('[data-pack]').forEach(b => b.onclick = () => {
-  pack = Number(b.dataset.pack);
-  document.querySelectorAll('[data-pack]').forEach(t => t.setAttribute('aria-pressed', t === b));
-  update();
-});
 
 $('#retail-format').onchange = update;
 $('#retail-quantity').oninput = update;
