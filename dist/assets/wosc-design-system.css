@@ -129,3 +129,11 @@ html body.ds .site .header-title,html body.ds .header-logo .header-title{font-fa
 html body.ds.ds.ds :is(h1,h2,h3,h4){color:var(--ds-indigo)!important}
 html body.ds.ds.ds :is(.wosc-footer,.wholesale-band) :is(h1,h2,h3,h4),html body.ds.ds.ds .service-cards a:nth-child(2) h3{color:#fff!important}
 html body.ds .script{font-style:normal!important;font-weight:400!important;font-size:1.3em;line-height:1}
+@media(min-width:1100px){
+html body.ds .header-main-nav{flex-wrap:nowrap!important;gap:18px!important;flex:1 1 auto;justify-content:center}
+html body.ds .header-main-nav a{white-space:nowrap;font-size:12.5px!important}
+html body.ds .header-account-nav{white-space:nowrap}
+}
+html body.ds .brand-intro .brand-kicker,html body.ds .brand-close .brand-kicker{display:block;width:fit-content;margin:0 auto 30px}
+html body.ds .brand-intro .intro-statement,html body.ds .brand-close h2{display:block;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+html body.ds .header-account-nav a.header-cta-btn{padding:10px 18px!important;border-radius:2px!important;display:inline-block;text-decoration:none!important;white-space:nowrap;font-weight:700}
