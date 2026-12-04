@@ -137,3 +137,8 @@ html body.ds .header-account-nav{white-space:nowrap}
 html body.ds .brand-intro .brand-kicker,html body.ds .brand-close .brand-kicker{display:block;width:fit-content;margin:0 auto 30px}
 html body.ds .brand-intro .intro-statement,html body.ds .brand-close h2{display:block;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
 html body.ds .header-account-nav a.header-cta-btn{padding:10px 18px!important;border-radius:2px!important;display:inline-block;text-decoration:none!important;white-space:nowrap;font-weight:700}
+html body.ds .wosc-footer .footer-news a{background:var(--ds-cream)!important;color:var(--ds-indigo)!important;border-radius:2px}
+html body.ds .wosc-footer .footer-news a:hover{background:#fff!important;color:var(--ds-cherry)!important}
+/* legacy .section{padding:80px 0} was overriding .wrap's side padding on some pages */
+html body.ds .section.wrap{padding-left:24px;padding-right:24px}
+html body.ds .wosc-footer .footer-location{color:var(--ds-cream)!important;opacity:.8}
