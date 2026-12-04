@@ -129,7 +129,7 @@ html body.ds .site .header-title,html body.ds .header-logo .header-title{font-fa
 html body.ds.ds.ds :is(h1,h2,h3,h4){color:var(--ds-indigo)!important}
 html body.ds.ds.ds :is(.wosc-footer,.wholesale-band) :is(h1,h2,h3,h4),html body.ds.ds.ds .service-cards a:nth-child(2) h3{color:#fff!important}
 html body.ds .script{font-style:normal!important;font-weight:400!important;font-size:1.3em;line-height:1}
-@media(min-width:1100px){
+@media(min-width:1360px){
 html body.ds .header-main-nav{flex-wrap:nowrap!important;gap:18px!important;flex:1 1 auto;justify-content:center}
 html body.ds .header-main-nav a{white-space:nowrap;font-size:12.5px!important}
 html body.ds .header-account-nav{white-space:nowrap}
@@ -218,3 +218,27 @@ html body.ds .wosc-footer::before{content:none!important;display:none!important}
 /* intro statement is a <p>, so it was picking up body-copy colour; make it a full-strength heading */
 html body.ds.ds.ds .brand-intro .intro-statement{color:var(--ds-indigo)!important;opacity:1!important;font-weight:800!important}
 html body.ds.ds .blend-collection{background-image:none!important;background-color:var(--ds-cream)!important}
+/* ===== Commercial pages (machines, wholesale, café launch, equipment services): deep indigo hero, solid, no texture ===== */
+html body.ds.commercial :is(section.hero,section.machine-hero){background:var(--ds-indigo)!important;background-image:none!important;border:0!important}
+html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(h1,h2,h3,b,strong){color:#fff!important}
+html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(p,li,span:not(.script),.lead,.intro-lead,.intro,.note,.line){color:rgba(250,246,238,.86)!important}
+html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.kicker,.brand-kicker){color:var(--ds-cream)!important;opacity:.75}
+html body.ds.ds.ds.commercial :is(.hero,.machine-hero) h1{font-size:clamp(40px,5vw,72px)!important;line-height:1.04!important;letter-spacing:-.03em!important}
+html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.btn,.cta){border-radius:2px!important;font-weight:700!important;transition:background .2s,color .2s}
+html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.btn-primary,.btn:first-child){background:var(--ds-cream)!important;border:1px solid var(--ds-cream)!important;color:var(--ds-indigo)!important}
+html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.btn-primary,.btn:first-child):hover{background:#fff!important;color:var(--ds-cherry)!important}
+html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.btn-secondary,.btn-copper,.btn:not(:first-child)){background:transparent!important;border:1px solid rgba(250,246,238,.7)!important;color:var(--ds-cream)!important}
+html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.btn-secondary,.btn-copper,.btn:not(:first-child)):hover{background:var(--ds-cream)!important;color:var(--ds-indigo)!important}
+html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.stat-box,.hero-stats>*,.hero-stats-banner){background:transparent!important;border-color:rgba(250,246,238,.2)!important;box-shadow:none!important}
+html body.ds.ds.ds.commercial .hero-stats-banner{border-top:1px solid rgba(250,246,238,.2)!important}
+/* ===== Cherry accents on cream ===== */
+html body.ds .accent{color:var(--ds-cherry)!important}
+html body.ds.ds .step-badge{background:var(--ds-cherry)!important;color:#fff!important;border-color:var(--ds-cherry)!important}
+html body.ds.ds h2 .script,html body.ds.ds h3 .script{color:var(--ds-cherry)!important;font-weight:400!important}
+/* full nav needs ~1320px; below 1360px use the Menu button instead of letting the header overflow */
+@media(max-width:1359px){
+ html body.ds.ds .site-header .header-main-nav{display:none!important}
+ html body.ds.ds .site-header .header-mobile-menu{display:block!important}
+ html body.ds .site-header.refined-header{display:flex!important;align-items:center;justify-content:space-between;gap:16px}
+ html body.ds .header-logo{margin-right:auto}
+}
