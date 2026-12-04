@@ -244,6 +244,25 @@ html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.stat-box,.hero-stats
 html body.ds.ds.ds.commercial .hero-stats-banner{border-top:1px solid rgba(250,246,238,.2)!important}
 /* ===== Cherry accents on cream ===== */
 html body.ds .accent{color:var(--ds-cherry)!important}
+/* machine product page: rent-to-own block (machines only) */
+html body.ds .rent-own{margin-top:20px;padding:16px;background:var(--ds-cream);border:1px solid rgba(29,31,82,.12);border-radius:12px}
+html body.ds .rent-own-terms{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+html body.ds.ds .rent-term{font:600 14px/1 "Plus Jakarta Sans",system-ui,sans-serif!important;padding:10px 14px!important;border-radius:8px!important;border:1px solid rgba(29,31,82,.18)!important;background:#fff!important;color:var(--ds-ink)!important;cursor:pointer;transition:border-color .15s,background .15s}
+html body.ds.ds .rent-term:hover{border-color:var(--ds-indigo)!important}
+html body.ds.ds .rent-term.is-active{background:var(--ds-indigo)!important;border-color:var(--ds-indigo)!important;color:#fff!important}
+html body.ds .rent-own-panel{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding:18px 20px;background:#fff;border:1px solid rgba(29,31,82,.10);border-radius:10px}
+html body.ds .rent-own-amount{margin:0!important;color:var(--ds-ink)!important;font-size:14px!important;font-weight:600}
+html body.ds .rent-own-amount strong{color:var(--ds-indigo)!important;font-size:26px;font-weight:800;letter-spacing:-.01em;margin-right:6px}
+html body.ds .rent-own-amount span{color:rgba(24,26,68,.7)}
+html body.ds .rent-own-note{margin:4px 0 0!important;font-size:13px!important;color:rgba(24,26,68,.62)!important}
+html body.ds .rent-own-cta{display:flex;align-items:center;gap:14px}
+html body.ds .rent-own-label{font-weight:800;color:var(--ds-cherry);font-size:15px}
+html body.ds.ds .rent-own-more{font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif!important;padding:12px 18px!important;border-radius:8px!important;background:transparent!important;color:var(--ds-indigo)!important;border:1.5px solid var(--ds-indigo)!important;cursor:pointer}
+html body.ds.ds .rent-own-more:hover,html body.ds.ds .rent-own-more[aria-expanded="true"]{background:var(--ds-indigo)!important;color:#fff!important}
+html body.ds .rent-own-info p{margin:12px 4px 0!important;font-size:14px!important}
+html body.ds .rent-own-placeholder{margin:10px 4px 0!important;font-size:12px!important;color:rgba(24,26,68,.55)!important;font-style:italic}
+@media(max-width:640px){html body.ds .rent-own{padding:12px}html body.ds .rent-own-terms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}html body.ds.ds .rent-term{padding:10px 4px!important;font-size:12.5px!important;text-align:center}html body.ds .rent-own-panel{padding:16px}}
+html body.ds .rent-own-placeholder[hidden],html body.ds .rent-own-info[hidden]{display:none!important}
 /* hardware page: pointer to the café pantry in the coffee shop */
 html body.ds .pantry-pointer{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin:48px 0 8px;padding:32px 36px 34px;background:#fff;border:1px solid rgba(29,31,82,.14);border-top:3px solid var(--ds-indigo);border-radius:10px}
 html body.ds .pantry-pointer>div{flex:1 1 420px}

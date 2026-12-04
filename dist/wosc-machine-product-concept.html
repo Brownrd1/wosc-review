@@ -123,6 +123,39 @@ if (x.supported_parts && x.supported_parts.length > 0) {
   </section>`;
 }
 
+// Rent-to-own: machines only. Amounts come from the rent-to-own provider, so they are NOT calculated here.
+// To show real figures, give the product a rent object, e.g. rent: { '60m': 2114.71, '12m': ..., '6m': ..., '6w': ... }
+const rentTerms = [
+  { key: '6w', label: '6 weeks', unit: 'over 6 weeks' },
+  { key: '6m', label: '6 months', unit: 'per month · 6 months' },
+  { key: '12m', label: '12 months', unit: 'per month · 12 months' },
+  { key: '60m', label: '60 months', unit: 'per month · 60 months' }
+];
+let rentHtml = '';
+if (x.category === 'machines') {
+  const startTerm = rentTerms[rentTerms.length - 1];
+  rentHtml = `
+  <div class="rent-own" id="rent-own">
+    <div class="rent-own-terms" role="tablist" aria-label="Rent-to-own term">
+      ${rentTerms.map(t => `<button type="button" role="tab" class="rent-term${t === startTerm ? ' is-active' : ''}" aria-selected="${t === startTerm}" data-term="${t.key}">${t.label}</button>`).join('')}
+    </div>
+    <div class="rent-own-panel">
+      <div class="rent-own-figure">
+        <p class="rent-own-amount"><strong id="rent-amount">R —</strong> <span id="rent-unit">${startTerm.unit}</span></p>
+        <p class="rent-own-note" id="rent-note">Predictable monthly rental over 60 months.</p>
+      </div>
+      <div class="rent-own-cta">
+        <span class="rent-own-label">Rent-to-own</span>
+        <button type="button" class="rent-own-more" aria-expanded="false" aria-controls="rent-own-info">Learn more</button>
+      </div>
+    </div>
+    <div class="rent-own-info" id="rent-own-info" hidden>
+      <p>Spread the cost of ${x.name} over a fixed term instead of paying upfront. Terms, approval and the final amount are set by our rent-to-own partner.</p>
+    </div>
+    <p class="rent-own-placeholder" id="rent-placeholder">Concept: monthly amounts will come from the rent-to-own provider.</p>
+  </div>`;
+}
+
 // If this item is a part, show which machines it fits
 let partHostHtml = '';
 if (x.compatible_machines && x.compatible_machines.length > 0) {
@@ -164,6 +197,7 @@ $('#product-page').innerHTML = `
     <button class="purchase-action" id="product-action" style="margin-top:16px;">
       ${isCommercial ? 'Request Equipment Package Quote' : 'Add to Cart'}
     </button>
+    ${rentHtml}
     <div id="cart-feedback" role="status"></div>
     <div class="purchase-assurance" style="margin-top:24px;">
       <h3>Cape Town Support & Service</h3>
@@ -200,4 +234,30 @@ ${compatibleCardsHtml}
 $('#product-action').onclick = () => {
   $('#cart-feedback').innerHTML = '<div style="background:#eef4f9; border:1px solid #c9daea; padding:12px; margin-top:12px; border-radius:4px;"><strong>Enquiry Recorded:</strong> ' + x.name + '<br>Our Cape Town commercial equipment advisor will contact you with package pricing and installation specs.<br><a href="wosc-contact-notes.html" style="color:#1D1F52; font-weight:bold; text-decoration:underline;">Proceed to Consultation Form →</a></div>';
 };
+
+// Rent-to-own term switcher
+if ($('#rent-own')) {
+  const rentMoney = n => 'R ' + n.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const showTerm = key => {
+    const t = rentTerms.find(r => r.key === key);
+    const amount = x.rent && x.rent[key];
+    document.querySelectorAll('.rent-term').forEach(b => {
+      const on = b.dataset.term === key;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on);
+    });
+    $('#rent-amount').textContent = amount ? rentMoney(amount) : 'R —';
+    $('#rent-unit').textContent = t.unit;
+    $('#rent-note').textContent = key === '6w' ? 'Short-term rental over 6 weeks.' : 'Predictable monthly rental over ' + t.label + '.';
+  };
+  document.querySelectorAll('.rent-term').forEach(b => b.addEventListener('click', () => showTerm(b.dataset.term)));
+  showTerm('60m');
+  if (x.rent) $('#rent-placeholder').hidden = true;
+  const more = document.querySelector('.rent-own-more');
+  more.addEventListener('click', () => {
+    const open = more.getAttribute('aria-expanded') !== 'true';
+    more.setAttribute('aria-expanded', open);
+    $('#rent-own-info').hidden = !open;
+  });
+}
 </script></body></html>
