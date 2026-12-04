@@ -215,3 +215,5 @@ html body.ds .machine-routes{gap:18px!important}
 html body.ds .wosc-footer::before{content:none!important;display:none!important}
 
 
+/* intro statement is a <p>, so it was picking up body-copy colour; make it a full-strength heading */
+html body.ds.ds.ds .brand-intro .intro-statement{color:var(--ds-indigo)!important;opacity:1!important;font-weight:800!important}
