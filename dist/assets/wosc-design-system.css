@@ -242,6 +242,7 @@ html body.ds.ds.ds.commercial :is(.hero,.machine-hero) :is(.stat-box,.hero-stats
 html body.ds.ds.ds.commercial .hero-stats-banner{border-top:1px solid rgba(250,246,238,.2)!important}
 /* ===== Cherry accents on cream ===== */
 html body.ds .accent{color:var(--ds-cherry)!important}
+html body.ds.ds.ds .card-tag{background:var(--ds-cherry)!important;color:#fff!important;border-color:var(--ds-cherry)!important}
 html body.ds.ds .step-badge{background:var(--ds-cherry)!important;color:#fff!important;border-color:var(--ds-cherry)!important}
 html body.ds.ds h2 .script,html body.ds.ds h3 .script{color:var(--ds-cherry)!important;font-weight:400!important}
 /* full nav needs ~1320px; below 1360px use the Menu button instead of letting the header overflow */
