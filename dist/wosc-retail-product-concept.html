@@ -157,21 +157,14 @@ $('#retail-product').innerHTML = `
   </div>
 </section>
 
-<nav class="product-nav">
-  <a href="#retail-taste">${coffee ? 'Taste & Character' : 'Product Details'}</a>
-  <a href="#retail-specs">${coffee ? 'Coffee Details' : 'Specifications'}</a>
-  <a href="#retail-guide">Buying Guide</a>
-  <a href="#retail-care">Care & Storage</a>
-</nav>
-
-<section class="product-editorial" id="retail-taste">
-  <p class="brand-kicker">${coffee ? 'A CUP WITH CHARACTER' : 'THE DETAILS THAT MATTER'}</p>
-  <h2>${coffee ? 'Flavour Profile' : 'Practical Precision'}</h2>
-  <p>${coffee ? product.flavour + ' Profiled and small-batch roasted at our Cape Town roastery for exceptional balance and clarity.' : product.description}</p>
-</section>
-
-<section class="product-editorial" id="retail-specs">
-  <h2>${coffee ? 'Coffee Details' : 'Specifications'}</h2>
+<section class="product-editorial product-about" id="retail-about">
+  <div class="product-about-text">
+    <p class="brand-kicker">${coffee ? 'A CUP WITH CHARACTER' : 'THE DETAILS THAT MATTER'}</p>
+    <h2>${coffee ? 'About this coffee' : 'About this product'}</h2>
+    <p>${coffee ? product.flavour + ' Profiled and small-batch roasted at our Cape Town roastery for exceptional balance and clarity.' : product.description}</p>
+  </div>
+  <div class="product-about-specs">
+  <h3>${coffee ? 'Coffee details' : 'Specifications'}</h3>
   <table class="spec-table">
     <tbody>
       ${coffee ? `
@@ -186,7 +179,19 @@ $('#retail-product').innerHTML = `
       `}
     </tbody>
   </table>
+  </div>
 </section>
+
+${coffee ? `
+<section class="product-editorial product-fresh" id="retail-care">
+  <p class="brand-kicker">STORAGE</p>
+  <h2>Keeping it fresh</h2>
+  <div class="product-fresh-grid">
+    <div><h3>Airtight and dark</h3><p>Keep the beans sealed in their valve bag or an airtight container, away from light, heat and moisture.</p></div>
+    <div><h3>Not in the fridge</h3><p>A cool cupboard is best. Fridge moisture and smells get into the beans.</p></div>
+    <div><h3>Grind just before brewing</h3><p>Whole beans hold their flavour far longer than ground coffee, so grind only what you need.</p></div>
+  </div>
+</section>` : ''}
 
 <section class="product-editorial tint retail-recommendations">
   <p class="brand-kicker">KEEP EXPLORING THE COLLECTION</p>
