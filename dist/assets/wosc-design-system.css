@@ -160,3 +160,16 @@ html body.ds.ds .blend-image span,html body.ds.ds .card-badge{background:var(--d
 /* header button stays indigo so red is reserved for page actions */
 html body.ds.ds .header-account-nav a.header-cta-btn{background:var(--ds-indigo)!important;border-color:var(--ds-indigo)!important;color:#fff!important}
 html body.ds.ds .header-account-nav a.header-cta-btn:hover{background:var(--ds-cherry)!important;border-color:var(--ds-cherry)!important}
+/* ---- Pattern system ----
+   E  "Large milk scales": feature bands. White + cream scales, fading to plain cream top and bottom.
+   C  "Milk foam": quiet texture in selected areas. White hairlines on cream. */
+html body.ds .brand-intro,html body.ds .brand-close{
+ background-color:#FAF6EE!important;
+ background-image:linear-gradient(180deg,#FAF6EE 0,rgba(250,246,238,0) 30%,rgba(250,246,238,0) 70%,#FAF6EE 100%),url(wosc-wave-milk.svg)!important;
+ background-size:auto,96px 48px!important;background-repeat:no-repeat,repeat!important;background-position:0 0,center top!important}
+html body.ds .brand-intro::before,html body.ds .brand-close::before{content:none}
+html body.ds .brand-intro>*,html body.ds .brand-close>*{background:none!important;box-shadow:none!important}
+html body.ds .brand-intro .intro-statement,html body.ds .brand-close h2{padding:0!important}
+html body.ds .brand-intro p:not(.intro-statement):not(.brand-kicker){padding:0!important}
+html body.ds :is(.blend-collection,.shop-intro,.product-editorial.tint,main.planning-page){
+ background-color:#FAF6EE!important;background-image:url(wosc-wave-foam.svg)!important;background-size:56px 28px!important;background-repeat:repeat!important}
