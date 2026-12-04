@@ -221,7 +221,10 @@ html body.ds.ds .blend-collection{background-image:none!important;background-col
 /* ===== Commercial pages (machines, wholesale, café launch, equipment services): deep indigo hero, solid, no texture ===== */
 html body.ds.commercial :is(section.hero,section.machine-hero){background:var(--ds-indigo)!important;background-image:none!important;border:0!important}
 /* machine shop hero sits inside .wrap: paint the indigo full width without moving the text, and give it room */
-html body.ds.ds.commercial section.machine-hero{box-shadow:0 0 0 100vmax var(--ds-indigo)!important;clip-path:inset(0 -100vmax)!important;padding:72px 0 80px!important;margin-bottom:56px!important}
+html body.ds.ds.commercial section.machine-hero{box-shadow:0 0 0 100vmax var(--ds-indigo)!important;clip-path:inset(0 -100vmax)!important;padding:72px 0 80px!important;margin-bottom:56px!important;position:relative;isolation:isolate}
+/* photo band: machine image behind a deep indigo fade (solid under the text, opening to the right) */
+html body.ds.ds.commercial section.machine-hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:linear-gradient(90deg,rgba(20,22,61,.97) 0,rgba(29,31,82,.93) 38%,rgba(29,31,82,.55) 72%,rgba(29,31,82,.35) 100%),url(9235140dc08cf4ed0133.jpg) right 8% center/cover no-repeat}
+@media(max-width:900px){html body.ds.ds.commercial section.machine-hero::before{background:linear-gradient(180deg,rgba(20,22,61,.9) 0,rgba(29,31,82,.86) 100%),url(9235140dc08cf4ed0133.jpg) center 45%/cover no-repeat}}
 html body.ds.ds.commercial section.machine-hero .intro-lead{max-width:62ch;margin-top:20px!important}
 html body.ds.ds.commercial section.machine-hero h1{margin:14px 0 0!important}
 @media(max-width:640px){html body.ds.ds.commercial section.machine-hero{padding:48px 0 56px!important;margin-bottom:36px!important}}
