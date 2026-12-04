@@ -65,7 +65,7 @@ html body.ds figcaption{font:500 11px var(--ds-sans);color:rgba(24,26,68,.7)}
 html body.ds .tag{display:none}
 /* footer: indigo with pattern edge */
 html body.ds .wosc-footer{background:var(--ds-indigo);color:var(--ds-cream);position:relative;padding-top:56px}
-html body.ds .wosc-footer::before{content:"";position:absolute;inset:0 0 auto 0;height:48px;background:url(wosc-seigaiha-indigo.svg) 0 0/48px 24px}
+html body.ds .wosc-footer::before{content:"";position:absolute;inset:0 0 auto 0;height:48px}
 html body.ds .wosc-footer h2,html body.ds .wosc-footer h3{font-family:var(--ds-sans);color:#fff}
 html body.ds .wosc-footer p,html body.ds .wosc-footer a,html body.ds .wosc-footer span{color:var(--ds-cream);font-family:var(--ds-sans)}
 html body.ds .wosc-footer .footer-kicker{color:#fff;opacity:.8}
@@ -211,3 +211,7 @@ html body.ds .launch-teaser h3,html body.ds .machine-routes article h3{margin:10
 html body.ds .launch-teaser p:not(.brand-kicker),html body.ds .machine-routes article p{margin:0 0 20px!important;max-width:46ch}
 html body.ds .machine-routes{gap:18px!important}
 @media(max-width:640px){html body.ds .launch-teaser,html body.ds .machine-routes article{padding:24px 22px 26px!important}}
+/* footer: solid deep indigo, no pattern on indigo */
+html body.ds .wosc-footer::before{content:none!important;display:none!important}
+
+
