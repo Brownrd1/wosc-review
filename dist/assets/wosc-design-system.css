@@ -207,3 +207,5 @@ html body.ds.ds.ds .brand-intro .intro-statement,html body.ds.ds.ds .brand-close
  html body.ds .header-account-nav{display:flex!important;flex:0 0 auto;border:0!important;padding:0!important;margin:0!important}
  html body.ds .header-mobile-menu{flex:0 0 auto;display:block!important}
 }
+/* script accent must not push its line apart */
+html body.ds .script{line-height:0!important;vertical-align:baseline}
