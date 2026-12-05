@@ -557,3 +557,8 @@ html body.ds .vis-split>figure>img,html body.ds .vis-split>figure>.vis-ph{height
 }
 @media(max-width:640px){html body.ds .vis-strip>figure{flex-basis:62vw}html body.ds .vis-strip.is-3>figure{flex-basis:72vw}}
 html body.ds .vis-strip:not(.is-3)>figure{flex-basis:clamp(200px,calc((min(100vw,1344px) - 48px - 3*20px)/4),309px)}
+/* home page, round 2: fewer and smaller photos so the business message leads */
+html body.ds.ds.ds.ds .home-experience .blend-image{aspect-ratio:16/11!important}
+html body.ds.ds.ds.ds .home-experience :is(.equipment-story,.event-feature) img{max-height:340px!important}
+html body.ds.ds.ds.ds .home-experience .venue-wide img{height:clamp(220px,24vw,340px)!important}
+@media(max-width:640px){html body.ds.ds.ds.ds .home-experience :is(.equipment-story,.event-feature) img{max-height:240px!important}}
