@@ -614,3 +614,15 @@ html body.ds.ds.ds.ds .cost-table thead th,html body.ds.ds.ds.ds main table thea
 html body.ds.ds.ds.ds :is(.section-dark,.b2b-navy-band,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.stat-box,.turnkey-item,.service-card){border-color:rgba(250,246,238,.2)!important}
 /* machines hub hero: solid near-black, no photo under a fade */
 html body.ds.ds.ds.commercial section.machine-hero::before{background:var(--ds-night)!important}
+/* ===== red, used sparingly: one script word in each hero heading, text links, and key totals ===== */
+:root{--ds-cherry-light:#E5646F}
+/* on near-black the dark cherry is too dim, so use a lighter red */
+html body.ds.ds.ds.ds.commercial :is(.hero,.machine-hero) h1 .script,
+html body.ds.ds.ds.ds :is(.section-dark,.b2b-navy-band,.wholesale-band,section.callout,.roastery-advantage) :is(.accent,.script){color:var(--ds-cherry-light)!important}
+html body.ds.ds.ds.ds section.hero.hero--photo:not(.x) h1 .script{font-size:1.18em}
+/* "Explore ... ↗" links on light backgrounds */
+html body.ds.ds.ds.ds main :is(.text-action,.service-link):not(footer *){color:var(--ds-cherry)!important;border-bottom-color:var(--ds-cherry)!important}
+html body.ds.ds.ds.ds main :is(.text-action,.service-link):not(footer *):hover{color:var(--ds-indigo)!important;border-bottom-color:var(--ds-indigo)!important}
+/* totals in tables */
+html body.ds.ds.ds.ds .cost-table .total-row td.num,html body.ds.ds.ds.ds .cost-table .total-row td.num strong{color:var(--ds-cherry)!important}
+html body.ds.ds.ds.ds main .vis-list .text-action{font-size:15px!important}
