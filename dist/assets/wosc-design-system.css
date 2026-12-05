@@ -222,24 +222,26 @@ html body.ds.ds .blend-collection{background-image:none!important;background-col
 html body.ds.commercial :is(section.hero,section.machine-hero){background:var(--ds-indigo)!important;background-image:none!important;border:0!important}
 /* machine shop hero sits inside .wrap: paint the indigo full width without moving the text, and give it room */
 html body.ds.ds.commercial section.machine-hero{box-shadow:0 0 0 100vmax var(--ds-indigo)!important;clip-path:inset(0 -100vmax)!important;padding:72px 0 80px!important;margin-bottom:56px!important;position:relative;isolation:isolate}
-/* photo hero (opt-in: <section class="hero hero--photo">): the page's photo fills the whole band behind a deep indigo fade, text on top */
-html body.ds.ds.ds section.hero.hero--photo{display:flex!important;align-items:center;position:relative;isolation:isolate;overflow:hidden;min-height:clamp(560px,76vh,760px)!important;background:var(--ds-indigo-deep)!important;padding:0!important}
-html body.ds.ds.ds section.hero.hero--photo .hero-image-wrap{position:absolute!important;inset:0!important;z-index:-2;margin:0!important;height:auto!important;border-radius:0!important;box-shadow:none!important}
+/* photo hero (opt-in: <section class="hero hero--photo">): text on the shared edge, the photo beside it, uncovered.
+   Commercial pages keep their indigo panel, other pages use cream. No overlay: the photo is shown as it is. */
+html body.ds.ds.ds section.hero.hero--photo{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;column-gap:clamp(32px,5vw,80px);position:relative;overflow:hidden;min-height:clamp(520px,72vh,720px)!important;padding:0 0 0 max(24px,calc((100% - 1296px)/2))!important;border:0!important}
+html body.ds.ds.ds.ds:not(.commercial) section.hero.hero--photo{background:var(--ds-cream)!important;background-image:none!important}
+html body.ds.ds.ds section.hero.hero--photo::before,html body.ds.ds.ds section.hero.hero--photo::after{display:none!important;content:none!important}
+html body.ds.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy){grid-column:1;grid-row:1;align-self:center;width:auto!important;max-width:620px!important;margin:0!important;padding:80px 0!important;background:none!important}
+html body.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy)>*{max-width:none}
+html body.ds.ds.ds section.hero.hero--photo :is(.hero-image-wrap,>img){grid-column:2;grid-row:1;position:relative!important;inset:auto!important;z-index:auto;margin:0!important;height:100%!important;min-height:0!important;border-radius:0!important;box-shadow:none!important}
 html body.ds.ds.ds section.hero.hero--photo .hero-image-wrap::before,html body.ds.ds.ds section.hero.hero--photo .hero-image-wrap::after{display:none!important}
-html body.ds.ds.ds section.hero.hero--photo :is(.hero-image-wrap img,>img){width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;object-fit:cover;object-position:var(--hero-photo-pos,75% 60%);border-radius:0!important}
-/* layout where the photo is a direct child of the hero (equipment services) */
-html body.ds.ds.ds section.hero.hero--photo>img{position:absolute!important;inset:0!important;z-index:-2;margin:0!important;grid-area:auto!important}
-html body.ds.ds.ds section.hero.hero--photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,22,61,.97) 0,rgba(29,31,82,.92) 36%,rgba(29,31,82,.55) 66%,rgba(29,31,82,.25) 100%)}
-html body.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy){position:relative;width:100%;max-width:1320px;margin:0 auto!important;padding:104px clamp(24px,5vw,72px) 96px!important;background:none!important}
-html body.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy)>*{max-width:760px}
+html body.ds.ds.ds section.hero.hero--photo :is(.hero-image-wrap img,>img){display:block;width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;object-fit:cover;object-position:var(--hero-photo-pos,50% 50%);border-radius:0!important}
+html body.ds.ds.ds.ds:not(.commercial) section.hero.hero--photo h1{color:var(--ds-indigo)!important;font-size:clamp(40px,4.6vw,68px)!important;line-height:1.04!important;letter-spacing:-.03em!important}
+html body.ds.ds.ds.ds:not(.commercial) section.hero.hero--photo :is(p,.lead){color:var(--ds-ink)!important}
 /* a lone hero button is the main action: solid cream */
 html body.ds.ds.ds.ds section.hero .hero-copy>a.btn:first-of-type{background:var(--ds-cream)!important;color:var(--ds-indigo)!important;border-color:var(--ds-cream)!important}
 html body.ds.ds.ds.ds section.hero .hero-copy>a.btn:first-of-type:hover{background:#fff!important;color:var(--ds-cherry)!important}
 @media(max-width:900px){
-html body.ds.ds.ds section.hero.hero--photo{min-height:0!important}
-html body.ds.ds.ds section.hero.hero--photo::after{background:linear-gradient(180deg,rgba(20,22,61,.88) 0,rgba(29,31,82,.92) 55%,rgba(20,22,61,.97) 100%)}
-html body.ds.ds.ds section.hero.hero--photo :is(.hero-image-wrap img,>img){object-position:var(--hero-photo-pos-sm,60% 40%)}
-html body.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy){padding:64px 24px 56px!important}
+html body.ds.ds.ds section.hero.hero--photo{grid-template-columns:1fr;min-height:0!important;padding:0!important}
+html body.ds.ds.ds section.hero.hero--photo :is(.hero-image-wrap,>img){grid-column:1;grid-row:1;aspect-ratio:4/3;height:auto!important}
+html body.ds.ds.ds section.hero.hero--photo :is(.hero-image-wrap img,>img){object-position:var(--hero-photo-pos-sm,50% 50%)}
+html body.ds.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy){grid-row:2;max-width:none!important;padding:40px 24px 56px!important}
 }
 /* full-bleed bands are sized with vw, which includes the scrollbar: never let that make the page scroll sideways */
 html:has(body.ds.commercial),html body.ds.commercial{overflow-x:clip}
@@ -415,11 +417,11 @@ html body.ds.ds.ds.ds main .btn-card{min-height:44px!important;font-size:13.5px!
 html body.ds.ds.ds.ds main .btn.btn-light{background:var(--ds-cream)!important;color:var(--ds-indigo)!important;border-color:var(--ds-cream)!important}
 html body.ds.ds.ds.ds main :is(.text-action,.service-link):not(footer *){font-size:14px!important;font-weight:700!important;color:var(--ds-indigo)!important;text-decoration:none!important;border-bottom:1.5px solid currentColor!important;padding-bottom:3px!important}
 /* dark backgrounds */
-html body.ds.ds.ds.ds main :is(.section-dark,.b2b-navy-band,.hero--photo,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn:not(.btn-secondary):not(.btn-copper),.cta:not(.secondary),.btn.btn-light){background:var(--ds-cream)!important;color:var(--ds-indigo)!important;border-color:var(--ds-cream)!important}
-html body.ds.ds.ds.ds main :is(.section-dark,.b2b-navy-band,.hero--photo,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn:not(.btn-secondary):not(.btn-copper),.cta:not(.secondary),.btn.btn-light):hover{background:#fff!important;border-color:#fff!important}
-html body.ds.ds.ds.ds main :is(.section-dark,.b2b-navy-band,.hero--photo,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn.btn-secondary,.btn.btn-copper,.cta.secondary){background:transparent!important;color:var(--ds-cream)!important;border-color:rgba(250,246,238,.6)!important}
-html body.ds.ds.ds.ds main :is(.section-dark,.b2b-navy-band,.hero--photo,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn.btn-secondary,.btn.btn-copper,.cta.secondary):hover{background:rgba(250,246,238,.12)!important;border-color:var(--ds-cream)!important}
-html body.ds.ds.ds.ds main :is(.section-dark,.b2b-navy-band,.hero--photo,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.text-action,.service-link){color:var(--ds-cream)!important}
+html body.ds.ds.ds.ds main :is(.section-dark,.b2b-navy-band,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn:not(.btn-secondary):not(.btn-copper),.cta:not(.secondary),.btn.btn-light){background:var(--ds-cream)!important;color:var(--ds-indigo)!important;border-color:var(--ds-cream)!important}
+html body.ds.ds.ds.ds main :is(.section-dark,.b2b-navy-band,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn:not(.btn-secondary):not(.btn-copper),.cta:not(.secondary),.btn.btn-light):hover{background:#fff!important;border-color:#fff!important}
+html body.ds.ds.ds.ds main :is(.section-dark,.b2b-navy-band,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn.btn-secondary,.btn.btn-copper,.cta.secondary){background:transparent!important;color:var(--ds-cream)!important;border-color:rgba(250,246,238,.6)!important}
+html body.ds.ds.ds.ds main :is(.section-dark,.b2b-navy-band,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn.btn-secondary,.btn.btn-copper,.cta.secondary):hover{background:rgba(250,246,238,.12)!important;border-color:var(--ds-cream)!important}
+html body.ds.ds.ds.ds main :is(.section-dark,.b2b-navy-band,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.text-action,.service-link){color:var(--ds-cream)!important}
 /* Home: section intros and the showroom opening sit on the shared edge */
 html body.ds.ds.ds.ds .home-experience :is(.section-intro,.venue-opening){padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;max-width:none!important;width:auto!important}
 /* Footer on the same edge as the header and content */
@@ -441,8 +443,78 @@ html body.ds.ds.ds.ds .home-experience .blend-bottom{font-size:13px!important}
 html body.ds.ds.ds.ds .home-experience .blend-body :is(small,span,dt,dd,label){font-size:12.5px!important}
 @media (max-width:760px){html body.ds.ds.ds.ds .home-experience .machine-routes{padding-left:0!important}}
 
-/* photo hero text on any page (commercial pages already had this) */
-html body.ds.ds.ds section.hero.hero--photo :is(h1,h2,h3,b,strong){color:#fff!important}
-html body.ds.ds.ds section.hero.hero--photo :is(p,li,.lead){color:rgba(250,246,238,.86)!important}
-html body.ds.ds.ds section.hero.hero--photo .kicker{color:var(--ds-cream)!important;opacity:.75}
-html body.ds.ds.ds section.hero.hero--photo h1{font-size:clamp(40px,5vw,72px)!important;line-height:1.04!important;letter-spacing:-.03em!important}
+/* commercial photo heroes sit on indigo: cream buttons */
+html body.ds.ds.ds.ds.commercial main :is(.hero--photo,.b2b-navy-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn:not(.btn-secondary):not(.btn-copper),.cta:not(.secondary),.btn.btn-light){background:var(--ds-cream)!important;color:var(--ds-indigo)!important;border-color:var(--ds-cream)!important}
+html body.ds.ds.ds.ds.commercial main :is(.hero--photo,.b2b-navy-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn:not(.btn-secondary):not(.btn-copper),.cta:not(.secondary),.btn.btn-light):hover{background:#fff!important;border-color:#fff!important}
+html body.ds.ds.ds.ds.commercial main :is(.hero--photo,.b2b-navy-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn.btn-secondary,.btn.btn-copper,.cta.secondary){background:transparent!important;color:var(--ds-cream)!important;border-color:rgba(250,246,238,.6)!important}
+html body.ds.ds.ds.ds.commercial main :is(.hero--photo,.b2b-navy-band,section.callout,.roastery-advantage,.machine-hero) :is(.btn.btn-secondary,.btn.btn-copper,.cta.secondary):hover{background:rgba(250,246,238,.12)!important;border-color:var(--ds-cream)!important}
+html body.ds.ds.ds.ds.commercial main :is(.hero--photo,.b2b-navy-band,section.callout,.roastery-advantage,.machine-hero) :is(.text-action,.service-link){color:var(--ds-cream)!important}
+
+/* ===== Image-led sections (vis-*) =====
+   vis-edge   : content on the shared 72px edge
+   vis        : section spacing
+   vis-head   : kicker + short heading + one line
+   vis-mosaic : Instagram-style grid of mixed sizes (.is-tall, .is-wide, .is-big)
+   vis-strip  : row of 4:5 portrait cards that swipes sideways on phones
+   vis-split  : photo and text side by side (.is-reverse puts the photo right)
+   vis-full   : full-width photo, nothing on top
+   vis-ph     : clearly labelled empty frame where WOSC still needs a photo
+   Rule: text never sits on a photo. */
+html body.ds main.vis-page{padding:0!important;max-width:none!important;margin:0!important}
+html body.ds .vis-edge{padding-left:max(24px,calc((100% - 1296px)/2))!important;padding-right:max(24px,calc((100% - 1296px)/2))!important;box-sizing:border-box}
+html body.ds .vis{padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px)}
+html body.ds .vis+.vis{padding-top:0}
+html body.ds .vis.is-tint{background:#F3ECDF;padding-top:clamp(56px,7vw,104px)}
+html body.ds .vis-head{max-width:660px;margin-bottom:clamp(28px,3.2vw,48px)}
+html body.ds .vis-head h2{margin:10px 0 12px!important}
+html body.ds .vis-head p{margin:0!important}
+html body.ds .vis-head.is-row{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+html body.ds .vis-head.is-row>div{max-width:660px}
+html body.ds .vis figure{margin:0}
+html body.ds .vis figcaption,html body.ds .vis-cap{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:18px;line-height:1.35;color:rgba(29,31,82,.78);margin-top:10px}
+/* mosaic */
+html body.ds .vis-mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,250px);gap:clamp(8px,1vw,14px)}
+html body.ds .vis-mosaic>figure{position:relative;overflow:hidden;background:#EFE7D6}
+html body.ds .vis-mosaic>figure.is-tall{grid-row:span 2}
+html body.ds .vis-mosaic>figure.is-wide{grid-column:span 2}
+html body.ds .vis-mosaic>figure.is-big{grid-row:span 2;grid-column:span 2}
+html body.ds .vis-mosaic>figure>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+html body.ds .vis-mosaic>figure:hover>img{transform:scale(1.04)}
+html body.ds .vis-mosaic>figure>.vis-ph{height:100%}
+/* strip */
+html body.ds .vis-strip{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(24px,calc((100% - 1296px)/2));padding-bottom:14px;scrollbar-width:thin;scrollbar-color:rgba(29,31,82,.3) transparent}
+html body.ds .vis-strip>figure{flex:0 0 clamp(240px,calc((min(100vw,1344px) - 48px - 3*20px)/4),320px);scroll-snap-align:start}
+html body.ds .vis-strip>figure>img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover}
+html body.ds .vis-strip>figure>.vis-ph{width:100%;aspect-ratio:4/5}
+html body.ds .vis-strip .vis-step{display:block;margin-top:14px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ds-cherry)}
+html body.ds .vis-strip h3{font-size:19px!important;margin:6px 0 6px!important;color:var(--ds-indigo)}
+html body.ds .vis-strip p{font-size:15px!important;line-height:1.55;margin:0!important;color:var(--ds-ink)}
+/* split */
+html body.ds .vis-split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:center}
+html body.ds .vis-split.is-reverse>figure{order:2}
+html body.ds .vis-split>figure>img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover}
+html body.ds .vis-split>figure>.vis-ph{width:100%;aspect-ratio:5/4}
+html body.ds .vis-split .vis-list{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:18px}
+html body.ds .vis-split .vis-list li{padding-top:16px;border-top:1px solid rgba(29,31,82,.14)}
+html body.ds .vis-split .vis-list strong{display:block;color:var(--ds-indigo);font-size:17px;margin-bottom:4px}
+html body.ds .vis-split .vis-list span{font-size:15px;line-height:1.55;color:var(--ds-ink)}
+/* full width */
+html body.ds .vis-full>img{display:block;width:100%;height:clamp(280px,40vw,600px);object-fit:cover;object-position:var(--pos,50% 50%)}
+html body.ds .vis-full>figcaption{padding-left:max(24px,calc((100% - 1296px)/2));padding-right:24px}
+/* photo needed */
+html body.ds .vis-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px;box-sizing:border-box;background:repeating-linear-gradient(135deg,#EFE7D6 0 14px,#F5EFE3 14px 28px);outline:1px dashed rgba(29,31,82,.35);outline-offset:-1px;color:var(--ds-indigo)}
+html body.ds .vis-ph b{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ds-cherry)}
+html body.ds .vis-ph span{font-size:14px;line-height:1.4;max-width:24ch}
+@media(max-width:900px){
+html body.ds .vis-split{grid-template-columns:1fr}
+html body.ds .vis-split.is-reverse>figure{order:0}
+html body.ds .vis-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
+html body.ds .vis-mosaic>figure.is-wide{grid-column:span 2}
+}
+@media(max-width:640px){
+html body.ds .vis-strip>figure{flex-basis:72vw}
+}
+html body.ds.ds.ds.ds .home-experience > section.vis-bleed{padding-left:0!important;padding-right:0!important}
+html body.ds .vis-strip>figure>img[src*="products/"]{object-fit:contain;background:#fff;padding:18px;box-sizing:border-box}
+html body.ds.ds figure.vis-full{margin:0!important;max-width:none!important;width:100%!important;padding:0!important}
+html body.ds .vis-strip>figure>img+h3{margin-top:14px!important}
