@@ -5,400 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Commercial Equipment & Machine Compatibility Hub | WOSC Cape Town</title>
-  <style>
-    :root {
-      --navy: #142b45;
-      --navy-light: #1e3d61;
-      --navy-dark: #0d1e31;
-      --espresso: #403026;
-      --espresso-dark: #2c2018;
-      --cream-bg: #fbf8f3;
-      --cream-card: #fbf9f5;
-      --cream-subtle: #f5eee6;
-      --copper: #8b684e;
-      --copper-light: #c29a77;
-      --text-muted: #6a5a4f;
-      --border-warm: #ded2c4;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--cream-bg);
-      color: var(--espresso);
-      font: 15px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-
-    /* Store Switcher */
-    .store-switcher {
-      background: #2a3c50;
-      color: #ffffff;
-      padding: 10px 20px;
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .store-switcher span { opacity: 0.9; }
-    .switcher-btn {
-      background: #ffffff;
-      color: var(--navy);
-      font-weight: 700;
-      padding: 5px 14px;
-      border-radius: 4px;
-      font-size: 12px;
-      transition: background 0.2s;
-    }
-    .switcher-btn:hover { background: #f0e6dc; }
-
-    /* Header */
-    .legacy-unused-header {
-      padding: 18px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-bottom: 1px solid var(--border-warm);
-      background: #ffffff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .logo-wrap { display: flex; align-items: center; gap: 12px; }
-    .logo { font: bold 26px/1 Georgia, serif; letter-spacing: 1px; color: var(--navy); }
-    .logo-badge {
-      font: 600 11px/1 sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--copper);
-      padding: 4px 8px;
-      background: var(--cream-card);
-      border-radius: 3px;
-    }
-    .legacy-unused-nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-size: 13.5px; font-weight: 500; }
-    .legacy-unused-nav a:hover { color: var(--copper); }
-    .legacy-unused-nav a.active { color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--navy); padding-bottom: 2px; }
-    .cart-btn {
-      background: var(--cream-card);
-      border: 1px solid var(--border-warm);
-      padding: 7px 14px;
-      border-radius: 4px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--navy);
-    }
-
-    .wrap { max-width: 1280px; margin: auto; padding: 0 24px; }
-    .section { padding: 30px 0 80px; }
-
-    /* Machine Hero */
-    .machine-hero {
-      padding: 45px 0 30px;
-      border-bottom: 1px solid var(--border-warm);
-    }
-    .kicker {
-      font: 700 11px/1.4 sans-serif;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--copper);
-      margin-bottom: 8px;
-      display: block;
-    }
-    h1 {
-      font: 42px/1.15 Georgia, serif;
-      color: var(--navy-dark);
-      margin-bottom: 12px;
-    }
-    .intro-lead {
-      font-size: 16px;
-      color: var(--text-muted);
-      max-width: 820px;
-      line-height: 1.5;
-    }
-
-    /* Machine Ecosystem Compatibility Bar */
-    .machine-compat-filter-box {
-      background: #ffffff;
-      border: 2px solid var(--copper);
-      border-radius: 8px;
-      padding: 22px 26px;
-      margin: 28px 0 24px;
-      box-shadow: 0 4px 16px rgba(20,43,69,0.05);
-    }
-    .filter-box-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .compat-buttons {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .compat-btn {
-      background: var(--cream-card);
-      border: 1px solid var(--border-warm);
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--espresso);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s;
-    }
-    .compat-btn:hover {
-      border-color: var(--navy);
-      background: #faf6f1;
-    }
-    .compat-btn.active {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
-    }
-
-    /* Category Filter Pills */
-    .category-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 20px 0 20px;
-    }
-    .cat-btn {
-      background: #ffffff;
-      border: 1px solid var(--border-warm);
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--espresso);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-    .cat-btn:hover { border-color: var(--navy); }
-    .cat-btn.active { background: var(--copper); color: #ffffff; border-color: var(--copper); }
-    .cat-btn .badge {
-      font-size: 11px;
-      opacity: 0.85;
-      padding: 1px 6px;
-      background: rgba(0,0,0,0.06);
-      border-radius: 10px;
-    }
-    .cat-btn.active .badge { background: rgba(255,255,255,0.25); color: #fff; }
-
-    /* Controls Bar */
-    .controls-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      background: #ffffff;
-      border: 1px solid var(--border-warm);
-      padding: 14px 20px;
-      border-radius: 6px;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
-    }
-    .search-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 260px;
-    }
-    .search-input {
-      width: 100%;
-      max-width: 380px;
-      padding: 8px 14px;
-      border: 1px solid var(--border-warm);
-      border-radius: 4px;
-      font-size: 13.5px;
-      color: var(--espresso);
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--navy); }
-    .sort-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .sort-select {
-      padding: 8px 12px;
-      border: 1px solid var(--border-warm);
-      border-radius: 4px;
-      font-size: 13px;
-      color: var(--espresso);
-      background: #fff;
-      cursor: pointer;
-    }
-    .count-text { font-size: 13px; color: var(--text-muted); font-weight: 500; }
-
-    /* Grid */
-    .machine-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 24px;
-    }
-
-    .machine-card {
-      background: #ffffff;
-      border: 1px solid var(--border-warm);
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .machine-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(20, 43, 69, 0.08);
-      border-color: var(--copper);
-    }
-    .card-img-wrap {
-      position: relative;
-      background: #faf6f1;
-      height: 240px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-bottom: 1px solid #f0e6dc;
-    }
-    .card-img-wrap img {
-      max-height: 80%;
-      max-width: 80%;
-      object-fit: contain;
-      transition: transform 0.3s;
-    }
-    .machine-card:hover .card-img-wrap img { transform: scale(1.04); }
-    .card-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--navy);
-      color: #ffffff;
-      font: 700 10px Arial;
-      letter-spacing: 1px;
-      padding: 3px 8px;
-      border-radius: 2px;
-    }
-    .card-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-    .card-cat-label {
-      font: 700 10px Arial;
-      letter-spacing: 1.5px;
-      color: var(--copper);
-      margin-bottom: 6px;
-      display: block;
-    }
-    .card-title {
-      font-family: Georgia, serif;
-      font-size: 19px;
-      color: var(--navy-dark);
-      margin-bottom: 8px;
-      line-height: 1.25;
-      min-height: 48px;
-    }
-    .card-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 12px;
-      flex-grow: 1;
-    }
-    .compat-badge {
-      background: #eef7f0;
-      color: #176534;
-      border: 1px solid #cce8d4;
-      padding: 6px 10px;
-      border-radius: 4px;
-      font-size: 11.5px;
-      font-weight: 600;
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-    .compat-badge.is-machine {
-      background: #f7f0e7;
-      color: var(--navy);
-      border-color: #eeddc9;
-      font-weight: 700;
-    }
-    .card-pricing {
-      border-top: 1px solid #f0e6dc;
-      padding-top: 14px;
-      margin-bottom: 16px;
-    }
-    .price-regular {
-      font: bold 21px Georgia, serif;
-      color: var(--navy);
-    }
-    .price-member {
-      font-size: 12.5px;
-      color: #1a6b38;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-    .price-member small {
-      color: var(--text-muted);
-      font-weight: normal;
-    }
-    .btn-card {
-      display: block;
-      width: 100%;
-      padding: 10px;
-      background: var(--navy);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-      border-radius: 4px;
-      transition: background 0.2s;
-    }
-    .btn-card:hover { background: var(--copper); }
-
-    .no-results {
-      grid-column: 1 / -1;
-      padding: 60px 20px;
-      text-align: center;
-      background: #ffffff;
-      border: 1px dashed var(--border-warm);
-      border-radius: 6px;
-      display: none;
-    }
-
-    .legacy-unused-footer { background: var(--navy); color: #ffffff; padding: 60px 6% 30px; font-size: 14px; margin-top: 60px; }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
-    .footer-col h4 { font-family: Georgia, serif; font-size: 17px; margin-bottom: 16px; color: #ffffff; }
-    .footer-col a { display: block; color: #b7cbdd; margin-bottom: 10px; font-size: 13.5px; }
-    .footer-col a:hover { color: #ffffff; }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; display: flex; justify-content: space-between; color: #8da4ba; font-size: 12.5px; flex-wrap: wrap; gap: 16px; }
-
-    @media (max-width: 900px) {
-      .controls-bar { flex-direction: column; align-items: stretch; }
-      .footer-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-<link rel="stylesheet" href="assets/wosc-unified-theme.css">
+  <link rel="stylesheet" href="assets/legacy/wosc-machine-shop-concept.css">
+<link rel="stylesheet" href="assets/wosc-unified-theme.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"><link rel="stylesheet" href="assets/wosc-design-system.css?v=2026-12-05m">
 </head>
-<body>
+<body class="ds commercial"><div class="concept-banner" role="note"><strong>Concept preview</strong> · Photos are reference or AI-generated images, and some names, prices and ratings are placeholders until WOSC confirms them.</div>
 
   <!-- Switcher -->
   
@@ -410,7 +20,7 @@
     <span class="header-title">WOSC</span>
   </a>
   <nav class="header-main-nav" aria-label="Main navigation">
-    <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html" class="active" aria-current="page">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-membership.html">Membership</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
+    <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html" class="active" aria-current="page">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
   </nav>
   <div class="header-account-nav" aria-label="Account and cart">
     <a href="wosc-account-notes.html">My Account</a>
@@ -420,7 +30,7 @@
   <details class="header-mobile-menu">
     <summary><span class="menu-lines" aria-hidden="true"></span>Menu</summary>
     <nav aria-label="Mobile navigation">
-      <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html" class="active" aria-current="page">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-membership.html">Membership</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
+      <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html" class="active" aria-current="page">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
       <a href="wosc-account-notes.html" style="margin-top:8px; font-weight:bold;">My Account</a>
       <a href="wosc-basket-notes.html" style="font-weight:bold;">Cart</a>
       <a href="wosc-contact-notes.html" style="font-weight:bold; color:var(--copper);">Book Consultation ↗</a>
@@ -449,7 +59,7 @@
       </div>
       <div class="compat-buttons">
         <button class="compat-btn active" data-ecosystem="all">
-          Show All Hardware (22)
+          Show All Hardware (19)
         </button>
         <button class="compat-btn" data-ecosystem="lebrew">
           Lebrew Brewmaster System & Parts (5)
@@ -466,12 +76,11 @@
     <section class="section">
       <!-- Category Tabs -->
       <div class="category-bar">
-        <button class="cat-btn active" data-subcat="all">All Hardware <span class="badge">22</span></button>
+        <button class="cat-btn active" data-subcat="all">All Hardware <span class="badge">19</span></button>
         <button class="cat-btn" data-subcat="espresso">Espresso & Grinders <span class="badge">2</span></button>
         <button class="cat-btn" data-subcat="batch-roast">Batch Brew & Roastery <span class="badge">3</span></button>
         <button class="cat-btn" data-subcat="parts-tools">Parts, Filters & Maintenance <span class="badge">11</span></button>
         <button class="cat-btn" data-subcat="water-airpots">Water Systems & Airpots <span class="badge">3</span></button>
-        <button class="cat-btn" data-subcat="bulk-pantry">Café Bulk Consumables <span class="badge">3</span></button>
       </div>
 
       <!-- Controls Bar -->
@@ -481,7 +90,7 @@
           <button id="search-clear" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:12px;">Clear</button>
         </div>
         <div class="sort-wrap">
-          <span class="count-text" id="machine-count-display">Showing 22 items</span>
+          <span class="count-text" id="machine-count-display">Showing 19 items</span>
           <label for="machine-sort" style="margin-left:14px;">Sort by:</label>
           <select id="machine-sort" class="sort-select">
             <option value="featured">Featured / Default</option>
@@ -495,423 +104,355 @@
       <div id="machine-product-grid" class="machine-grid">
 <article class="machine-card compat-lebrew" data-subcat="parts-tools" data-id="lebrew-burrs" data-price="2363.0">
       <div class="card-img-wrap">
-        <img src="assets/products/lebrew-burrs.png" alt="LEBREW BURRS" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/lebrew-burrs.png" alt="LeBrew Burrs" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">LEBREW BURRS</h3>
-        <p class="card-desc">Precision-machined 64mm flat titanium-coated burrs engineered for uniform particle distribution and high extraction.</p>
-        <div class="compat-badge">✓ Compatible with: LEBREW BREWMASTER THERMO</div>
+        <h3 class="card-title">LeBrew Burrs</h3>
+        <p class="card-desc">LeBrew HyperBurrs in 64, 65, 78 and 83mm, made from TiAlN-coated DC53 steel at 60-62 HRC.</p>
+        <div class="compat-badge">✓ Compatible with: LeBrew BrewMaster Thermo</div>
         <div class="card-pricing">
           <div class="price-regular">R2 363.00</div>
-          <div class="price-member">Member: R2 126.70 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=lebrew-burrs">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=lebrew-burrs">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card " data-subcat="batch-roast" data-id="lebrew-roast-see-next" data-price="16158.0">
       <div class="card-img-wrap">
-        <img src="assets/products/lebrew-roast-see-next.jpg" alt="LEBREW ROAST SEE NEXT" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/lebrew-roast-see-next.jpg" alt="LeBrew RoastSee Next" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">BATCH-ROAST</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">BATCH BREW & ROASTERY</span>
-        <h3 class="card-title">LEBREW ROAST SEE NEXT</h3>
+        <h3 class="card-title">LeBrew RoastSee Next</h3>
         <p class="card-desc">Precision optical roast degree analyzer and real-time roast profiling camera for specialty coffee roasteries.</p>
         
         <div class="card-pricing">
           <div class="price-regular">R16 158.00</div>
-          <div class="price-member">Member: R14 542.20 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=lebrew-roast-see-next">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=lebrew-roast-see-next">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card " data-subcat="batch-roast" data-id="lebrew-roast-see-fusion" data-price="14952.0">
       <div class="card-img-wrap">
-        <img src="assets/products/lebrew-roast-see-fusion.jpg" alt="LEBREW ROAST SEE FUSION" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/lebrew-roast-see-fusion.jpg" alt="LeBrew RoastSee Fusion" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">BATCH-ROAST</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">BATCH BREW & ROASTERY</span>
-        <h3 class="card-title">LEBREW ROAST SEE FUSION</h3>
-        <p class="card-desc">Advanced dual-mode coffee roast color and Agtron degree analyzer for whole bean and ground coffee QC.</p>
+        <h3 class="card-title">LeBrew RoastSee Fusion</h3>
+        <p class="card-desc">LeBrew RoastSee Fusion analyzer: an all-in-one system for Agtron profiling, moisture verification and density calculation.</p>
         
         <div class="card-pricing">
           <div class="price-regular">R14 952.00</div>
-          <div class="price-member">Member: R13 456.80 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=lebrew-roast-see-fusion">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=lebrew-roast-see-fusion">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-lebrew" data-subcat="batch-roast" data-id="lebrew-brewmaster-thermo" data-price="2364.0">
       <div class="card-img-wrap">
-        <img src="assets/products/lebrew-brewmaster-thermo.jpg" alt="LEBREW BREWMASTER THERMO" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/lebrew-brewmaster-thermo.jpg" alt="LeBrew BrewMaster Thermo" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">BATCH-ROAST</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">BATCH BREW & ROASTERY</span>
-        <h3 class="card-title">LEBREW BREWMASTER THERMO</h3>
-        <p class="card-desc">Digital infrared brew temperature and extraction profiling station for commercial batch and pour-over brewing.</p>
+        <h3 class="card-title">LeBrew BrewMaster Thermo</h3>
+        <p class="card-desc">LeBrew BrewMaster Thermo temperature analyzer: high-precision thermal tracking for every stage of your brew.</p>
         <div class="compat-badge is-machine">★ Machine Host · 5 Verified Ecosystem Parts</div>
         <div class="card-pricing">
           <div class="price-regular">R2 364.00</div>
-          <div class="price-member">Member: R2 127.60 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=lebrew-brewmaster-thermo">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=lebrew-brewmaster-thermo">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-lebrew" data-subcat="water-airpots" data-id="vacuum-pump-flask-2-2lt-s-steel" data-price="847.0">
       <div class="card-img-wrap">
-        <img src="assets/products/vacuum-pump-flask-2-2lt-s-steel.jpg" alt="VACUUM PUMP FLASK 2.2LT S/STEEL" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/vacuum-pump-flask-2-2lt-s-steel.jpg" alt="Vacuum Pump Flask 2.2 L Stainless Steel" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">WATER-AIRPOTS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">WATER SYSTEMS & AIRPOTS</span>
-        <h3 class="card-title">VACUUM PUMP FLASK 2.2LT S/STEEL</h3>
-        <p class="card-desc">Thermal insulation and professional airpot dispensing for venues and daily commutes.</p>
-        <div class="compat-badge">✓ Compatible with: LEBREW BREWMASTER THERMO</div>
+        <h3 class="card-title">Vacuum Pump Flask 2.2 L Stainless Steel</h3>
+        <p class="card-desc">A 2.2 litre stainless steel vacuum pump flask.</p>
+        <div class="compat-badge">✓ Compatible with: LeBrew BrewMaster Thermo</div>
         <div class="card-pricing">
           <div class="price-regular">R847.00</div>
-          <div class="price-member">Member: R762.30 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=vacuum-pump-flask-2-2lt-s-steel">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=vacuum-pump-flask-2-2lt-s-steel">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-lebrew" data-subcat="water-airpots" data-id="vacuum-pump-flask-3-5lt-s-steel" data-price="981.0">
       <div class="card-img-wrap">
-        <img src="assets/products/vacuum-pump-flask-3-5lt-s-steel.jpg" alt="VACUUM PUMP FLASK 3.5LT S/STEEL" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/vacuum-pump-flask-3-5lt-s-steel.jpg" alt="Vacuum Pump Flask 3.5 L Stainless Steel" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">WATER-AIRPOTS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">WATER SYSTEMS & AIRPOTS</span>
-        <h3 class="card-title">VACUUM PUMP FLASK 3.5LT S/STEEL</h3>
-        <p class="card-desc">Thermal insulation and professional airpot dispensing for venues and daily commutes.</p>
-        <div class="compat-badge">✓ Compatible with: LEBREW BREWMASTER THERMO</div>
+        <h3 class="card-title">Vacuum Pump Flask 3.5 L Stainless Steel</h3>
+        <p class="card-desc">A 3.5 litre stainless steel vacuum pump flask.</p>
+        <div class="compat-badge">✓ Compatible with: LeBrew BrewMaster Thermo</div>
         <div class="card-pricing">
           <div class="price-regular">R981.00</div>
-          <div class="price-member">Member: R882.90 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=vacuum-pump-flask-3-5lt-s-steel">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=vacuum-pump-flask-3-5lt-s-steel">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-wega" data-subcat="parts-tools" data-id="stainless-steel-blind-filter" data-price="56.0">
       <div class="card-img-wrap">
-        <img src="assets/products/stainless-steel-blind-filter.jpg" alt="STAINLESS STEEL BLIND FILTER" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/stainless-steel-blind-filter.jpg" alt="Stainless Steel Blind Filter" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">STAINLESS STEEL BLIND FILTER</h3>
-        <p class="card-desc">Precision barista equipment designed for consistent daily espresso service.</p>
-        <div class="compat-badge">✓ Compatible with: WEGA ROVER 2-GROUP</div>
+        <h3 class="card-title">Stainless Steel Blind Filter</h3>
+        <p class="card-desc">A stainless steel blind filter, used when cleaning an espresso machine group head.</p>
+        <div class="compat-badge">✓ Compatible with: Wega Rover 2-Group</div>
         <div class="card-pricing">
           <div class="price-regular">R56.00</div>
-          <div class="price-member">Member: R50.40 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=stainless-steel-blind-filter">View Hardware & Specs ↗</a>
-        </div>
-      </div>
-    </article>
-<article class="machine-card " data-subcat="bulk-pantry" data-id="sweetener-sachet-ba-1000" data-price="216.25">
-      <div class="card-img-wrap">
-        <img src="assets/products/sweetener-sachet-ba-1000.jpg" alt="SWEETENER SACHET BA (1000)" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
-        <span class="card-tag">BULK-PANTRY</span>
-      </div>
-      <div class="card-body">
-        <span class="card-cat-label">CAFÉ BULK CONSUMABLES</span>
-        <h3 class="card-title">SWEETENER SACHET BA (1000)</h3>
-        <p class="card-desc">Wholesale beverage powders, alternative dairy, sugar service and certified equipment detergents.</p>
-        
-        <div class="card-pricing">
-          <div class="price-regular">R216.25</div>
-          <div class="price-member">Member: R194.62 <small>(10% off)</small></div>
-        </div>
-        <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=sweetener-sachet-ba-1000">View Hardware & Specs ↗</a>
-        </div>
-      </div>
-    </article>
-<article class="machine-card " data-subcat="bulk-pantry" data-id="sugar-tubes-white-1000" data-price="199.85">
-      <div class="card-img-wrap">
-        <img src="assets/products/sugar-tubes-white-1000.jpg" alt="SUGAR TUBES WHITE 1000" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
-        <span class="card-tag">BULK-PANTRY</span>
-      </div>
-      <div class="card-body">
-        <span class="card-cat-label">CAFÉ BULK CONSUMABLES</span>
-        <h3 class="card-title">SUGAR TUBES WHITE 1000</h3>
-        <p class="card-desc">Wholesale beverage powders, alternative dairy, sugar service and certified equipment detergents.</p>
-        
-        <div class="card-pricing">
-          <div class="price-regular">R199.85</div>
-          <div class="price-member">Member: R179.87 <small>(10% off)</small></div>
-        </div>
-        <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=sugar-tubes-white-1000">View Hardware & Specs ↗</a>
-        </div>
-      </div>
-    </article>
-<article class="machine-card " data-subcat="bulk-pantry" data-id="sugar-tubes-brown-1000" data-price="199.85">
-      <div class="card-img-wrap">
-        <img src="assets/products/sugar-tubes-brown-1000.jpg" alt="SUGAR TUBES BROWN 1000" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
-        <span class="card-tag">BULK-PANTRY</span>
-      </div>
-      <div class="card-body">
-        <span class="card-cat-label">CAFÉ BULK CONSUMABLES</span>
-        <h3 class="card-title">SUGAR TUBES BROWN 1000</h3>
-        <p class="card-desc">Wholesale beverage powders, alternative dairy, sugar service and certified equipment detergents.</p>
-        
-        <div class="card-pricing">
-          <div class="price-regular">R199.85</div>
-          <div class="price-member">Member: R179.87 <small>(10% off)</small></div>
-        </div>
-        <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=sugar-tubes-brown-1000">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=stainless-steel-blind-filter">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-wega" data-subcat="espresso" data-id="wega-rover" data-price="72170.0">
       <div class="card-img-wrap">
-        <img src="assets/products/wega-rover.jpg" alt="WEGA ROVER" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/wega-rover.jpg" alt="Wega Rover" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">ESPRESSO</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">COMMERCIAL ESPRESSO & GRINDER</span>
-        <h3 class="card-title">WEGA ROVER</h3>
-        <p class="card-desc">Commercial-grade performance, proven reliability and local technical backup.</p>
+        <h3 class="card-title">Wega Rover</h3>
+        <p class="card-desc">The Wega Rover espresso machine.</p>
         <div class="compat-badge is-machine">★ Machine Host · 12 Verified 58mm Parts</div>
         <div class="card-pricing">
           <div class="price-regular">R72 170.00</div>
-          <div class="price-member">Member: R64 953.00 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=wega-rover">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=wega-rover">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-mythos" data-subcat="espresso" data-id="mythos-iris-machine" data-price="19750.0">
       <div class="card-img-wrap">
-        <img src="assets/products/mythos-iris-machine.jpg" alt="MYTHOS IRIS MACHINE" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/mythos-iris-machine.jpg" alt="Mythos Iris" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">ESPRESSO</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">COMMERCIAL ESPRESSO & GRINDER</span>
-        <h3 class="card-title">MYTHOS IRIS MACHINE</h3>
-        <p class="card-desc">Commercial-grade performance, proven reliability and local technical backup.</p>
+        <h3 class="card-title">Mythos Iris</h3>
+        <p class="card-desc">The Mythos Iris is a one-touch bean-to-cup coffee machine with a 7-inch touch screen, adjustable silent grinder, 750g bean hopper, 3L water tank and 20+ programmable selections. It is rated for around 60 cups a day.</p>
         <div class="compat-badge is-machine">★ Grinder Host · 4 Verified Station Parts</div>
         <div class="card-pricing">
           <div class="price-regular">R19 750.00</div>
-          <div class="price-member">Member: R17 775.00 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=mythos-iris-machine">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=mythos-iris-machine">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-wega" data-subcat="water-airpots" data-id="flojet-dispensing-system" data-price="4478.0">
       <div class="card-img-wrap">
-        <img src="assets/products/flojet-dispensing-system.jpg" alt="FLOJET DISPENSING SYSTEM" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/flojet-dispensing-system.jpg" alt="Flojet Dispensing System" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">WATER-AIRPOTS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">WATER SYSTEMS & AIRPOTS</span>
-        <h3 class="card-title">FLOJET DISPENSING SYSTEM</h3>
-        <p class="card-desc">Commercial-grade performance, proven reliability and local technical backup.</p>
-        <div class="compat-badge">✓ Compatible with: WEGA ROVER 2-GROUP</div>
+        <h3 class="card-title">Flojet Dispensing System</h3>
+        <p class="card-desc">Flojet dispensing system.</p>
+        <div class="compat-badge">✓ Compatible with: Wega Rover 2-Group</div>
         <div class="card-pricing">
           <div class="price-regular">R4 478.00</div>
-          <div class="price-member">Member: R4 030.20 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=flojet-dispensing-system">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=flojet-dispensing-system">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-wega" data-subcat="parts-tools" data-id="espresso-puk-screen" data-price="141.0">
       <div class="card-img-wrap">
-        <img src="assets/products/espresso-puk-screen.jpg" alt="ESPRESSO PUK SCREEN" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/espresso-puk-screen.jpg" alt="Espresso Puck Screen" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">ESPRESSO PUK SCREEN</h3>
-        <p class="card-desc">Precision barista equipment designed for consistent daily espresso service.</p>
-        <div class="compat-badge">✓ Compatible with: WEGA ROVER 2-GROUP</div>
+        <h3 class="card-title">Espresso Puck Screen</h3>
+        <p class="card-desc">An espresso puck screen for use in the portafilter basket.</p>
+        <div class="compat-badge">✓ Compatible with: Wega Rover 2-Group</div>
         <div class="card-pricing">
           <div class="price-regular">R141.00</div>
-          <div class="price-member">Member: R126.90 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=espresso-puk-screen">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=espresso-puk-screen">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-wega compat-mythos" data-subcat="parts-tools" data-id="dosing-ring" data-price="168.0">
       <div class="card-img-wrap">
-        <img src="assets/products/dosing-ring.jpg" alt="DOSING RING" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/dosing-ring.jpg" alt="Dosing Ring" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">DOSING RING</h3>
-        <p class="card-desc">Precision barista equipment designed for consistent daily espresso service.</p>
-        <div class="compat-badge">✓ Compatible with: WEGA ROVER 2-GROUP · MYTHOS IRIS GRINDER</div>
+        <h3 class="card-title">Dosing Ring</h3>
+        <p class="card-desc">A dosing ring that sits on the portafilter basket to help you load ground coffee.</p>
+        <div class="compat-badge">✓ Compatible with: Wega Rover 2-Group · Mythos Iris Grinder</div>
         <div class="card-pricing">
           <div class="price-regular">R168.00</div>
-          <div class="price-member">Member: R151.20 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=dosing-ring">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=dosing-ring">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-lebrew" data-subcat="parts-tools" data-id="coffee-filters-1-pk-of-250-each" data-price="150.0">
       <div class="card-img-wrap">
-        <img src="assets/products/coffee-filters-1-pk-of-250-each.png" alt="COFFEE FILTERS 1 PK OF 250 each" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/coffee-filters-1-pk-of-250-each.png" alt="Coffee Filters (Pack of 250)" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">COFFEE FILTERS 1 PK OF 250 each</h3>
-        <p class="card-desc">Precision barista equipment designed for consistent daily espresso service.</p>
-        <div class="compat-badge">✓ Compatible with: LEBREW BREWMASTER THERMO</div>
+        <h3 class="card-title">Coffee Filters (Pack of 250)</h3>
+        <p class="card-desc">Coffee filter papers, supplied as one pack of 250.</p>
+        <div class="compat-badge">✓ Compatible with: LeBrew BrewMaster Thermo</div>
         <div class="card-pricing">
           <div class="price-regular">R150.00</div>
-          <div class="price-member">Member: R135.00 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=coffee-filters-1-pk-of-250-each">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=coffee-filters-1-pk-of-250-each">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-wega" data-subcat="parts-tools" data-id="brush-grouphead-each" data-price="99.0">
       <div class="card-img-wrap">
-        <img src="assets/products/brush-grouphead-each.jpg" alt="BRUSH GROUPHEAD each" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/brush-grouphead-each.jpg" alt="Group Head Brush" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">BRUSH GROUPHEAD each</h3>
-        <p class="card-desc">Precision barista equipment designed for consistent daily espresso service.</p>
-        <div class="compat-badge">✓ Compatible with: WEGA ROVER 2-GROUP</div>
+        <h3 class="card-title">Group Head Brush</h3>
+        <p class="card-desc">A brush for cleaning the group head of an espresso machine. Sold each.</p>
+        <div class="compat-badge">✓ Compatible with: Wega Rover 2-Group</div>
         <div class="card-pricing">
           <div class="price-regular">R99.00</div>
-          <div class="price-member">Member: R89.10 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=brush-grouphead-each">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=brush-grouphead-each">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-wega compat-mythos" data-subcat="parts-tools" data-id="tamper-matts" data-price="298.7">
       <div class="card-img-wrap">
-        <img src="assets/products/tamper-matts.jpg" alt="TAMPER MATTS" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/tamper-matts.jpg" alt="Tamper Mats" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">TAMPER MATTS</h3>
-        <p class="card-desc">Precision barista equipment designed for consistent daily espresso service.</p>
-        <div class="compat-badge">✓ Compatible with: WEGA ROVER 2-GROUP · MYTHOS IRIS GRINDER</div>
+        <h3 class="card-title">Tamper Mats</h3>
+        <p class="card-desc">Tamper mats for the espresso bar: single tamper mat with corner, or double tamper mat with corner.</p>
+        <div class="compat-badge">✓ Compatible with: Wega Rover 2-Group · Mythos Iris Grinder</div>
         <div class="card-pricing">
           <div class="price-regular">R298.70</div>
-          <div class="price-member">Member: R268.83 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=tamper-matts">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=tamper-matts">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-wega" data-subcat="parts-tools" data-id="coffee-distributor" data-price="975.0">
       <div class="card-img-wrap">
-        <img src="assets/products/coffee-distributor.svg" alt="COFFEE DISTRIBUTOR" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/coffee-distributor.svg" alt="Coffee Distributor" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">COFFEE DISTRIBUTOR</h3>
-        <p class="card-desc">Precision barista equipment designed for consistent daily espresso service.</p>
-        <div class="compat-badge">✓ Compatible with: WEGA ROVER 2-GROUP</div>
+        <h3 class="card-title">Coffee Distributor</h3>
+        <p class="card-desc">Coffee distributors in three models (Macaron, needle gears and rotary magnetic needle), each in 51mm, 53mm and 58mm.</p>
+        <div class="compat-badge">✓ Compatible with: Wega Rover 2-Group</div>
         <div class="card-pricing">
           <div class="price-regular">R975.00</div>
-          <div class="price-member">Member: R877.50 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=coffee-distributor">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=coffee-distributor">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-wega" data-subcat="parts-tools" data-id="tamper" data-price="459.0">
       <div class="card-img-wrap">
-        <img src="assets/products/tamper.svg" alt="TAMPER" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/tamper.svg" alt="Tamper" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">TAMPER</h3>
-        <p class="card-desc">Precision barista equipment designed for consistent daily espresso service.</p>
-        <div class="compat-badge">✓ Compatible with: WEGA ROVER 2-GROUP</div>
+        <h3 class="card-title">Tamper</h3>
+        <p class="card-desc">Espresso tampers in 51mm, 53mm and 58mm. Choose from Brewtool, dynamometric, wooden, plastic black and Macaron tamper distributor models, or the distributor and tamper set.</p>
+        <div class="compat-badge">✓ Compatible with: Wega Rover 2-Group</div>
         <div class="card-pricing">
           <div class="price-regular">R459.00</div>
-          <div class="price-member">Member: R413.10 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=tamper">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=tamper">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-wega" data-subcat="parts-tools" data-id="macaron-tamper-distributor" data-price="775.0">
       <div class="card-img-wrap">
-        <img src="assets/products/macaron-tamper-distributor.svg" alt="MACARON TAMPER DISTRIBUTOR" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/macaron-tamper-distributor.svg" alt="Macaron Tamper Distributor" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">MACARON TAMPER DISTRIBUTOR</h3>
-        <p class="card-desc">Precision barista equipment designed for consistent daily espresso service.</p>
-        <div class="compat-badge">✓ Compatible with: WEGA ROVER 2-GROUP</div>
+        <h3 class="card-title">Macaron Tamper Distributor</h3>
+        <p class="card-desc">A Macaron tamper distributor in 51mm, 53mm and 58mm.</p>
+        <div class="compat-badge">✓ Compatible with: Wega Rover 2-Group</div>
         <div class="card-pricing">
           <div class="price-regular">R775.00</div>
-          <div class="price-member">Member: R697.50 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=macaron-tamper-distributor">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=macaron-tamper-distributor">View Details ↗</a>
         </div>
       </div>
     </article>
 <article class="machine-card compat-lebrew compat-wega compat-mythos" data-subcat="parts-tools" data-id="caffenu-detergents" data-price="213.0">
       <div class="card-img-wrap">
-        <img src="assets/products/caffenu-detergents.jpg" alt="CAFFENU DETERGENTS" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
+        <img src="assets/products/caffenu-detergents.jpg" alt="Caffenu Detergents" loading="lazy" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
         <span class="card-tag">PARTS-TOOLS</span>
       </div>
       <div class="card-body">
         <span class="card-cat-label">PARTS, FILTERS & MAINTENANCE</span>
-        <h3 class="card-title">CAFFENU DETERGENTS</h3>
-        <p class="card-desc">Wholesale beverage powders, alternative dairy, sugar service and certified equipment detergents.</p>
-        <div class="compat-badge">✓ Compatible with: LEBREW BREWMASTER THERMO · WEGA ROVER 2-GROUP · MYTHOS IRIS GRINDER</div>
+        <h3 class="card-title">Caffenu Detergents</h3>
+        <p class="card-desc">Caffenu cleaning products for coffee equipment: acidic milk cleaner, alkaline milk cleaner, cleaning tablets and detergent.</p>
+        <div class="compat-badge">✓ Compatible with: LeBrew BrewMaster Thermo · Wega Rover 2-Group · Mythos Iris Grinder</div>
         <div class="card-pricing">
           <div class="price-regular">R213.00</div>
-          <div class="price-member">Member: R191.70 <small>(10% off)</small></div>
         </div>
         <div class="card-action">
-          <a class="btn-card" href="wosc-machine-product-concept.html?product=caffenu-detergents">View Hardware & Specs ↗</a>
+          <a class="btn-card" href="wosc-machine-product-concept.html?product=caffenu-detergents">View Details ↗</a>
         </div>
       </div>
     </article>
       </div>
+      <aside class="pantry-pointer">
+        <div>
+          <span class="kicker">Café supplies</span>
+          <h3>Stocking up on sugar, sweetener or hot chocolate?</h3>
+          <p>Trade packs of sugar tubes, sweetener sachets, powders and other café pantry items are in the coffee shop.</p>
+        </div>
+        <a class="cta" href="wosc-shop-concept.html#cafe">Go to Café Pantry →</a>
+      </aside>
 
       <div id="no-results-box" class="no-results">
         <h3>No matching commercial hardware found</h3>
@@ -952,7 +493,6 @@
       <h3>Turnkey Café & B2B</h3>
       <a href="wosc-cafe-launch.html">Start a Café (Turnkey Launch)</a>
       <a href="wosc-learning.html">Café Launch eLearning (11 Modules)</a>
-      <a href="wosc-membership.html">Supplier Membership (5–10% Off)</a>
       <a href="wosc-business.html">Wholesale Coffee Supply</a>
       <a href="wosc-partner-events-notes.html">Venue Hire & Partner Events</a>
       <a href="wosc-events-notes.html">Coffee Events</a>
@@ -1110,6 +650,23 @@
       };
 
       filterAndSort();
+    })();
+
+    // Rent-to-own "from" line on machine cards. Uses the same EXAMPLE 60-month rate as the machine pages
+    // (2.45% of the cash price a month), not WOSC's real rates. Replace with the provider's figures when known.
+    (function () {
+      const machines = ['wega-rover', 'mythos-iris-machine', 'lebrew-roast-see-next', 'lebrew-roast-see-fusion', 'lebrew-brewmaster-thermo', 'flojet-dispensing-system'];
+      const rate60 = 0.0245;
+      const fmt = n => 'R ' + n.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.querySelectorAll('article.machine-card').forEach(card => {
+        if (!machines.includes(card.dataset.id)) return;
+        const pricing = card.querySelector('.card-pricing');
+        if (!pricing) return;
+        const line = document.createElement('div');
+        line.className = 'price-rent';
+        line.innerHTML = 'or <strong>' + fmt(parseFloat(card.dataset.price) * rate60) + '</strong> / month <span>Rent-to-own</span>';
+        pricing.appendChild(line);
+      });
     })();
   </script>
 </body>

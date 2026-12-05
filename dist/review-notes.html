@@ -5,160 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>WOSC · Concept Review Dashboard</title>
-  <style>
-    :root {
-      --bg: #fbf8f3;
-      --card-bg: #fffdfa;
-      --ink: #403026;
-      --muted: #6a5e54;
-      --navy: #142b45;
-      --navy-light: #1e3d61;
-      --copper: #8b684e;
-      --border: #e5dacf;
-      --soft: #f5eee6;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font: 15px/1.6 Arial, sans-serif;
-      padding: 0;
-    }
-    .wrap {
-      max-width: 1120px;
-      margin: auto;
-      padding: 48px 24px 64px;
-    }
-    header.dash-head {
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 28px;
-      margin-bottom: 32px;
-    }
-    .kicker {
-      font: bold 11px/1.4 Arial, sans-serif;
-      letter-spacing: 2px;
-      color: var(--copper);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    h1 {
-      font: 44px/1.12 Georgia, serif;
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-    header p {
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 800px;
-    }
-    .notice-box {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-      padding: 18px 24px;
-      margin: 24px 0 36px;
-      border-radius: 4px;
-      font-size: 14px;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-    .notice-box strong { color: var(--navy); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 22px;
-      margin-bottom: 40px;
-    }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      padding: 28px;
-      border-radius: 6px;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(20, 43, 69, 0.08);
-    }
-    .card .badge {
-      font: 11px Arial;
-      letter-spacing: 1.5px;
-      color: var(--copper);
-      font-weight: bold;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .card h2 {
-      font: 23px/1.25 Georgia, serif;
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-    .card p {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 22px;
-      flex-grow: 1;
-      line-height: 1.55;
-    }
-    .card a.btn {
-      display: inline-block;
-      background: var(--navy);
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 18px;
-      font-size: 12.5px;
-      font-weight: bold;
-      border-radius: 4px;
-      text-align: center;
-      transition: background 0.2s;
-    }
-    .card a.btn:hover {
-      background: var(--copper);
-    }
-    h2.section-title {
-      font: 28px Georgia, serif;
-      margin: 36px 0 18px;
-      color: var(--navy);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-    .link-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-      margin-bottom: 40px;
-    }
-    .link-list a {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      padding: 14px 18px;
-      font-size: 13.5px;
-      color: var(--navy);
-      text-decoration: none;
-      border-radius: 4px;
-      font-weight: 500;
-      transition: border-color 0.2s;
-    }
-    .link-list a:hover {
-      border-color: var(--navy);
-      background: #faf6f1;
-    }
-    .legacy-unused-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-  </style>
-<link rel="stylesheet" href="assets/wosc-unified-theme.css">
+  <link rel="stylesheet" href="assets/legacy/review-notes.css">
+<link rel="stylesheet" href="assets/wosc-unified-theme.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"><link rel="stylesheet" href="assets/wosc-design-system.css?v=2026-12-05m">
 </head>
-<body>
+<body class="ds"><div class="concept-banner" role="note"><strong>Concept preview</strong> · Photos are reference or AI-generated images, and some names, prices and ratings are placeholders until WOSC confirms them.</div>
 <header class="site-header refined-header">
   <a class="header-logo" href="wosc-homepage-concept.html" aria-label="WOSC homepage">
     <span class="crest-crop">
@@ -167,7 +17,7 @@
     <span class="header-title">WOSC</span>
   </a>
   <nav class="header-main-nav" aria-label="Main navigation">
-    <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-membership.html">Membership</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
+    <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
   </nav>
   <div class="header-account-nav" aria-label="Account and cart">
     <a href="wosc-account-notes.html">My Account</a>
@@ -177,7 +27,7 @@
   <details class="header-mobile-menu">
     <summary><span class="menu-lines" aria-hidden="true"></span>Menu</summary>
     <nav aria-label="Mobile navigation">
-      <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-membership.html">Membership</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
+      <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
       <a href="wosc-account-notes.html" style="margin-top:8px; font-weight:bold;">My Account</a>
       <a href="wosc-basket-notes.html" style="font-weight:bold;">Cart</a>
       <a href="wosc-contact-notes.html" style="font-weight:bold; color:var(--copper);">Book Consultation ↗</a>
@@ -189,14 +39,14 @@
     <div class="dash-head">
       <p class="kicker">World of Speciality Coffee · Cape Town</p>
       <h1>Concept Review Dashboard</h1>
-      <p>Executive review environment reflecting the refined warm espresso and navy aesthetic, real 51-product Odoo catalog sync, turnkey café launch program, online eLearning curriculum, and supplier membership model.</p>
+      <p>Executive review environment reflecting the refined warm espresso and navy aesthetic, real 51-product Odoo catalog sync, turnkey café launch program, online eLearning curriculum, and rent-to-own on commercial machines.</p>
     </div>
 
     <div class="notice-box">
-      <strong>Real Odoo System Alignment:</strong> The prototype incorporates WOSC's actual live catalog (51 products, exact ZAR pricing, real commercial machines like Wega Rover and Mythos Iris), alongside the strategic Cape Town <strong>Café Launch Education Program</strong> and <strong>Café Supplier Membership Tiers</strong>.
+      <strong>Real Odoo System Alignment:</strong> The prototype incorporates WOSC's actual live catalog (51 products, exact ZAR pricing, real commercial machines like Wega Rover and Mythos Iris), alongside the strategic Cape Town <strong>Café Launch Education Program</strong> and <strong>rent-to-own on commercial machines</strong>.
     </div>
 
-    <h2 class="section-title">New Strategic Initiatives (Turnkey & Membership)</h2>
+    <h2 class="section-title">New Strategic Initiatives (Turnkey & Rent-to-Own)</h2>
     <div class="grid">
       <article class="card">
         <span class="badge">Turnkey Solutions · Cape Town</span>
@@ -213,10 +63,10 @@
       </article>
 
       <article class="card">
-        <span class="badge">Recurring B2B Revenue</span>
-        <h2>Supplier Membership</h2>
-        <p>Brand new membership landing page with monthly/annual billing toggles: <strong>Retail Member (R299/mo · 5% off)</strong> and <strong>Wholesale Member (R499/mo · 10% off)</strong> on consumables and commercial machinery.</p>
-        <a class="btn" href="wosc-membership.html">Open Membership Page ↗</a>
+        <span class="badge">Commercial Machines</span>
+        <h2>Rent-to-Own</h2>
+        <p>Machine pages show a rent-to-own block with four terms: <strong>6 weeks, 6 months, 12 months and 60 months</strong>. The amounts shown are example rates until WOSC confirms its provider and rates.</p>
+        <a class="btn" href="wosc-machine-product-concept.html?product=wega-rover">Open a Machine Page ↗</a>
       </article>
     </div>
 
@@ -290,7 +140,6 @@
       <h3>Turnkey Café & B2B</h3>
       <a href="wosc-cafe-launch.html">Start a Café (Turnkey Launch)</a>
       <a href="wosc-learning.html">Café Launch eLearning (11 Modules)</a>
-      <a href="wosc-membership.html">Supplier Membership (5–10% Off)</a>
       <a href="wosc-business.html">Wholesale Coffee Supply</a>
       <a href="wosc-partner-events-notes.html">Venue Hire & Partner Events</a>
       <a href="wosc-events-notes.html">Coffee Events</a>
