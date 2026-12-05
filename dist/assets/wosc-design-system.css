@@ -595,3 +595,22 @@ html body.ds .cost-table td.num{display:block!important;width:auto!important}
    or the padding eats the width (headings were squeezed to ~110px at 1850px). Cap the children instead. */
 html body.ds .vis-head.vis-edge{max-width:none!important}
 html body.ds .vis-head.vis-edge:not(.is-row)>*{max-width:660px}
+/* footer: near-black so white text and buttons stand out (indigo stays for buttons and text) */
+:root{--ds-night:#0A0B1F}
+html body.ds.ds.ds .wosc-footer,html body.ds.ds.ds .wosc-footer .footer-bottom,html body.ds.ds.ds .wosc-footer .footer-top,html body.ds.ds.ds .wosc-footer .footer-main{background-color:var(--ds-night)!important}
+html body.ds.ds.ds .wosc-footer .footer-news{background:rgba(250,246,238,.07)!important;border-color:rgba(250,246,238,.22)!important}
+html body.ds.ds.ds .wosc-footer :is(.footer-top,.footer-main,.footer-bottom){border-color:rgba(250,246,238,.16)!important}
+html body.ds.ds.ds .wosc-footer :is(p,li,a,span):not(.footer-kicker){color:#fff!important}
+html body.ds.ds.ds .wosc-footer :is(.footer-location,.footer-brand p:last-of-type){color:rgba(255,255,255,.7)!important}
+html body.ds.ds.ds.ds .wosc-footer .footer-news a{background:var(--ds-cream)!important;color:var(--ds-indigo)!important;border-radius:2px;font-weight:700}
+html body.ds.ds.ds.ds .wosc-footer .footer-news a:hover{background:#fff!important;color:var(--ds-cherry)!important}
+/* dark blocks and headers (not buttons) use the near-black, same as the footer */
+html body.ds.ds.ds.ds.commercial :is(section.hero,section.machine-hero),
+html body.ds.ds.ds.ds :is(.section-dark,.b2b-navy-band,.wholesale-band,section.callout,.roastery-advantage),
+html body.ds.ds.ds.ds .section.section-dark{background:var(--ds-night)!important;background-image:none!important}
+html body.ds.ds.commercial section.machine-hero{box-shadow:0 0 0 100vmax var(--ds-night)!important}
+html body.ds.ds.ds.ds .roastery-advantage{background:var(--ds-night)!important}
+html body.ds.ds.ds.ds .cost-table thead th,html body.ds.ds.ds.ds main table thead tr,html body.ds.ds.ds.ds main table thead th{background:var(--ds-night)!important}
+html body.ds.ds.ds.ds :is(.section-dark,.b2b-navy-band,.wholesale-band,section.callout,.roastery-advantage,.machine-hero) :is(.stat-box,.turnkey-item,.service-card){border-color:rgba(250,246,238,.2)!important}
+/* machines hub hero: solid near-black, no photo under a fade */
+html body.ds.ds.ds.commercial section.machine-hero::before{background:var(--ds-night)!important}
