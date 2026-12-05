@@ -591,3 +591,7 @@ html body.ds .cost-table tr{display:grid!important;grid-template-columns:1fr 1fr
 html body.ds .cost-table td:not(.num){grid-column:1/-1}
 html body.ds .cost-table td.num{display:block!important;width:auto!important}
 }
+/* wide screens: a heading block that also carries the shared-edge padding must not be width-capped,
+   or the padding eats the width (headings were squeezed to ~110px at 1850px). Cap the children instead. */
+html body.ds .vis-head.vis-edge{max-width:none!important}
+html body.ds .vis-head.vis-edge:not(.is-row)>*{max-width:660px}
