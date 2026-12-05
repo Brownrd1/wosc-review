@@ -184,12 +184,12 @@ $('#product-page').innerHTML = `
       <p class="product-price" id="selected-price">${money(x.price)}</p>
     </div>
     <div class="product-choices">
-      <label>Configuration
+      ${x.category === 'machines' ? `<label>Configuration
         <select id="finish">
           <option value="0">Standard Commercial Specification</option>
           <option value="1">High Cup / Tall Group Version</option>
         </select>
-      </label>
+      </label>` : ''}
       <label>Quantity
         <input id="quantity" type="number" min="1" max="10" value="1">
       </label>
