@@ -562,3 +562,7 @@ html body.ds.ds.ds.ds .home-experience .blend-image{aspect-ratio:16/11!important
 html body.ds.ds.ds.ds .home-experience :is(.equipment-story,.event-feature) img{max-height:340px!important}
 html body.ds.ds.ds.ds .home-experience .venue-wide img{height:clamp(220px,24vw,340px)!important}
 @media(max-width:640px){html body.ds.ds.ds.ds .home-experience :is(.equipment-story,.event-feature) img{max-height:240px!important}}
+/* round 2: smaller photos in strips and beside text, so text leads on every page */
+html body.ds .vis-strip>figure>img,html body.ds .vis-strip>figure>.vis-ph,html body.ds .vis-strip.is-3>figure>img{aspect-ratio:3/2}
+html body.ds .vis-split>figure>img,html body.ds .vis-split>figure>.vis-ph{height:clamp(240px,24vw,340px)}
+html body.ds .vis-full>img{height:clamp(220px,24vw,340px)}
