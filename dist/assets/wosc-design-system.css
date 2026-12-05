@@ -440,3 +440,9 @@ html body.ds.ds.ds.ds .home-experience .blend-flavour{font-size:15px!important;l
 html body.ds.ds.ds.ds .home-experience .blend-bottom{font-size:13px!important}
 html body.ds.ds.ds.ds .home-experience .blend-body :is(small,span,dt,dd,label){font-size:12.5px!important}
 @media (max-width:760px){html body.ds.ds.ds.ds .home-experience .machine-routes{padding-left:0!important}}
+
+/* photo hero text on any page (commercial pages already had this) */
+html body.ds.ds.ds section.hero.hero--photo :is(h1,h2,h3,b,strong){color:#fff!important}
+html body.ds.ds.ds section.hero.hero--photo :is(p,li,.lead){color:rgba(250,246,238,.86)!important}
+html body.ds.ds.ds section.hero.hero--photo .kicker{color:var(--ds-cream)!important;opacity:.75}
+html body.ds.ds.ds section.hero.hero--photo h1{font-size:clamp(40px,5vw,72px)!important;line-height:1.04!important;letter-spacing:-.03em!important}
