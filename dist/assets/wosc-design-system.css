@@ -537,3 +537,23 @@ html body.ds.ds.ds.ds .home-experience .venue-wide img{height:clamp(260px,30vw,4
 html body.ds.ds.ds.ds .home-experience .vis-strip>figure{flex-basis:58vw}
 html body.ds.ds.ds.ds .home-experience :is(.equipment-story,.event-feature) img{max-height:300px!important}
 }
+/* ===== Photo sizes on every page, matched to the home page (desktop ~250-420px, heroes up to ~600px) ===== */
+html body.ds.ds.ds section.hero.hero--photo{min-height:clamp(440px,62vh,600px)!important}
+html body.ds.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy){padding:64px 0!important}
+/* the photo follows the text's height instead of a tall portrait photo setting the hero's height */
+html body.ds.ds.ds.ds section.hero.hero--photo :is(.hero-image-wrap img,>img){height:0!important;min-height:100%!important}
+html body.ds .vis-mosaic{grid-auto-rows:clamp(120px,11vw,165px)}
+html body.ds .vis-strip>figure{flex-basis:clamp(200px,calc((min(100vw,1344px) - 48px - 3*20px)/4),270px)}
+html body.ds .vis-strip>figure>img,html body.ds .vis-strip>figure>.vis-ph{aspect-ratio:1/1}
+html body.ds .vis-strip.is-3>figure{flex-basis:clamp(240px,calc((min(100vw,1344px) - 48px - 2*20px)/3),420px)}
+html body.ds .vis-strip.is-3>figure>img{aspect-ratio:4/3}
+html body.ds .vis-split>figure>img,html body.ds .vis-split>figure>.vis-ph{aspect-ratio:auto;height:clamp(260px,30vw,420px)}
+html body.ds .vis-full>img{height:clamp(240px,30vw,420px)}
+@media(max-width:900px){
+html body.ds.ds.ds.ds section.hero.hero--photo .hero-image-wrap img{height:100%!important;min-height:0!important}
+html body.ds.ds.ds.ds section.hero.hero--photo>img{height:auto!important;min-height:0!important}
+html body.ds.ds.ds.ds section.hero.hero--photo :is(.hero-content,.hero-copy){padding:36px 24px 48px!important}
+html body.ds .vis-split>figure>img,html body.ds .vis-split>figure>.vis-ph{height:auto;aspect-ratio:4/3}
+}
+@media(max-width:640px){html body.ds .vis-strip>figure{flex-basis:62vw}html body.ds .vis-strip.is-3>figure{flex-basis:72vw}}
+html body.ds .vis-strip:not(.is-3)>figure{flex-basis:clamp(200px,calc((min(100vw,1344px) - 48px - 3*20px)/4),309px)}
