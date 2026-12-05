@@ -566,30 +566,10 @@ html body.ds.ds.ds.ds .home-experience .venue-wide img{height:clamp(220px,24vw,3
 html body.ds .vis-strip>figure>img,html body.ds .vis-strip>figure>.vis-ph,html body.ds .vis-strip.is-3>figure>img{aspect-ratio:3/2}
 html body.ds .vis-split>figure>img,html body.ds .vis-split>figure>.vis-ph{height:clamp(240px,24vw,340px)}
 html body.ds .vis-full>img{height:clamp(220px,24vw,340px)}
-/* phones: the 4-column startup cost table becomes one card per item, with both estimates visible */
-@media(max-width:760px){
-html body.ds .table-container{overflow:visible!important;max-width:100%!important}
-html body.ds .cost-table,html body.ds .cost-table tbody,html body.ds .cost-table tr,html body.ds .cost-table td{display:block!important;width:auto!important;min-width:0!important}
-html body.ds .cost-table thead{display:none!important}
-html body.ds .cost-table tr{padding:16px 0!important;border-bottom:1px solid rgba(29,31,82,.14)}
-html body.ds .cost-table td{border:0!important;padding:0!important;text-align:left!important;background:none!important}
-html body.ds .cost-table td:first-child{font-size:16px;color:var(--ds-indigo);margin-bottom:4px}
-html body.ds .cost-table td:nth-child(2){font-size:14.5px;line-height:1.5;margin-bottom:8px}
-html body.ds .cost-table td.num{display:inline-block!important;width:50%!important;font-weight:700;color:var(--ds-indigo)}
-html body.ds .cost-table td.num::before{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ds-cherry);margin-bottom:2px}
-html body.ds .cost-table td.num:nth-last-child(2)::before{content:"Low estimate"}
-html body.ds .cost-table td.num:last-child::before{content:"High estimate"}
-html body.ds .cost-table .total-row{border-bottom:0;border-top:2px solid var(--ds-indigo);margin-top:4px}
-}
 /* phones: strip cards wide enough to read (the 4-card width rule was overriding this) */
 @media(max-width:640px){
 html body.ds .vis-strip:not(.is-3)>figure{flex-basis:66vw}
 html body.ds .vis-strip.is-3>figure{flex-basis:76vw}
-}
-@media(max-width:760px){
-html body.ds .cost-table tr{display:grid!important;grid-template-columns:1fr 1fr;column-gap:16px;padding:16px 18px!important}
-html body.ds .cost-table td:not(.num){grid-column:1/-1}
-html body.ds .cost-table td.num{display:block!important;width:auto!important}
 }
 /* wide screens: a heading block that also carries the shared-edge padding must not be width-capped,
    or the padding eats the width (headings were squeezed to ~110px at 1850px). Cap the children instead. */
@@ -626,3 +606,11 @@ html body.ds.ds.ds.ds main :is(.text-action,.service-link):not(footer *):hover{c
 /* totals in tables */
 html body.ds.ds.ds.ds .cost-table .total-row td.num,html body.ds.ds.ds.ds .cost-table .total-row td.num strong{color:var(--ds-cherry)!important}
 html body.ds.ds.ds.ds main .vis-list .text-action{font-size:15px!important}
+
+/* Odoo-friendly: accent words use the heading font in italic cherry (no separate script font), and the cost table is a plain table that scrolls sideways on phones */
+html body.ds.ds.ds.ds :is(em,.script),html body.ds.ds.ds.ds h1 .script,html body.ds.ds.ds.ds h2 .script,html body.ds.ds.ds.ds h3 .script,html body.ds.ds.ds.ds section.hero.hero--photo:not(.x) h1 .script{font-family:inherit!important;font-style:italic!important;font-weight:inherit!important;font-size:1em!important;line-height:inherit!important;letter-spacing:inherit}
+html body.ds .table-container{overflow-x:auto!important;max-width:100%!important}
+html body.ds .cost-table{min-width:560px}
+html body.ds .cost-table{min-width:680px}
+html body.ds .cost-table td:nth-child(2){min-width:240px}
+html body.ds .cost-table td:first-child{min-width:150px}
