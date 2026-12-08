@@ -4,7 +4,7 @@
 // Pages with their own fuller text (coffee-detail.js, shop-item-detail.js) are left as they are.
 (function () {
   const TEMPLATES = {
-    coffee: { name: 'Coffee beans', specs: ['Origin or blend', 'Processing', 'Variety', 'Altitude', 'Harvest', 'Roast', 'Body', 'Tasting notes', 'SCA score', 'Pack sizes'],
+    coffee: { name: 'Coffee beans', specs: ['Origin or blend', 'Processing', 'Variety', 'Altitude', 'Harvest', 'Roast', 'Body', 'Tasting notes', 'SCA score', 'Pack sizes', 'Grind options', 'Brew methods'],
       useTitle: 'Brewing and storage', use: [['Grind', 'Match the grind to your brewer. If you have a grinder, buy whole beans.'], ['Storage', 'Keep the bag closed in a cool, dark cupboard, not the fridge.']],
       faq: [['Which grind should I choose?', 'Match it to your brewer. If you have a grinder, buy whole beans.'], ['Can I order for my café?', null]] },
     pods: { name: 'Coffee pods', specs: ['Origin or blend', 'Processing', 'Roast', 'Body', 'Tasting notes', 'Capsule system', 'Capsules per pack'],
@@ -28,49 +28,49 @@
   const bean = (origin, processing, roast, body, notes, extra) => ['coffee', Object.assign({ 'Origin or blend': origin, 'Processing': processing, 'Roast': roast, 'Body': body, 'Tasting notes': notes }, extra)];
   const pod = (origin, roast, body, notes, extra) => ['pods', Object.assign({ 'Origin or blend': origin, 'Roast': roast, 'Body': body, 'Tasting notes': notes, 'Capsule system': 'Nespresso compatible', 'Capsules per pack': '20 and 100 printed on the pack' }, extra)];
   const PRODUCTS = {
-    'vreugde-coffee': bean('Papua New Guinea and Tanzania Utengule', 'Washed and honey', 'City Roast', 'Medium', 'Creamy milk chocolate with a hint of prunes', { 'Altitude': '1500 to 1700 m', 'SCA score': '83' }),
-    'mi-amor-coffee': bean('Papua New Guinea, Colombia Hector Rivas, Tanzania Utengule', 'Anaerobic natural, washed and honey', 'City Roast', 'Medium', 'Almonds and passion fruit', { 'Altitude': '1400 to 2000 m', 'SCA score': '85+' }),
-    'imani-coffee': bean('Papua New Guinea, Brazil Cerrado, Tanzania Utengule', 'Washed, sundried and honey', 'Full City Roast', 'Full', 'Nutty dark chocolate with stewed fruit sweetness', { 'Altitude': '1400 to 2000 m', 'SCA score': '83' }),
-    'gracia-coffee': bean('Papua New Guinea and Tanzania Utengule', 'Washed and honey', 'City Roast', 'Full', 'Dark chocolate with brown sugar molasses', { 'Altitude': '1500 to 1700 m', 'SCA score': '84' }),
-    'deluxe-gourmet-coffee': bean('Blend (origins not printed)', '', 'Full City+ Roast', 'Medium', 'Chocolate with hints of floral', { 'Pack sizes': '1 kg and 3 kg on the label' }),
-    'decaf-ethiopia-sugarcane-coffee': bean('Ethiopia, Wallaga (Lekempti)', 'Natural, sugar cane decaf', 'City Roast', 'Full', 'Well balanced, citrus and juicy', { 'Variety': 'Heirloom', 'Altitude': '1500 to 2200 m', 'Harvest': 'October to January' }),
-    'decaf-colombia-coffee': bean('Colombia', 'Sparkling water decaf', 'City Roast', 'Slim', 'Floral and fruity with chocolate', { 'Variety': 'Various', 'Altitude': '1800 m', 'Harvest': 'February', 'SCA score': '82' }),
+    'vreugde-coffee': [(bean('Papua New Guinea and Tanzania Utengule', 'Washed and honey', 'City Roast', 'Medium', 'Creamy milk chocolate with a hint of prunes', { 'Altitude': '1500 to 1700 m', 'SCA score': '83' }))[0], Object.assign({}, (bean('Papua New Guinea and Tanzania Utengule', 'Washed and honey', 'City Roast', 'Medium', 'Creamy milk chocolate with a hint of prunes', { 'Altitude': '1500 to 1700 m', 'SCA score': '83' }))[1], { 'Pack sizes': '250g, 500g, 1kg, 3kg', 'Grind options': 'Beans, Filter, Espresso', 'Brew methods': 'French press, percolator, AeroPress, espresso pot, Chemex, V60 pour over, syphon, espresso machine, bean-to-cup' })],
+    'mi-amor-coffee': [(bean('Papua New Guinea, Colombia Hector Rivas, Tanzania Utengule', 'Anaerobic natural, washed and honey', 'City Roast', 'Medium', 'Almonds and passion fruit', { 'Altitude': '1400 to 2000 m', 'SCA score': '85+' }))[0], Object.assign({}, (bean('Papua New Guinea, Colombia Hector Rivas, Tanzania Utengule', 'Anaerobic natural, washed and honey', 'City Roast', 'Medium', 'Almonds and passion fruit', { 'Altitude': '1400 to 2000 m', 'SCA score': '85+' }))[1], { 'Pack sizes': '250g, 500g, 1kg, 3kg', 'Grind options': 'Beans, Filter, Espresso', 'Brew methods': 'French press, percolator, AeroPress, espresso pot, Chemex, V60 pour over, syphon, espresso machine, bean-to-cup' })],
+    'imani-coffee': [(bean('Papua New Guinea, Brazil Cerrado, Tanzania Utengule', 'Washed, sundried and honey', 'Full City Roast', 'Full', 'Nutty dark chocolate with stewed fruit sweetness', { 'Altitude': '1400 to 2000 m', 'SCA score': '83' }))[0], Object.assign({}, (bean('Papua New Guinea, Brazil Cerrado, Tanzania Utengule', 'Washed, sundried and honey', 'Full City Roast', 'Full', 'Nutty dark chocolate with stewed fruit sweetness', { 'Altitude': '1400 to 2000 m', 'SCA score': '83' }))[1], { 'Pack sizes': '250g, 500g, 1kg, 3kg', 'Grind options': 'Beans, Filter, Espresso' })],
+    'gracia-coffee': [(bean('Papua New Guinea and Tanzania Utengule', 'Washed and honey', 'City Roast', 'Full', 'Dark chocolate with brown sugar molasses', { 'Altitude': '1500 to 1700 m', 'SCA score': '84' }))[0], Object.assign({}, (bean('Papua New Guinea and Tanzania Utengule', 'Washed and honey', 'City Roast', 'Full', 'Dark chocolate with brown sugar molasses', { 'Altitude': '1500 to 1700 m', 'SCA score': '84' }))[1], { 'Pack sizes': '250g, 500g, 1kg, 3kg', 'Grind options': 'Beans, Filter, Espresso', 'Brew methods': 'French press, percolator, AeroPress, espresso pot, Chemex, V60 pour over, syphon, espresso machine, bean-to-cup' })],
+    'deluxe-gourmet-coffee': [(bean('Blend (origins not printed)', '', 'Full City+ Roast', 'Medium', 'Chocolate with hints of floral', { 'Pack sizes': '1 kg and 3 kg on the label' }))[0], Object.assign({}, (bean('Blend (origins not printed)', '', 'Full City+ Roast', 'Medium', 'Chocolate with hints of floral', { 'Pack sizes': '1 kg and 3 kg on the label' }))[1], { 'Pack sizes': '250g, 500g, 1kg, 3kg', 'Grind options': 'Beans, Filter, Espresso' })],
+    'decaf-ethiopia-sugarcane-coffee': [(bean('Ethiopia, Wallaga (Lekempti)', 'Natural, sugar cane decaf', 'City Roast', 'Full', 'Well balanced, citrus and juicy', { 'Variety': 'Heirloom', 'Altitude': '1500 to 2200 m', 'Harvest': 'October to January' }))[0], Object.assign({}, (bean('Ethiopia, Wallaga (Lekempti)', 'Natural, sugar cane decaf', 'City Roast', 'Full', 'Well balanced, citrus and juicy', { 'Variety': 'Heirloom', 'Altitude': '1500 to 2200 m', 'Harvest': 'October to January' }))[1], { 'Pack sizes': '250g, 500g, 1kg', 'Grind options': 'Beans, Filter, Espresso' })],
+    'decaf-colombia-coffee': [(bean('Colombia', 'Sparkling water decaf', 'City Roast', 'Slim', 'Floral and fruity with chocolate', { 'Variety': 'Various', 'Altitude': '1800 m', 'Harvest': 'February', 'SCA score': '82' }))[0], Object.assign({}, (bean('Colombia', 'Sparkling water decaf', 'City Roast', 'Slim', 'Floral and fruity with chocolate', { 'Variety': 'Various', 'Altitude': '1800 m', 'Harvest': 'February', 'SCA score': '82' }))[1], { 'Pack sizes': '250g, 500g, 1kg', 'Grind options': 'Beans, Filter, Espresso', 'Brew methods': 'French press, percolator, AeroPress, espresso pot, Chemex, V60 pour over, syphon, espresso machine, bean-to-cup' })],
     'decaf-ethiopia-swiss-water-coffee': bean('Ethiopia Sidamo', 'Swiss Water decaf', '', 'Full', 'Well balanced, citrus and juicy', { 'SCA score': '84+' }),
-    'guatemala-washed-coffee': bean('Guatemala, Barillas Estate, Fraijanes Plateau', 'Fully washed', 'City Roast', 'Medium-full', 'Chocolate with a slight floral sweetness', { 'Variety': 'Centroamericano H1', 'Altitude': '1650 m', 'Harvest': 'November to April', 'SCA score': '83.5', 'Pack sizes': '1 kg on the label' }),
-    'guatemala-natural-250gr': bean('Guatemala, Barillas estate, Fraijanes Plateau', 'Natural', 'City Roast', 'Full', 'Wild ferment, candy floss', { 'Variety': 'Centroamericano H1', 'Altitude': '1650 m', 'Harvest': 'November to April', 'SCA score': '85.5' }),
+    'guatemala-washed-coffee': [(bean('Guatemala, Barillas Estate, Fraijanes Plateau', 'Fully washed', 'City Roast', 'Medium-full', 'Chocolate with a slight floral sweetness', { 'Variety': 'Centroamericano H1', 'Altitude': '1650 m', 'Harvest': 'November to April', 'SCA score': '83.5', 'Pack sizes': '1 kg on the label' }))[0], Object.assign({}, (bean('Guatemala, Barillas Estate, Fraijanes Plateau', 'Fully washed', 'City Roast', 'Medium-full', 'Chocolate with a slight floral sweetness', { 'Variety': 'Centroamericano H1', 'Altitude': '1650 m', 'Harvest': 'November to April', 'SCA score': '83.5', 'Pack sizes': '1 kg on the label' }))[1], { 'Pack sizes': '250g, 500g, 1kg', 'Grind options': 'Beans, Filter, Espresso' })],
+    'guatemala-natural-250gr': [(bean('Guatemala, Barillas estate, Fraijanes Plateau', 'Natural', 'City Roast', 'Full', 'Wild ferment, candy floss', { 'Variety': 'Centroamericano H1', 'Altitude': '1650 m', 'Harvest': 'November to April', 'SCA score': '85.5' }))[0], Object.assign({}, (bean('Guatemala, Barillas estate, Fraijanes Plateau', 'Natural', 'City Roast', 'Full', 'Wild ferment, candy floss', { 'Variety': 'Centroamericano H1', 'Altitude': '1650 m', 'Harvest': 'November to April', 'SCA score': '85.5' }))[1], { 'Pack sizes': '250g' })],
     'guatemala-natural-finca-250gr': bean('Guatemala', 'Natural', '', '', '', { 'Pack sizes': '250g' }),
-    'pods-colombia': pod('Colombia Excelso', 'City Roast', 'Slim', 'Floral and fruity with chocolate'),
-    'pods-imani': pod('iMANI Blend', 'Full City Roast', 'Full', 'Nutty dark chocolate and stewed fruit sweetness'),
-    'pods-mixed-variety': pod('iMANI Blend and Colombia Excelso', 'Full City (iMANI), City (Colombia)', 'Full (iMANI), slim (Colombia)', 'See the iMANI and Colombia pods'),
+    'pods-colombia': [(pod('Colombia Excelso', 'City Roast', 'Slim', 'Floral and fruity with chocolate'))[0], Object.assign({}, (pod('Colombia Excelso', 'City Roast', 'Slim', 'Floral and fruity with chocolate'))[1], { 'Capsules per pack': '20 or 100' })],
+    'pods-imani': [(pod('iMANI Blend', 'Full City Roast', 'Full', 'Nutty dark chocolate and stewed fruit sweetness'))[0], Object.assign({}, (pod('iMANI Blend', 'Full City Roast', 'Full', 'Nutty dark chocolate and stewed fruit sweetness'))[1], { 'Capsules per pack': '20 or 100' })],
+    'pods-mixed-variety': [(pod('iMANI Blend and Colombia Excelso', 'Full City (iMANI), City (Colombia)', 'Full (iMANI), slim (Colombia)', 'See the iMANI and Colombia pods'))[0], Object.assign({}, (pod('iMANI Blend and Colombia Excelso', 'Full City (iMANI), City (Colombia)', 'Full (iMANI), slim (Colombia)', 'See the iMANI and Colombia pods'))[1], { 'Capsules per pack': '20 or 100' })],
     'pods-decaf': ['pods', {}],
-    'hot-choc-powders': ['pantry', {}],
+    'hot-choc-powders': ['pantry', { 'Brand': 'Bean Authentic', 'Flavours or types': 'Milk, dark, white', 'Pack sizes': '500g, 1kg, 2kg, 5kg', 'Ingredients': 'Dark and white from the label', 'Allergens': 'Milk' }],
     'instabean-powder-blends-1kg': ['pantry', { 'Brand': 'Instabean', 'Flavours or types': 'Caramel, coffee, coffee sugar free, easy chino, indulgent chocolate, pistachio, salted caramel, vanilla, vanilla milkshake, white chocolate, yogurt', 'Pack sizes': '1 kg' }],
-    'spicy-chai': ['pantry', { 'Flavours or types': 'Spicy chai, chai latte, extra spicy chai', 'Pack sizes': '250g to 5kg' }],
-    'coffee-freezo': ['pantry', { 'Pack sizes': '250g, 500g, 1kg, 2kg, 5kg' }],
-    'instant-foamer-250g': ['pantry', { 'Pack sizes': '250g' }],
+    'spicy-chai': ['pantry', { 'Brand': 'Bean Authentic', 'Flavours or types': 'Spicy chai, chai latte, extra spicy chai', 'Pack sizes': '250g, 500g, 1kg, 2kg, 5kg', 'Ingredients': 'Spicy chai: milk creamer, whey powder, sugar, ground spices', 'Allergens': 'Milk (spicy chai label)' }],
+    'coffee-freezo': ['pantry', { 'Brand': 'Bean Authentic', 'Pack sizes': '250g, 500g, 1kg, 2kg, 5kg', 'Ingredients': 'Milk creamer, whey powder, sugar, cocoa, coffee, salt', 'Allergens': 'Milk' }],
+    'instant-foamer-250g': ['pantry', { 'Brand': 'Instabean', 'Flavours or types': 'Foaming agent for sours and fizz cocktails', 'Pack sizes': '250g', 'Ingredients': 'Inulin, egg albumen solids (egg), acidity regulator, foaming agent', 'Allergens': 'Egg. Made in a factory that uses milk derivatives, soya, gluten and egg' }],
     'alternative-milk-vegan-1lt': ['pantry', { 'Brand': 'Buttanut and Giraf', 'Flavours or types': 'Almond (sweetened or unsweetened), oat, macadamia (original, unsweetened, vanilla), macadamia oat', 'Pack sizes': '1 litre' }],
-    'rooibos-tea': ['pantry', { 'Flavours or types': 'Teabags, pods, espresso rooibos', 'Pack sizes': 'Several (list needed)' }],
+    'rooibos-tea': ['pantry', { 'Brand': 'Bean Authentic', 'Flavours or types': 'Ground rooibos espresso, Nespresso-compatible capsules', 'Pack sizes': 'Ground 250g or 1kg; capsules 20 or 100', 'Ingredients': '100% organic rooibos, naturally caffeine free', 'Allergens': 'None' }],
     'honey-craft-squeez-1kg': ['pantry', { 'Brand': 'Honey Craft', 'Pack sizes': '1 kg squeeze pack' }],
     'sweetener-sachet-ba-1000': ['pantry', { 'Flavours or types': 'Sweetener sachets', 'Pack sizes': '1000 per box' }],
     'sugar-tubes-white-1000': ['pantry', { 'Flavours or types': 'White sugar tubes', 'Pack sizes': '1000 per box' }],
     'sugar-tubes-brown-1000': ['pantry', { 'Flavours or types': 'Brown sugar tubes', 'Pack sizes': '1000 per box' }],
     'aeropress': ['brew', { 'Brand': 'AeroPress', 'Models or sizes': 'Original, Go, Clear; filters (100) and spare rubber plunger' }],
     'coffee-plunger': ['brew', { 'Models or sizes': '350ml, 600ml, 800ml' }],
-    'milk-pitcher': ['tools', {}],
+    'milk-pitcher': ['tools', { 'Models or sizes': '350ml, 600ml, 1 litre, 1.5 litre. 600ml also in white, black, blue, turquoise, purple, green, grey, multi colour, or with thermometer' }],
     'measure-s-s-espresso-90mm': ['tools', { 'Models or sizes': '90 mm', 'Material': 'Stainless steel' }],
     'brew-coffee-timer-scale-lithium': ['tools', { 'Models or sizes': 'Lithium version, with timer' }],
-    'lebrew-burrs': ['tools', { 'Brand': 'LeBrew', 'Models or sizes': '64, 65, 78 and 83mm', 'Material': 'TiAlN-coated DC53 steel, 60-62 HRC' }],
+    'lebrew-burrs': ['tools', { 'Brand': 'LeBrew', 'Models or sizes': '64, 65, 78 and 83mm', 'Material': 'TiAlN-coated DC53 steel, 60-62 HRC', 'Fits': 'Mahlkonig E65S, Anfim Luna (tested by LeBrew)' }],
     'stainless-steel-blind-filter': ['tools', { 'Material': 'Stainless steel' }],
     'espresso-puk-screen': ['tools', {}], 'dosing-ring': ['tools', {}], 'brush-grouphead-each': ['tools', {}],
     'coffee-filters-1-pk-of-250-each': ['tools', { 'Models or sizes': 'Pack of 250' }],
     'tamper-matts': ['tools', { 'Models or sizes': 'Single or double mat with corner' }],
-    'coffee-distributor': ['tools', { 'Models or sizes': 'Macaron, needle gears, rotary magnetic needle; 51, 53 and 58mm' }],
+    'coffee-distributor': ['tools', { 'Models or sizes': 'Macaron, coffee needle, needle gears, rotary magnetic needle; 51, 53 and 58mm' }],
     'tamper': ['tools', { 'Models or sizes': 'Brewtool, dynamometric, wooden, plastic black, Macaron, distributor and tamper set; 51, 53 and 58mm' }],
     'macaron-tamper-distributor': ['tools', { 'Models or sizes': '51, 53 and 58mm' }],
-    'lizzard-flasks': ['flasks', { 'Brand': 'Lizzard', 'Capacity': '200ml to 1200ml', 'Colours': 'Black and white' }],
+    'lizzard-flasks': [(['flasks', { 'Brand': 'Lizzard', 'Capacity': '200ml to 1200ml', 'Colours': 'Black and white' }])[0], Object.assign({}, (['flasks', { 'Brand': 'Lizzard', 'Capacity': '200ml to 1200ml', 'Colours': 'Black and white' }])[1], { 'Capacity': '200, 360, 415, 480, 500, 650 and 1200ml' })],
     'vacuum-pump-flask-2-2lt-s-steel': ['flasks', { 'Capacity': '2.2 litre', 'Material': 'Stainless steel' }],
     'vacuum-pump-flask-3-5lt-s-steel': ['flasks', { 'Capacity': '3.5 litre', 'Material': 'Stainless steel' }],
-    'caffenu-detergents': ['cleaning', { 'Brand': 'Caffenu', 'Products in the range': 'Acidic milk cleaner, alkaline milk cleaner, cleaning tablets, detergent', 'Used for': 'Coffee equipment' }],
+    'caffenu-detergents': [(['cleaning', { 'Brand': 'Caffenu', 'Products in the range': 'Acidic milk cleaner, alkaline milk cleaner, cleaning tablets, detergent', 'Used for': 'Coffee equipment' }])[0], Object.assign({}, (['cleaning', { 'Brand': 'Caffenu', 'Products in the range': 'Acidic milk cleaner, alkaline milk cleaner, cleaning tablets, detergent', 'Used for': 'Coffee equipment' }])[1], { 'Pack sizes': '1L, 2.5g (60), 450g, 900g' })],
     'wega-rover': ['machine', { 'Brand': 'Wega', 'Type': 'Espresso machine' }],
     'mythos-iris-machine': ['machine', { 'Brand': 'Mythos', 'Type': 'One-touch bean-to-cup, 7-inch touch screen, silent grinder', 'Capacity': '750g bean hopper, 3L water tank, 20+ selections, around 60 cups a day' }],
     'flojet-dispensing-system': ['machine', { 'Brand': 'Flojet', 'Type': 'Dispensing system' }],
@@ -107,7 +107,7 @@
     "vacuum-pump-flask-3-5lt-s-steel": ["Vacuum Pump Flask 3.5L Stainless Steel | WOSC", "Stainless steel vacuum pump flask, 3.5 litres. Order online from World of Specialty Coffee, South Africa.", "Stainless steel vacuum pump flask, 3.5 litre", "Coffee Gear, Flasks & Airpots"],
     "stainless-steel-blind-filter": ["Stainless Steel Blind Filter | Espresso | WOSC", "Stainless steel blind filter for cleaning espresso machine group heads. Order online from World of Specialty Coffee, South Africa.", "Stainless steel blind filter for espresso machine cleaning", "Coffee Gear, (other, commercial, later)"],
     "measure-s-s-espresso-90mm": ["Stainless Steel Espresso Measure 90mm | WOSC", "Stainless steel espresso measure, 90 mm. Order online from World of Specialty Coffee, South Africa.", "Stainless steel espresso measure, 90 mm", "Coffee Gear, Espresso Tools"],
-    "instant-foamer-250g": ["Instant Foamer 250g | South Africa | WOSC", "Instant foamer powder, 250 g. Order online in South Africa from WOSC.", "Instant foamer, 250 g", "Pantry & Hot Drinks, Hot Chocolate, Chai & Powders"],
+    "instant-foamer-250g": ["Instabean Instant Foamer 250g for Cocktails | WOSC", "Instabean instant foamer, 250g: a foaming agent for sours and fizz cocktails. Contains egg. Order from WOSC, Cape Town.", "Instabean instant foamer tub, 250g, back label", "Pantry & Hot Drinks, Hot Chocolate, Chai & Powders"],
     "guatemala-washed-coffee": ["Guatemala Barillas Washed Coffee Beans | WOSC", "Guatemala Barillas fully washed: medium-full body, balanced acidity, chocolate with a floral sweetness. City Roast, SCA 83.5. Order online.", "Guatemala Barillas washed coffee bag", "Coffee Beans, Single Origin"],
     "guatemala-natural-250gr": ["Guatemala Barillas Natural Coffee Beans | WOSC", "Guatemala Barillas natural: full body, wild ferment notes of candy floss. Fraijanes Plateau, 1650 masl, City Roast, SCA 85.5. Order online.", "Guatemala Barillas natural coffee label", "Coffee Beans, Single Origin"],
     "sweetener-sachet-ba-1000": ["Sweetener Sachets, Box of 1000 | WOSC", "Sweetener sachets, 1000 per box, for cafes and offices. Order online in South Africa from WOSC.", "Sweetener sachets, 1000 per box", "Pantry & Hot Drinks, Sugar, Sweeteners & Honey"],
@@ -124,7 +124,7 @@
     "brew-coffee-timer-scale-lithium": ["Brew Coffee Timer Scale (Lithium) | WOSC", "Brew coffee scale with built-in timer, lithium version. Order online from World of Specialty Coffee, South Africa.", "Brew coffee timer scale, lithium version", "Coffee Gear, Scales, Timers & Thermometers"],
     "aeropress": ["AeroPress Original, Go and Clear | WOSC", "AeroPress Original, Go and Clear coffee makers, plus filters and a spare rubber plunger. Order online in South Africa from WOSC.", "AeroPress coffee maker", "Coffee Gear, AeroPress & Specialty Brewers"],
     "tamper-matts": ["Espresso Tamper Mats, Single and Double | WOSC", "Single and double tamper mats with corner, for the espresso bar. Order online in South Africa from WOSC.", "Espresso tamper mat", "Coffee Gear, Espresso Tools"],
-    "rooibos-tea": ["Rooibos Tea: Teabags, Pods and Espresso | WOSC", "Rooibos tea as teabags, pods and espresso rooibos, in several pack sizes. Order online in South Africa from WOSC.", "Rooibos tea", "Pantry & Hot Drinks, Tea & Infusions"],
+    "rooibos-tea": ["Rooibos Espresso and Rooibos Capsules | WOSC", "100% organic rooibos, ground for espresso-style brewing or in Nespresso-compatible capsules. Order from WOSC, Cape Town.", "Rooibos tea", "Pantry & Hot Drinks, Tea & Infusions"],
     "decaf-ethiopia-swiss-water-coffee": ["Decaf Ethiopia Sidamo Coffee | Swiss Water, 84+ SCA | WOSC", "Swiss Water decaf Ethiopia Sidamo: full body, well balanced, citrus and juicy. 84+ SCA. 250g to 1kg, as whole beans or ground for filter or espresso.", "Decaf Ethiopia Sidamo Swiss Water coffee pack, front; flavour card; pack, back label", "Coffee Beans, Decaf"],
     "coffee-distributor": ["Coffee Distributors 51, 53 and 58mm | WOSC", "Macaron, needle and rotary magnetic needle coffee distributors for 51mm, 53mm and 58mm portafilters. Order online in South Africa from WOSC.", "Coffee distributor for espresso", "Coffee Gear, Espresso Tools"],
     "tamper": ["Espresso Tampers 51, 53 and 58mm | WOSC", "Espresso tampers in 51, 53 and 58mm: Brewtool, dynamometric, wooden, plastic and Macaron distributor models. Order online in South Africa from WOSC.", "Espresso tamper", "Coffee Gear, Espresso Tools"],
@@ -132,13 +132,72 @@
     "guatemala-natural-finca-250gr": ["Guatemala Natural Finca Coffee Beans 250g | WOSC", "Guatemala Natural Finca coffee beans in a 250g pack from World of Specialty Coffee. Choose your grind and order online in South Africa.", "Pack of Guatemala Natural Finca coffee beans, 250g", "Coffee Beans, Single Origin"],
     "caffenu-detergents": ["Caffenu Milk Cleaners, Tablets and Detergent | WOSC", "Caffenu acidic and alkaline milk cleaners, cleaning tablets and detergent for coffee equipment. Order online in South Africa from WOSC.", "Caffenu detergent", "Cafe Supplies, Cleaning & Consumables"]
   };
+  const NAMES = {"lebrew-burrs": "LeBrew Burrs", "lebrew-roast-see-next": "LeBrew RoastSee Next", "lebrew-roast-see-fusion": "LeBrew RoastSee Fusion", "lebrew-brewmaster-thermo": "LeBrew BrewMaster Thermo", "lizzard-flasks": "Lizzard Flasks", "instabean-powder-blends-1kg": "Instabean Powder Blends 1 kg", "milk-pitcher": "Milk Pitcher", "coffee-plunger": "Coffee Plunger", "spicy-chai": "Spicy Chai", "hot-choc-powders": "Hot Choc Powders", "coffee-freezo": "Coffee Freezo", "vreugde-coffee": "Vreugde Coffee", "pods-mixed-variety": "Pods Mixed Variety", "pods-imani": "Pods Imani", "pods-decaf": "Pods Decaf", "pods-colombia": "Pods Colombia", "mi-amor-coffee": "Mi Amor Coffee", "imani-coffee": "Imani Coffee", "gracia-coffee": "Gracia Coffee", "deluxe-gourmet-coffee": "Deluxe Gourmet Coffee", "decaf-ethiopia-sugarcane-coffee": "Decaf Ethiopia Sugarcane Coffee", "decaf-colombia-coffee": "Decaf Colombia Coffee", "alternative-milk-vegan-1lt": "Alternative Milk (Vegan) 1 L", "vacuum-pump-flask-2-2lt-s-steel": "Vacuum Pump Flask 2.2 L Stainless Steel", "vacuum-pump-flask-3-5lt-s-steel": "Vacuum Pump Flask 3.5 L Stainless Steel", "stainless-steel-blind-filter": "Stainless Steel Blind Filter", "measure-s-s-espresso-90mm": "Stainless Steel Espresso Measure 90 mm", "instant-foamer-250g": "Instant Foamer 250 g", "guatemala-washed-coffee": "Guatemala Washed Coffee", "guatemala-natural-250gr": "Guatemala Natural 250 g", "sweetener-sachet-ba-1000": "Sweetener Sachets BA (1000)", "sugar-tubes-white-1000": "White Sugar Tubes (1000)", "sugar-tubes-brown-1000": "Brown Sugar Tubes (1000)", "honey-craft-squeez-1kg": "Honey Craft Squeeze 1 kg", "wega-rover": "Wega Rover", "mythos-iris-machine": "Mythos Iris", "flojet-dispensing-system": "Flojet Dispensing System", "espresso-puk-screen": "Espresso Puck Screen", "dosing-ring": "Dosing Ring", "coffee-filters-1-pk-of-250-each": "Coffee Filters (Pack of 250)", "brush-grouphead-each": "Group Head Brush", "brew-coffee-timer-scale-lithium": "Brew Coffee Timer Scale (Lithium)", "aeropress": "AeroPress", "tamper-matts": "Tamper Mats", "rooibos-tea": "Rooibos Tea", "decaf-ethiopia-swiss-water-coffee": "Decaf Ethiopia Swiss Water Coffee", "coffee-distributor": "Coffee Distributor", "tamper": "Tamper", "macaron-tamper-distributor": "Macaron Tamper Distributor", "guatemala-natural-finca-250gr": "Guatemala Natural Finca 250 g", "caffenu-detergents": "Caffenu Detergents"};
+
+  const STICKER_STORAGE = 'Store in airtight containers, away from oxygen, heat, sunlight and humidity.';
+  // How to use / care text read from pack labels
+  const USE = {
+    'vreugde-coffee': { Storage: STICKER_STORAGE }, 'mi-amor-coffee': { Storage: STICKER_STORAGE }, 'gracia-coffee': { Storage: STICKER_STORAGE }, 'decaf-colombia-coffee': { Storage: STICKER_STORAGE },
+    'pods-imani': { Brewing: 'Press and hold the espresso button for 32 seconds, then release, to set your extraction time.' },
+    'pods-mixed-variety': { Brewing: 'Press and hold the espresso button for 32 seconds, then release, to set your extraction time.' },
+    'coffee-freezo': { Preparation: 'Cold, 350ml: blend 40g of powder with 120ml milk or a milk alternative and 350ml ice.', Storage: 'Store in a cool, dry place.' },
+    'spicy-chai': { Preparation: 'Spicy chai, 350ml. Hot: blend 20g with 350ml milk or a milk alternative. Cold: blend 40g with 120ml and 350ml ice.', Storage: 'Store in a cool, dry place.' },
+    'instant-foamer-250g': { Preparation: 'Use 2 bar spoons per drink.', Storage: 'Store in a cool, dry place away from moisture, with the lid tightly sealed.' },
+    'rooibos-tea': { Preparation: 'Ground, in a plunger: one rounded tablespoon per cup. Cover with room temperature water, add boiling water, stir, brew 3 minutes and plunge.', Storage: 'Store in a cool, dry place.' }
+  };
+  // Fields a page needs before it can go live
+  const REQUIRED = {
+    coffee: ['Origin or blend', 'Roast', 'Body', 'Tasting notes', 'Pack sizes'], pods: ['Origin or blend', 'Roast', 'Body', 'Tasting notes', 'Capsules per pack'],
+    pantry: ['Pack sizes', 'Ingredients', 'Allergens'], brew: ['Models or sizes', 'Material', 'In the box'], tools: ['Models or sizes', 'Material'], flasks: ['Capacity', 'Material'],
+    cleaning: ['Products in the range', 'Used for', 'Pack sizes', 'Safety information'], machine: ['Type', 'Power', 'Water connection', 'In the box', 'Warranty'], analyser: ['Measures', 'Power', 'In the box', 'Warranty']
+  };
+  const ZERO_PRICE = ['guatemala-natural-250gr', 'instant-foamer-250g', 'sweetener-sachet-ba-1000', 'sugar-tubes-white-1000', 'sugar-tubes-brown-1000', 'honey-craft-squeez-1kg', 'wega-rover', 'tamper-matts', 'caffenu-detergents'];
+  const UNPUBLISHED = ['pods-decaf', 'mythos-iris-machine', 'decaf-ethiopia-swiss-water-coffee', 'guatemala-natural-finca-250gr'];
+  // Questions that block the page
+  const ASK = {
+    'hot-choc-powders': ['The milk flavour label photo cannot be read. Please send a clean milk label.', 'Hot drink: the dark label says 350ml of milk, the white label says 250ml. Which is right?'],
+    'spicy-chai': ['Only the spicy chai label is in Odoo. Please send the chai latte and extra spicy labels (ingredients and allergens).'],
+    'instant-foamer-250g': ['The label says it is a foaming agent for cocktails. Which shop category should it be in?']
+  };
+  // Worth checking, but the page can go live without it
+  const SAME_STICKER = 'Does the coffee back sticker (brew methods and storage) apply to this one too?';
+  const BAG = 'Our wording follows the bag, which differs from the current website. Please confirm.';
+  const NOTE = {
+    'vreugde-coffee': [BAG], 'mi-amor-coffee': [BAG], 'gracia-coffee': [BAG], 'imani-coffee': [BAG, SAME_STICKER], 'deluxe-gourmet-coffee': [BAG, SAME_STICKER],
+    'decaf-ethiopia-sugarcane-coffee': [SAME_STICKER], 'guatemala-washed-coffee': [SAME_STICKER], 'guatemala-natural-250gr': [SAME_STICKER],
+    'decaf-colombia-coffee': ['The bag shows 82 SCA, but the website says only 83+ coffee leaves the roastery.'],
+    'pods-imani': ['The label spells "perserverance".'],
+    'rooibos-tea': ['The capsule label spells "caffeinee".', 'Odoo has no teabag option, so we removed teabags from the description.'],
+    'wega-rover': ['Odoo has the Wega Rover 2-group service kit contents, which could feed the parts section.'],
+    'coffee-freezo': ['The label shows 500g, 1kg and 2kg. Odoo also sells 250g and 5kg.']
+  };
+  const statusOf = pid => {
+    const [key, facts] = PRODUCTS[pid];
+    const ask = [];
+    if (UNPUBLISHED.includes(pid)) ask.push('Not published in Odoo. Should it be sold online?');
+    if (ZERO_PRICE.includes(pid)) ask.push('The website shows R 0.00 for this product. What is the price?');
+    const missing = REQUIRED[key].filter(f => !facts[f]);
+    if (missing.length) ask.push('We still need: ' + missing.join(', ').toLowerCase() + '.');
+    ask.push(...(ASK[pid] || []));
+    const count = ask.length - (missing.length ? 1 : 0) + missing.length;
+    const level = count === 0 ? 'ready' : count <= 2 ? 'nearly' : 'needs';
+    return { id: pid, name: NAMES[pid], template: TEMPLATES[key].name, level, ask, note: NOTE[pid] || [] };
+  };
+  window.WOSC_STATUS = Object.keys(PRODUCTS).map(statusOf);
+  window.WOSC_LEVELS = { ready: 'Ready for sign-off', nearly: 'Nearly ready', needs: 'Needs information' };
   const CONFIRM = ' <strong class="to-confirm">* To be confirmed with WOSC</strong>';
   const ADD = '<span class="to-add">To be added</span>';
   const id = new URLSearchParams(location.search).get('product') || (document.querySelector('#product-page') ? 'wega-rover' : 'vreugde-coffee');
   const entry = PRODUCTS[id];
   const retail = document.querySelector('#retail-product');
   const host = retail || document.querySelector('#product-page');
-  if (!entry || !host || document.querySelector('#retail-faq')) return;
+  if (!entry || !host) return;
+  const st = statusOf(id);
+  const items = list => '<ul>' + list.map(q => '<li>' + q + '</li>').join('') + '</ul>';
+  host.querySelector('.product-top').insertAdjacentHTML('afterend', '<aside class="page-status is-' + st.level + '"><p><strong>' + window.WOSC_LEVELS[st.level] + '</strong> <span>Internal note, not for customers</span></p>' +
+    (st.ask.length ? items(st.ask) : '<p>The facts this page needs come from Odoo and the pack labels. The owner still has to approve it.</p>') +
+    (st.note.length ? '<p class="page-status-sub">Worth checking</p>' + items(st.note) : '') + '<p><a href="wosc-product-status.html">See all products ↗</a></p></aside>');
+  if (document.querySelector('#retail-faq')) return;
   const [key, facts] = entry;
   const t = TEMPLATES[key];
   const list = typeof retailProducts !== 'undefined' ? retailProducts : products;
@@ -151,7 +210,7 @@
     '<section class="product-editorial product-about" id="retail-about"><div class="product-about-text"><h2>Description</h2><p>' + product.description + '</p></div>' +
     '<div class="product-about-specs"><h3>Specifications</h3><table class="spec-table"><tbody>' + rows(t.specs.map(f => [f, facts[f] || ADD])) + '</tbody></table></div></section>' +
     '<section class="product-editorial product-fresh" id="retail-care"><h2>' + t.useTitle + '</h2><div class="product-fresh-grid">' +
-    t.use.map(([h, p]) => '<div><h3>' + h + '</h3><p>' + (p || ADD) + '</p></div>').join('') + '</div></section>' +
+    t.use.map(([h, p]) => '<div><h3>' + h + '</h3><p>' + ((USE[id] || {})[h] || p || ADD) + '</p></div>').join('') + '</div></section>' +
     '<section class="product-editorial product-faq" id="retail-faq"><h2>Questions</h2>' +
     t.faq.concat([delivery]).map(([q, a]) => '<details><summary>' + q + '</summary><p>' + (a || ADD) + '</p></details>').join('') +
     '<details class="seo-fields"><summary>Template and search settings for Odoo (internal, not shown to customers)</summary><table class="spec-table"><tbody>' + rows([['Template', t.name]].concat(seo)) + '</tbody></table></details></section>';

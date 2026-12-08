@@ -666,3 +666,18 @@ html body.ds .product-faq .seo-fields{margin-top:28px;border:1px dashed var(--ds
 
 html body.ds.ds.ds.ds .price-note{margin:4px 0 0;font-size:14px;line-height:1.5}
 html body.ds.ds.ds.ds .to-add{color:#8a8578;font-style:italic}
+
+html body.ds.ds.ds.ds .page-status{margin:24px clamp(24px,5vw,72px) 0;max-width:760px;padding:18px 22px;background:#fff;border:1px dashed var(--ds-line);border-left:6px solid #b5761b;border-radius:4px;font-size:14.5px;line-height:1.55}
+html body.ds.ds.ds.ds .page-status.is-ready{border-left-color:#1f7a3f}
+html body.ds.ds.ds.ds .page-status.is-needs{border-left-color:var(--ds-cherry)}
+html body.ds.ds.ds.ds .page-status p{margin:0 0 6px;font-size:14.5px}
+html body.ds.ds.ds.ds .page-status p span{margin-left:10px;color:#8a8578;font-size:12.5px}
+html body.ds.ds.ds.ds .page-status ul{margin:0 0 8px;padding-left:20px;list-style:disc}
+html body.ds.ds.ds.ds .page-status-sub{margin-top:10px!important;font-weight:800}
+html body.ds.ds.ds.ds .status-page{max-width:1000px;margin:0 auto;padding:40px 24px 64px}
+html body.ds.ds.ds.ds .status-page h2{margin:32px 0 12px;font-size:24px!important}
+html body.ds.ds.ds.ds .status-page th{width:260px;text-align:left;vertical-align:top}
+html body.ds.ds.ds.ds .status-page th small{display:block;font-weight:400;color:#8a8578}
+html body.ds.ds.ds.ds .status-page td{line-height:1.7}
+html body.ds.ds.ds.ds .status-site{padding:12px 16px;background:#fff;border:1px dashed var(--ds-line)}
+@media(max-width:640px){html body.ds.ds.ds.ds .status-page th,html body.ds.ds.ds.ds .status-page td{display:block;width:auto}}
