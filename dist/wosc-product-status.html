@@ -41,10 +41,10 @@
   <p id="status-count"></p>
   <div id="status-list"></div>
 </main>
-<script src="assets/product-templates.js?v=2026-12-08b"></script>
+<script src="assets/product-templates.js?v=2026-12-08c"></script>
 <script>
 (function(){
-  const machine = ['lebrew-burrs','lebrew-roast-see-next','lebrew-roast-see-fusion','lebrew-brewmaster-thermo','vacuum-pump-flask-2-2lt-s-steel','vacuum-pump-flask-3-5lt-s-steel','stainless-steel-blind-filter','wega-rover','mythos-iris-machine','flojet-dispensing-system','espresso-puk-screen','dosing-ring','coffee-filters-1-pk-of-250-each','brush-grouphead-each','tamper-matts','coffee-distributor','tamper','macaron-tamper-distributor','caffenu-detergents'];
+  const machine = ['sanremo-zoe-2gr','mythos-phoenix-2gr-gas','mythos-phoenix-2gr','mythos-titan-2gr','casadio-nettuno','ceado-rev-titan','hey-cafe-buddy-grinder','cinoart-pt2-tamper','percolator-15lt','shg902-blender','ipak-versatile-pro','grinder-cleaner-pellets','lebrew-burrs','lebrew-roast-see-next','lebrew-roast-see-fusion','lebrew-brewmaster-thermo','vacuum-pump-flask-2-2lt-s-steel','vacuum-pump-flask-3-5lt-s-steel','stainless-steel-blind-filter','wega-rover','mythos-iris-machine','flojet-dispensing-system','espresso-puk-screen','dosing-ring','coffee-filters-1-pk-of-250-each','brush-grouphead-each','tamper-matts','coffee-distributor','tamper','macaron-tamper-distributor','caffenu-detergents'];
   const all = window.WOSC_STATUS, names = window.WOSC_LEVELS;
   document.querySelector('#status-count').innerHTML = Object.keys(names).map(k => '<strong>' + all.filter(x => x.level === k).length + '</strong> ' + names[k].toLowerCase()).join(' · ') + ' · ' + all.length + ' products';
   document.querySelector('#status-list').innerHTML = Object.keys(names).map(k => '<h2>' + names[k] + '</h2><table class="spec-table"><tbody>' +
