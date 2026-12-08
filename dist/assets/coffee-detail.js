@@ -34,8 +34,8 @@
   const intro = document.querySelector('.product-purchase .intro');
   if (intro) intro.textContent = d.line;
 
-  about.innerHTML = '<div class="product-about-text"><p class="brand-kicker">ABOUT THIS COFFEE</p><h2>In the cup</h2>' + d.story.map(p => '<p>' + p + '</p>').join('') +
-    '</div><div class="product-about-specs"><h3>Coffee specs</h3><table class="spec-table"><tbody>' + rows(d.specs) + '</tbody></table></div>';
+  about.innerHTML = '<div class="product-about-text"><h2>Description</h2>' + d.story.map(p => '<p>' + p + '</p>').join('') +
+    '</div><div class="product-about-specs"><h3>Specifications</h3><table class="spec-table"><tbody>' + rows(d.specs) + '</tbody></table></div>';
 
   care.innerHTML = '<p class="brand-kicker">BREWING</p><h2>' + d.brewTitle + '</h2><div class="product-fresh-grid">' +
     d.brew.map(([h, p]) => '<div><h3>' + h + '</h3><p>' + p + '</p></div>').join('') + '</div>' +

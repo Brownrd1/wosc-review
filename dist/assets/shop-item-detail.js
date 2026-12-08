@@ -9,7 +9,6 @@
       line: 'Dark, milk or white · 500g to 5kg',
       options: [['Flavour', ['Milk', 'Dark', 'White']], ['Pack size', ['500g', '1kg', '2kg', '5kg']]],
       priceNote: 'Each flavour and size takes its own price from Odoo.',
-      aboutTitle: 'About this hot chocolate',
       about: 'Bean Authentic hot chocolate powder in dark, milk and white, for hot or cold drinks at home, in the office or behind a café counter. Choose a small pack to try a flavour, or a larger one if you serve it every day. The recipe below is the one printed on the milk hot chocolate pack.',
       specs: [['Brand', 'Bean Authentic'], ['Flavours', 'Milk, dark, white'], ['Pack sizes', '500g, 1kg, 2kg, 5kg (the pack photo shows only up to 2kg)' + CONFIRM], ['Ingredients', 'Needed in full for each flavour.' + CONFIRM], ['Allergens', 'Milk hot chocolate: milk. Dark and white still needed.' + CONFIRM], ['On the pack', 'No preservatives, no artificial colourants']],
       useKicker: 'HOW TO USE', useTitle: 'Make a 350ml drink',
@@ -22,7 +21,6 @@
       line: '350ml to 1.5 litre · Colour choice in 600ml',
       options: [['Size', ['350ml', '600ml', '1 litre', '1.5 litre']]],
       priceNote: 'Each size and colour takes its own price from Odoo.',
-      aboutTitle: 'About this pitcher',
       about: 'A milk pitcher for steaming and pouring milk at your espresso machine, with a pointed spout and a side handle. It comes in four sizes, from 350ml up to 1.5 litre, so you can match the jug to the number of cups you pour at once. The 600ml size also comes in several colours.',
       specs: [['Sizes', '350ml, 600ml, 1 litre, 1.5 litre'], ['Colours', 'Several in 600ml. Colour names and photos needed.' + CONFIRM], ['Material', 'Looks like stainless steel in the photo.' + CONFIRM], ['Brand', 'Not known yet.' + CONFIRM], ['In the box', 'One pitcher.' + CONFIRM]],
       useKicker: 'CARE', useTitle: 'Keeping it clean',
@@ -49,8 +47,8 @@
   choose();
 
   next.insertAdjacentHTML('beforebegin',
-    '<section class="product-editorial product-about" id="retail-about"><div class="product-about-text"><p class="brand-kicker">DETAILS</p><h2>' + d.aboutTitle + '</h2><p>' + d.about + '</p></div>' +
-    '<div class="product-about-specs"><h3>Specs</h3><table class="spec-table"><tbody>' + rows(d.specs) + '</tbody></table></div></section>' +
+    '<section class="product-editorial product-about" id="retail-about"><div class="product-about-text"><h2>Description</h2><p>' + d.about + '</p></div>' +
+    '<div class="product-about-specs"><h3>Specifications</h3><table class="spec-table"><tbody>' + rows(d.specs) + '</tbody></table></div></section>' +
     '<section class="product-editorial product-fresh" id="retail-care"><p class="brand-kicker">' + d.useKicker + '</p><h2>' + d.useTitle + '</h2><div class="product-fresh-grid">' +
     d.use.map(([h, p]) => '<div><h3>' + h + '</h3><p>' + p + '</p></div>').join('') + '</div></section>' +
     '<section class="product-editorial product-faq" id="retail-faq"><p class="brand-kicker">GOOD TO KNOW</p><h2>Questions</h2>' +
