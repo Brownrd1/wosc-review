@@ -620,3 +620,6 @@ html body.ds .compat-note a{color:var(--ds-cherry);text-decoration:underline}
 
 /* a claim the owner has not confirmed yet */
 html body.ds.ds.ds.ds strong.to-confirm{display:inline-block;margin-top:6px;padding:2px 8px;background:var(--ds-cherry)!important;color:#fff!important;font-size:13px;font-weight:800;line-height:1.5;border-radius:2px}
+
+html body.ds .service-cards a.is-featured>img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 14px;display:block}
+html body.ds.ds.ds section.callout.train-cta{padding:56px max(24px,calc((100% - 1296px)/2))!important;margin:0!important;max-width:none!important;text-align:left}
