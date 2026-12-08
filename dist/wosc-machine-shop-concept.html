@@ -645,7 +645,7 @@
         if (!pricing) return;
         const line = document.createElement('div');
         line.className = 'price-rent';
-        line.innerHTML = 'or <strong>' + fmt(parseFloat(card.dataset.price) * rate60) + '</strong> / month <span>Rent-to-own</span>';
+        line.innerHTML = 'or <strong>' + fmt(parseFloat(card.dataset.price) * rate60) + '</strong> / month <span>Rent-to-own · example</span>';
         pricing.appendChild(line);
       });
     })();
