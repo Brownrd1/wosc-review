@@ -637,3 +637,7 @@ html body.ds .bundle-extra{margin:0 0 12px;font-size:14px}
 html body.ds .bundle-total{margin:auto 0 2px;padding-top:12px;border-top:1px solid var(--ds-line);font-size:22px;font-weight:800;color:var(--ds-indigo)}
 html body.ds .bundle-rent{margin:0 0 4px;font-size:13px}
 html body.ds .bundle-card .btn{margin-top:12px;text-align:center}
+
+/* shop card photos: a large square that fills the card, like the current Odoo shop */
+html body.ds.ds.ds.ds :is(.shop-product-card,.machine-card) .card-img-wrap{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1;padding:0!important;background:#fff!important;position:relative;overflow:hidden}
+html body.ds.ds.ds.ds :is(.shop-product-card,.machine-card) .card-img-wrap>img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;padding:0!important;margin:0!important}
