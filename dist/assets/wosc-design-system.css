@@ -653,3 +653,11 @@ html body.ds .card-intensity i.on{background:var(--ds-indigo)}
 @media(min-width:961px){html body.ds.ds.ds.ds .product-top{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important}}
 html body.ds.ds.ds.ds .product-top .product-gallery{padding:0!important}
 html body.ds.ds.ds.ds .product-top .product-gallery>img{display:block;width:100%!important;height:auto!important;aspect-ratio:1/1;max-height:none!important;object-fit:contain;background:#fff}
+
+/* beans and pods: brewing, storage and questions */
+html body.ds .coffee-sub{margin:32px 0 8px}
+html body.ds .product-faq details{border-top:1px solid var(--ds-line);padding:14px 0;max-width:760px}
+html body.ds .product-faq summary{cursor:pointer;font-weight:700;color:var(--ds-indigo)}
+html body.ds .product-faq details p{margin:10px 0 0}
+html body.ds .product-faq .seo-fields summary{font-weight:600;font-size:14px}
+html body.ds .product-faq .seo-fields{margin-top:28px;border:1px dashed var(--ds-line);padding:14px 18px}

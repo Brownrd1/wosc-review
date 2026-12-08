@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>WOSC Retail Product</title><link rel="stylesheet" href="assets/legacy/wosc-retail-product-concept.css"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="assets/wosc-unified-theme.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"><link rel="stylesheet" href="assets/wosc-design-system.css?v=2026-12-08h">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>WOSC Retail Product</title><link rel="stylesheet" href="assets/legacy/wosc-retail-product-concept.css"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="assets/wosc-unified-theme.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"><link rel="stylesheet" href="assets/wosc-design-system.css?v=2026-12-08i">
 </head><body class="ds"><div class="concept-banner" role="note"><strong>Concept preview</strong> · Photos are reference or AI-generated images, and some names, prices and ratings are placeholders until WOSC confirms them.</div>
 <header class="site-header refined-header">
   <a class="header-logo" href="wosc-homepage-concept.html" aria-label="WOSC homepage">
@@ -178,11 +178,16 @@ ${coffee ? `
 <section class="product-editorial product-fresh" id="retail-care">
   <p class="brand-kicker">STORAGE</p>
   <h2>Keeping it fresh</h2>
-  <div class="product-fresh-grid">
+  ${isPods ? `<div class="product-fresh-grid">
+    <div><h3>Cool and dry</h3><p>Keep the capsules in a cool, dry cupboard, out of direct sun.</p></div>
+    <div><h3>Close the pouch</h3><p>Seal it again after taking capsules out.</p></div>
+  </div>
+` : `<div class="product-fresh-grid">
     <div><h3>Airtight and dark</h3><p>Keep the beans sealed in their valve bag or an airtight container, away from light, heat and moisture.</p></div>
     <div><h3>Not in the fridge</h3><p>A cool cupboard is best. Fridge moisture and smells get into the beans.</p></div>
     <div><h3>Grind just before brewing</h3><p>Whole beans hold their flavour far longer than ground coffee, so grind only what you need.</p></div>
   </div>
+`}
 </section>` : ''}
 
 <section class="product-editorial tint retail-recommendations">
@@ -225,4 +230,5 @@ $('#retail-add').onclick = () => {
   document.querySelectorAll('.cart-count').forEach(c => c.textContent = cart.length);
 };
 update();
-</script></body></html>
+</script><script src="assets/coffee-detail.js?v=2026-12-08a"></script>
+</body></html>
