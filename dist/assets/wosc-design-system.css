@@ -641,3 +641,10 @@ html body.ds .bundle-card .btn{margin-top:12px;text-align:center}
 /* shop card photos: a large square that fills the card, like the current Odoo shop */
 html body.ds.ds.ds.ds :is(.shop-product-card,.machine-card) .card-img-wrap{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1;padding:0!important;background:#fff!important;position:relative;overflow:hidden}
 html body.ds.ds.ds.ds :is(.shop-product-card,.machine-card) .card-img-wrap>img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;padding:0!important;margin:0!important}
+
+/* flavour intensity on coffee and pod cards, matching the product page */
+html body.ds .card-intensity{margin:10px 0 4px}
+html body.ds .card-intensity span{display:block;font-size:12.5px;font-weight:700;color:var(--ds-indigo);margin-bottom:6px}
+html body.ds .card-intensity>div{display:flex;gap:5px}
+html body.ds .card-intensity i{flex:1;max-width:34px;height:7px;background:rgba(29,31,82,.16)}
+html body.ds .card-intensity i.on{background:var(--ds-indigo)}
