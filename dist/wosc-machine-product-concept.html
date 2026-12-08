@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Equipment Product | WOSC Concept</title><link rel="stylesheet" href="assets/legacy/wosc-machine-product-concept.css"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="assets/wosc-unified-theme.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"><link rel="stylesheet" href="assets/wosc-design-system.css?v=2026-12-05m">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Equipment Product | WOSC Concept</title><link rel="stylesheet" href="assets/legacy/wosc-machine-product-concept.css"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="assets/wosc-unified-theme.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"><link rel="stylesheet" href="assets/wosc-design-system.css?v=2026-12-08a">
 </head><body class="ds"><div class="concept-banner" role="note"><strong>Concept preview</strong> · Photos are reference or AI-generated images, and some names, prices and ratings are placeholders until WOSC confirms them.</div>
 <header class="site-header refined-header">
   <a class="header-logo" href="wosc-homepage-concept.html" aria-label="WOSC homepage">
@@ -101,16 +101,16 @@ if (x.supported_parts && x.supported_parts.length > 0) {
   compatibleCardsHtml = `
   <section class="product-editorial" id="compatible-parts" style="background:#ffffff; border-top:2px solid var(--copper); padding:40px 0;">
     <div style="max-width:1240px; margin:auto; padding:0 24px;">
-      <p class="brand-kicker" style="color:var(--copper); font-weight:bold; letter-spacing:1.5px;">OFFICIAL ECOSYSTEM & SPARE PARTS</p>
-      <h2 style="font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-size:28px; color:var(--navy); margin-bottom:12px;">Verified Compatible Parts for ${x.name}</h2>
+      <p class="brand-kicker" style="color:var(--copper); font-weight:bold; letter-spacing:1.5px;">SPARE PARTS & ACCESSORIES</p>
+      <h2 style="font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-size:28px; color:var(--navy); margin-bottom:12px;">Parts for ${x.name}</h2>
       <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:28px;">
-        These accessories, replacement filters, and maintenance items are engineered and verified to fit your ${x.name} setup.
+        Example list for the concept. Which parts fit is still to be confirmed. Ask us with your machine model before ordering.
       </p>
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:20px;">
         ${partItems.map(p => `
         <div style="background:#FAF6EE; border:1px solid #E8E1D2; border-radius:6px; padding:20px; display:flex; flex-direction:column;">
           <img src="${p.image}" alt="${p.name}" style="height:140px; width:100%; object-fit:contain; margin-bottom:12px;" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
-          <span style="font-size:10px; font-weight:bold; color:var(--copper); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">VERIFIED FIT</span>
+          <span style="font-size:10px; font-weight:bold; color:var(--copper); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">EXAMPLE FIT</span>
           <h4 style="font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-size:16px; color:var(--navy); margin-bottom:6px;">${p.name}</h4>
           <p style="font-size:12.5px; color:var(--text-muted); line-height:1.4; margin-bottom:12px; flex-grow:1;">${p.description}</p>
           <div style="font-weight:bold; font-size:16px; color:var(--espresso); margin-bottom:10px;">${money(p.price)}</div>
@@ -164,8 +164,8 @@ let partHostHtml = '';
 if (x.compatible_machines && x.compatible_machines.length > 0) {
   partHostHtml = `
   <div style="background:#eef7f0; border:1px solid #bce2c7; border-left:4px solid #1f7a3f; padding:14px 18px; border-radius:4px; margin:16px 0;">
-    <strong style="color:#176534; font-size:13.5px; display:block; margin-bottom:4px;">✓ Verified Compatibility:</strong>
-    <span style="font-size:13px; color:#2A2D5A;">Engineered for seamless fit with: <strong>${x.compatible_machines.join(' · ')}</strong></span>
+    <strong style="color:#176534; font-size:13.5px; display:block; margin-bottom:4px;">Listed for these machines (example):</strong>
+    <span style="font-size:13px; color:#2A2D5A;"><strong>${x.compatible_machines.join(' · ')}</strong>. <a href="wosc-contact-notes.html" style="text-decoration:underline;">Not sure it fits? Ask us with your machine model.</a></span>
   </div>`;
 }
 
@@ -173,7 +173,7 @@ $('#product-page').innerHTML = `
 <section class="product-top">
   <div class="product-gallery">
     <img src="${x.image}" alt="${x.name}" onerror="this.src='assets/7b71d8846d9e681b76a7.jpg'">
-    <p class="gallery-caption">Commercial hardware · verified Cape Town technical warranty</p>
+    <p class="gallery-caption">Commercial hardware · warranty terms to be confirmed</p>
   </div>
   <div class="product-purchase">
     <p class="brand-kicker">${x.category.toUpperCase()} · COMMERCIAL HARDWARE</p>

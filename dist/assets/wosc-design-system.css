@@ -614,3 +614,6 @@ html body.ds .cost-table{min-width:560px}
 html body.ds .cost-table{min-width:680px}
 html body.ds .cost-table td:nth-child(2){min-width:240px}
 html body.ds .cost-table td:first-child{min-width:150px}
+
+html body.ds .compat-note{margin:0 0 12px;font-size:13.5px;color:var(--ds-ink)}
+html body.ds .compat-note a{color:var(--ds-cherry);text-decoration:underline}
