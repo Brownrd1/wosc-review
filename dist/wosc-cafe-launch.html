@@ -5,384 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Turnkey Café Launch Program | World of Speciality Coffee Cape Town</title>
-  <style>
-    :root {
-      --navy: #142b45;
-      --navy-light: #1e3d61;
-      --navy-dark: #0d1e31;
-      --espresso: #403026;
-      --espresso-dark: #2c2018;
-      --cream-bg: #fbf8f3;
-      --cream-card: #fbf9f5;
-      --cream-subtle: #f5eee6;
-      --copper: #8b684e;
-      --copper-light: #c29a77;
-      --text-muted: #6a5a4f;
-      --border-warm: #ded2c4;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--cream-bg);
-      color: var(--espresso);
-      font: 16px/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-    
-    /* Top Bar & Nav */
-    .legacy-unused-header {
-      padding: 18px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-bottom: 1px solid var(--border-warm);
-      background: #ffffff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .logo {
-      font: bold 26px/1 Georgia, serif;
-      letter-spacing: 1px;
-      color: var(--navy);
-    }
-    .logo-badge {
-      font: 600 11px/1 sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--copper);
-      padding: 4px 8px;
-      background: var(--cream-card);
-      border-radius: 3px;
-    }
-    .legacy-unused-nav {
-      display: flex;
-      gap: 22px;
-      align-items: center;
-      flex-wrap: wrap;
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-    .legacy-unused-nav a:hover { color: var(--copper); }
-    .legacy-unused-nav a.active { color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--navy); padding-bottom: 2px; }
-    .btn-nav {
-      background: var(--navy);
-      color: #fff !important;
-      padding: 8px 16px;
-      border-radius: 4px;
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-    .btn-nav:hover { background: var(--navy-light) !important; }
-
-    /* Layout Containers */
-    .wrap { max-width: 1240px; margin: auto; padding: 0 24px; }
-    .section { padding: 80px 0; }
-    .section-soft { background: var(--cream-card); border-top: 1px solid var(--border-warm); border-bottom: 1px solid var(--border-warm); }
-    .section-dark { background: var(--navy); color: #ffffff; }
-
-    /* Typography */
-    .kicker {
-      font: 700 11px/1.4 sans-serif;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: var(--copper);
-      margin-bottom: 12px;
-      display: block;
-    }
-    .section-dark .kicker { color: var(--copper-light); }
-    h1, h2, h3, h4 { font-family: Georgia, serif; font-weight: 400; line-height: 1.2; }
-    h1 { font-size: clamp(38px, 4.5vw, 64px); margin-bottom: 22px; color: var(--navy-dark); }
-    h2 { font-size: clamp(30px, 3.5vw, 44px); margin-bottom: 16px; color: var(--navy-dark); }
-    .section-dark h2 { color: #ffffff; }
-    h3 { font-size: 22px; margin-bottom: 10px; color: var(--navy-dark); }
-    .section-dark h3 { color: #ffffff; }
-    p.lead { font-size: 18px; line-height: 1.6; color: var(--text-muted); max-width: 760px; margin-bottom: 28px; }
-    .section-dark p.lead { color: #d0dbe6; }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      min-height: 560px;
-      background: #fbf8f3;
-      border-bottom: 1px solid var(--border-warm);
-    }
-    .hero-content {
-      padding: 80px 8% 80px 10%;
-      align-self: center;
-    }
-    .hero-image-wrap {
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-image-wrap img {
-      width: 100%;
-      height: 100%;
-      min-height: 480px;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-stats-banner {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 36px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border-warm);
-    }
-    .stat-box b { display: block; font-size: 24px; font-family: Georgia, serif; color: var(--navy); font-weight: 600; }
-    .stat-box span { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-
-    /* CTA Buttons */
-    .btn-group { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; align-items: center; }
-    .btn {
-      display: inline-block;
-      padding: 13px 26px;
-      border-radius: 4px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s;
-    }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-primary:hover { background: var(--navy-light); }
-    .btn-secondary { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
-    .btn-secondary:hover { background: var(--navy); color: #fff; }
-    .btn-light { background: #ffffff; color: var(--navy); font-weight: 700; }
-    .btn-light:hover { background: #f0f4f8; }
-    .btn-copper { background: var(--copper); color: #fff; }
-    .btn-copper:hover { background: #73533c; }
-
-    /* Cost Breakdown Table */
-    .table-container {
-      background: #ffffff;
-      border: 1px solid var(--border-warm);
-      border-radius: 8px;
-      overflow: hidden;
-      margin-top: 36px;
-      box-shadow: 0 4px 20px rgba(20, 43, 69, 0.04);
-    }
-    .cost-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 14.5px;
-    }
-    .cost-table th {
-      background: var(--navy);
-      color: #ffffff;
-      padding: 16px 22px;
-      font-family: Georgia, serif;
-      font-weight: normal;
-      letter-spacing: 0.5px;
-      font-size: 15px;
-    }
-    .cost-table th.num, .cost-table td.num { text-align: right; }
-    .cost-table td {
-      padding: 15px 22px;
-      border-bottom: 1px solid #eee5dc;
-      color: var(--espresso);
-    }
-    .cost-table tr:last-child td { border-bottom: none; }
-    .cost-table tr:hover td { background: #faf6f0; }
-    .cost-table .total-row td {
-      background: #f7f0e7;
-      font-weight: 700;
-      color: var(--navy-dark);
-      font-size: 16px;
-      border-top: 2px solid var(--copper);
-    }
-
-    /* Financial Highlights Grid */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 32px;
-    }
-    .metric-card {
-      background: var(--cream-card);
-      padding: 26px;
-      border-left: 3px solid var(--copper);
-      border-radius: 0 6px 6px 0;
-    }
-    .metric-card h4 { font-size: 17px; margin-bottom: 8px; color: var(--navy); }
-    .metric-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
-
-    /* Cape Town Compliance Steps */
-    .compliance-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-      margin-top: 40px;
-    }
-    .comp-card {
-      background: #ffffff;
-      border: 1px solid var(--border-warm);
-      border-radius: 8px;
-      padding: 30px;
-      position: relative;
-    }
-    .comp-step-num {
-      position: absolute;
-      top: 24px;
-      right: 24px;
-      font: bold 22px Georgia, serif;
-      color: var(--copper-light);
-    }
-    .comp-card h3 { font-size: 20px; margin-bottom: 12px; padding-right: 40px; }
-    .comp-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 3px 8px;
-      background: #eef4f8;
-      color: var(--navy);
-      border-radius: 3px;
-      margin-bottom: 12px;
-    }
-    .comp-card ul {
-      margin-left: 18px;
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-    .comp-card li { margin-bottom: 6px; }
-
-    /* 11 Modules Process Grid */
-    .journey-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 40px;
-    }
-    .journey-card {
-      background: #ffffff;
-      border: 1px solid var(--border-warm);
-      border-radius: 6px;
-      padding: 26px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .journey-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(20, 43, 69, 0.07);
-    }
-    .journey-num {
-      font: 700 12px Arial;
-      color: var(--copper);
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      display: block;
-    }
-    .journey-card h4 {
-      font-size: 18px;
-      margin-bottom: 10px;
-      color: var(--navy);
-    }
-    .journey-card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Turnkey Support Boxes */
-    .turnkey-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      margin-top: 36px;
-    }
-    .turnkey-item {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 6px;
-      padding: 26px;
-      color: #fff;
-    }
-    .turnkey-item h4 {
-      font-size: 18px;
-      margin-bottom: 10px;
-      color: #ffffff;
-    }
-    .turnkey-item p {
-      font-size: 13px;
-      color: #c9d8e6;
-      line-height: 1.5;
-    }
-
-    /* Membership Banner */
-    .membership-banner {
-      background: #f8f4ee;
-      border: 1px solid var(--border-warm);
-      border-radius: 8px;
-      padding: 44px;
-      margin-top: 50px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      align-items: center;
-      gap: 36px;
-    }
-
-    /* Footer */
-    .legacy-unused-footer {
-      background: var(--navy);
-      color: #ffffff;
-      padding: 60px 6% 30px;
-      font-size: 14px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1.5fr;
-      gap: 40px;
-      margin-bottom: 40px;
-    }
-    .footer-col h4 {
-      font-family: Georgia, serif;
-      font-size: 17px;
-      margin-bottom: 16px;
-      color: #ffffff;
-    }
-    .footer-col a {
-      display: block;
-      color: #b7cbdd;
-      margin-bottom: 10px;
-      font-size: 13.5px;
-    }
-    .footer-col a:hover { color: #ffffff; }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.12);
-      padding-top: 24px;
-      display: flex;
-      justify-content: space-between;
-      color: #8da4ba;
-      font-size: 12.5px;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    /* Responsive */
-    @media (max-width: 980px) {
-      .hero, .membership-banner { grid-template-columns: 1fr; }
-      .hero-content { padding: 50px 6%; }
-      .hero-stats-banner, .metrics-grid, .compliance-grid, .journey-grid, .turnkey-grid, .footer-grid {
-        grid-template-columns: 1fr;
-      }
-      .table-container { overflow-x: auto; }
-    }
-  </style>
-<link rel="stylesheet" href="assets/wosc-unified-theme.css">
+  <link rel="stylesheet" href="assets/legacy/wosc-cafe-launch.css">
+<link rel="stylesheet" href="assets/wosc-unified-theme.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"><link rel="stylesheet" href="assets/wosc-design-system.css?v=2026-12-08n">
 </head>
-<body>
+<body class="ds commercial"><div class="concept-banner" role="note"><strong>Concept preview</strong> · Photos are reference or AI-generated images, and some names, prices and ratings are placeholders until WOSC confirms them.</div>
 
   
 <header class="site-header refined-header">
@@ -393,7 +19,7 @@
     <span class="header-title">WOSC</span>
   </a>
   <nav class="header-main-nav" aria-label="Main navigation">
-    <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html" class="active" aria-current="page">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-membership.html">Membership</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
+    <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html" class="active" aria-current="page">Start a Café</a><a href="wosc-training-notes.html">Barista Training</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
   </nav>
   <div class="header-account-nav" aria-label="Account and cart">
     <a href="wosc-account-notes.html">My Account</a>
@@ -403,7 +29,7 @@
   <details class="header-mobile-menu">
     <summary><span class="menu-lines" aria-hidden="true"></span>Menu</summary>
     <nav aria-label="Mobile navigation">
-      <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html" class="active" aria-current="page">Start a Café</a><a href="wosc-learning.html">eLearning</a><a href="wosc-membership.html">Membership</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
+      <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html" class="active" aria-current="page">Start a Café</a><a href="wosc-training-notes.html">Barista Training</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
       <a href="wosc-account-notes.html" style="margin-top:8px; font-weight:bold;">My Account</a>
       <a href="wosc-basket-notes.html" style="font-weight:bold;">Cart</a>
       <a href="wosc-contact-notes.html" style="font-weight:bold; color:var(--copper);">Book Consultation ↗</a>
@@ -413,20 +39,14 @@
 
   <main>
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero hero--photo">
       <div class="hero-content">
         <span class="kicker">Café Launch Education & Turnkey Solutions · Cape Town</span>
-        <h1>Open your café with clear numbers and zero guesswork.</h1>
-        <p class="lead">
-          Opening a coffee shop in Cape Town is about far more than pulling great espresso. It demands realistic startup capital, City compliance, seamless workflow design, and resilient equipment.
-        </p>
-        <p style="font-size: 15px; color: var(--espresso); margin-bottom: 24px;">
-          World of Speciality Coffee provides transparent education first—guiding you from concept and lease negotiation through City of Cape Town Certificates of Acceptability (CoA), commercial equipment selection, and Odoo POS implementation.
-        </p>
+        <h1>Open your café <span class="script">with</span> clear numbers and zero guesswork.</h1>
+        <p class="lead">Realistic startup costs, City of Cape Town compliance, workflow design and the right equipment, planned with you from day one.</p>
         <div class="btn-group">
           <a class="btn btn-primary" href="#costs">View Cape Town Startup Costs</a>
           <a class="btn btn-secondary" href="wosc-learning.html">Explore 11-Module Course</a>
-          <a class="btn btn-copper" href="wosc-contact-notes.html">Request Turnkey Proposal</a>
         </div>
         <div class="hero-stats-banner">
           <div class="stat-box">
@@ -541,10 +161,14 @@
     </section>
 
     <!-- Section 2: City of Cape Town Compliance Roadmap -->
+    <figure class="vis-full" style="--pos:50% 55%">
+      <img src="assets/053f6c162d2cdde6f972.jpg" alt="A flat white with latte art, held out to the camera" loading="lazy">
+      <figcaption class="vis-cap">Plan the numbers first. Then pour the first cup.</figcaption>
+    </figure>
     <section class="section section-soft" id="compliance">
       <div class="wrap">
         <span class="kicker">Regulatory Roadmap · Cape Town Local Government</span>
-        <h2>Navigating Cape Town Health & Trading Compliance</h2>
+        <h2>Navigating Cape Town Health <span class="script">&amp;</span> Trading Compliance</h2>
         <p class="lead">
           Operating legally protects your investment. We guide you step-by-step through the municipal processes, preparing your documents and layout plans before health and fire inspectors visit.
         </p>
@@ -674,7 +298,7 @@
         <div class="journey-card">
           <span class="journey-num">MODULE 11</span>
           <h4>Turnkey Support & Next Steps</h4>
-          <p>Bringing all pieces together with WOSC: turnkey package delivery, installation, opening day support, and membership savings.</p>
+          <p>Bringing all pieces together with WOSC: turnkey package delivery, installation, opening day support, and rent-to-own options on your machines.</p>
         </div>
         <div class="journey-card" style="background: var(--cream-card); border: 2px dashed var(--copper); display: flex; flex-direction: column; justify-content: center;">
           <span class="journey-num" style="color: var(--navy);">START TODAY</span>
@@ -686,56 +310,36 @@
     </section>
 
     <!-- Section 4: Turnkey Partner Support -->
-    <section class="section section-dark" id="turnkey">
-      <div class="wrap">
+    <section class="vis is-tint" id="turnkey">
+      <div class="vis-head vis-edge">
         <span class="kicker">Your End-to-End Café Partner</span>
-        <h2>How WOSC Delivers Your Café Turnkey</h2>
-        <p class="lead">
-          You don’t have to piece together five different contractors, machine importers, and software consultants. We manage the setup together under one roof.
-        </p>
-
-        <div class="turnkey-grid">
-          <div class="turnkey-item">
-            <h4>1. Machinery & Water</h4>
-            <p>Direct supply, installation, and bench calibration of commercial espresso machines (Wega Rover), grinders, and multi-stage water filtration.</p>
-          </div>
-          <div class="turnkey-item">
-            <h4>2. Layout & Compliance</h4>
-            <p>Bar workflow design, drafting your 1:50 scale CoA layout plan, and pre-inspection readiness audits for City Health.</p>
-          </div>
-          <div class="turnkey-item">
-            <h4>3. Odoo POS Integration</h4>
-            <p>End-to-end POS implementation: floor plans, modifier buttons, payment card integration, real-time recipe-based stock deductions.</p>
-          </div>
-          <div class="turnkey-item">
-            <h4>4. Staff & Barista Academy</h4>
-            <p>Hands-on barista training at our showroom and on-site: extraction theory, milk texturing speed, and food hygiene compliance.</p>
-          </div>
-        </div>
-
-        <div class="btn-group" style="margin-top: 40px;">
-          <a class="btn btn-light" href="wosc-contact-notes.html">Book a Free Discovery Consultation</a>
-          <a class="btn btn-copper" href="wosc-machine-shop-concept.html">View Commercial Equipment Catalog</a>
-        </div>
+        <h2>How WOSC delivers your café, turnkey</h2>
+        <p>One partner for machines, layout, point of sale and training, instead of five separate contractors.</p>
+      </div>
+      <div class="vis-strip vis-edge">
+          <figure><img src="assets/7b71d8846d9e681b76a7.jpg" alt="A commercial espresso machine with cups stacked on top" loading="lazy"><span class="vis-step">Step 01</span><h3>Machinery & Water</h3><p>Direct supply, installation, and bench calibration of commercial espresso machines (Wega Rover), grinders, and multi-stage water filtration.</p></figure>
+          <figure><div class="vis-ph" role="img" aria-label="Photo needed: A café floor plan on the counter"><b>Photo needed</b><span>A café floor plan on the counter</span></div><span class="vis-step">Step 02</span><h3>Layout & Compliance</h3><p>Bar workflow design, drafting your 1:50 scale CoA layout plan, and pre-inspection readiness audits for City Health.</p></figure>
+          <figure><div class="vis-ph" role="img" aria-label="Photo needed: The point of sale at a café counter"><b>Photo needed</b><span>The point of sale at a café counter</span></div><span class="vis-step">Step 03</span><h3>Odoo POS Integration</h3><p>End-to-end POS implementation: floor plans, modifier buttons, payment card integration, real-time recipe-based stock deductions.</p></figure>
+          <figure><img src="assets/8dba429ae9ed811ac8ec.jpg" alt="A barista training two people at the brew bar" loading="lazy"><span class="vis-step">Step 04</span><h3>Staff & Barista Academy</h3><p>Hands-on barista training at our showroom and on-site: extraction theory, milk texturing speed, and food hygiene compliance. <strong class="to-confirm">* To be confirmed with WOSC</strong></p></figure>
+      </div>
+      <div class="btn-group vis-edge" style="margin-top:32px">
+        <a class="btn btn-primary" href="wosc-contact-notes.html">Book a Free Discovery Consultation</a>
+        <a class="btn btn-secondary" href="wosc-machine-shop-concept.html">View Commercial Equipment</a>
       </div>
     </section>
 
-    <!-- Section 5: Supplier Membership Program Extension -->
+    <!-- Section 5: Rent-to-own on machines -->
     <section class="section wrap">
       <div class="membership-banner">
         <div>
-          <span class="kicker">Ongoing Supply & Machine Support</span>
-          <h3 style="font-size: 28px; margin-bottom: 12px; color: var(--navy);">WOSC Café Supplier Membership</h3>
+          <span class="kicker">Opening Budget · Commercial Machines</span>
+          <h3 style="font-size: 28px; margin-bottom: 12px; color: var(--navy);">Rent-to-Own Your Café Machines</h3>
           <p style="font-size: 15px; color: var(--espresso); line-height: 1.6;">
-            Continue saving after opening day. Join our <strong>Retail (5% discount)</strong> or <strong>Wholesale (10% discount)</strong> membership program for preferential rates on freshly roasted beans, alternative milks, cups, syrups, and commercial machinery.
+            Keep cash free for your fit-out and first stock. Our espresso and bean-to-cup machines can be paid off over 6 weeks, 6 months, 12 months or 60 months, and each machine page shows the amount for every term.
           </p>
-          <div style="display: flex; gap: 20px; margin-top: 18px; font-size: 13.5px; font-weight: 600; color: var(--copper);">
-            <span>✓ Retail: R299/mo or R2,990/yr</span>
-            <span>✓ Wholesale: R499/mo or R4,990/yr</span>
-          </div>
         </div>
         <div style="text-align: right;">
-          <a class="btn btn-primary" href="wosc-membership.html">View Membership Benefits ↗</a>
+          <a class="btn btn-primary" href="wosc-machine-shop-concept.html">See Machine Rent-to-Own Prices ↗</a>
         </div>
       </div>
     </section>
@@ -772,8 +376,8 @@
     <nav aria-label="Turnkey Café & B2B">
       <h3>Turnkey Café & B2B</h3>
       <a href="wosc-cafe-launch.html">Start a Café (Turnkey Launch)</a>
+      <a href="wosc-training-notes.html">Barista Training</a>
       <a href="wosc-learning.html">Café Launch eLearning (11 Modules)</a>
-      <a href="wosc-membership.html">Supplier Membership (5–10% Off)</a>
       <a href="wosc-business.html">Wholesale Coffee Supply</a>
       <a href="wosc-partner-events-notes.html">Venue Hire & Partner Events</a>
       <a href="wosc-events-notes.html">Coffee Events</a>

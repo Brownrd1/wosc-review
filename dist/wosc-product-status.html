@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>WOSC · Product Page Status</title>
+  <link rel="stylesheet" href="assets/wosc-unified-theme.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Alex+Brush&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"><link rel="stylesheet" href="assets/wosc-design-system.css?v=2026-12-08n">
+</head>
+<body class="ds"><div class="concept-banner" role="note"><strong>Concept preview</strong> · Photos are reference or AI-generated images, and some names, prices and ratings are placeholders until WOSC confirms them.</div>
+<header class="site-header refined-header">
+  <a class="header-logo" href="wosc-homepage-concept.html" aria-label="WOSC homepage">
+    <span class="crest-crop">
+      <img class="wosc-logo" src="assets/005d890fd06a3dedd20b.png" alt="WOSC Crest" width="297" height="321">
+    </span>
+    <span class="header-title">WOSC</span>
+  </a>
+  <nav class="header-main-nav" aria-label="Main navigation">
+    <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-training-notes.html">Barista Training</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
+  </nav>
+  <div class="header-account-nav" aria-label="Account and cart">
+    <a href="wosc-account-notes.html">My Account</a>
+    <a class="cart-link" href="wosc-basket-notes.html">Cart <span class="cart-count">0</span></a>
+    <a class="header-cta-btn" href="wosc-contact-notes.html">Book Consultation</a>
+  </div>
+  <details class="header-mobile-menu">
+    <summary><span class="menu-lines" aria-hidden="true"></span>Menu</summary>
+    <nav aria-label="Mobile navigation">
+      <a href="wosc-shop-concept.html">Shop</a><a href="wosc-machine-shop-concept.html">Commercial Hardware</a><a href="wosc-our-roasts-notes.html">Our Roasts</a><a href="wosc-cafe-launch.html">Start a Café</a><a href="wosc-training-notes.html">Barista Training</a><a href="wosc-business.html">Wholesale</a><a href="wosc-showroom-notes.html">Showroom</a>
+      <a href="wosc-account-notes.html" style="margin-top:8px; font-weight:bold;">My Account</a>
+      <a href="wosc-basket-notes.html" style="font-weight:bold;">Cart</a>
+      <a href="wosc-contact-notes.html" style="font-weight:bold; color:var(--copper);">Book Consultation ↗</a>
+    </nav>
+  </details>
+</header>
+
+  <main class="status-page">
+  <h1>Product Page Status</h1>
+  <p>Internal list, not for customers. It shows which product pages are ready for the owner to approve and what is still missing on the others.</p>
+  <p class="status-site"><strong>Affects every page, so ask once:</strong> real delivery times and returns terms; and whether the flavour intensity numbers on coffee (our 1 to 5 reading of "body") are right.</p>
+  <p id="status-count"></p>
+  <div id="status-list"></div>
+</main>
+<script src="assets/product-templates.js?v=2026-12-08c"></script>
+<script>
+(function(){
+  const machine = ['sanremo-zoe-2gr','mythos-phoenix-2gr-gas','mythos-phoenix-2gr','mythos-titan-2gr','casadio-nettuno','ceado-rev-titan','hey-cafe-buddy-grinder','cinoart-pt2-tamper','percolator-15lt','shg902-blender','ipak-versatile-pro','grinder-cleaner-pellets','lebrew-burrs','lebrew-roast-see-next','lebrew-roast-see-fusion','lebrew-brewmaster-thermo','vacuum-pump-flask-2-2lt-s-steel','vacuum-pump-flask-3-5lt-s-steel','stainless-steel-blind-filter','wega-rover','mythos-iris-machine','flojet-dispensing-system','espresso-puk-screen','dosing-ring','coffee-filters-1-pk-of-250-each','brush-grouphead-each','tamper-matts','coffee-distributor','tamper','macaron-tamper-distributor','caffenu-detergents'];
+  const all = window.WOSC_STATUS, names = window.WOSC_LEVELS;
+  document.querySelector('#status-count').innerHTML = Object.keys(names).map(k => '<strong>' + all.filter(x => x.level === k).length + '</strong> ' + names[k].toLowerCase()).join(' · ') + ' · ' + all.length + ' products';
+  document.querySelector('#status-list').innerHTML = Object.keys(names).map(k => '<h2>' + names[k] + '</h2><table class="spec-table"><tbody>' +
+    all.filter(x => x.level === k).sort((a, b) => a.name.localeCompare(b.name)).map(x => '<tr><th><a href="' + (machine.includes(x.id) ? 'wosc-machine-product-concept.html' : 'wosc-retail-product-concept.html') + '?product=' + x.id + '">' + x.name + '</a><small>' + x.template + '</small></th><td>' +
+      (x.ask.concat(x.note.map(n => '<em>Worth checking: ' + n + '</em>')).join('<br>') || 'Nothing missing. Needs the owner’s approval.') + '</td></tr>').join('') + '</tbody></table>').join('');
+})();
+</script>
+<footer class="site-footer wosc-footer">
+  <div class="footer-top">
+    <div>
+      <p class="footer-kicker">A WORLD WORTH EXPLORING</p>
+      <h2>Good coffee.<br>Better connections.</h2>
+    </div>
+    <div class="footer-news">
+      <h3>A little WOSC in your inbox.</h3>
+      <p>Coffee discoveries, upcoming tasting experiences and the next chapter of our Cape Town showroom.</p>
+      <a href="wosc-newsletter-notes.html">Keep Me in the Loop ↗</a>
+    </div>
+  </div>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="footer-wordmark" href="wosc-homepage-concept.html">WOSC<span>World of Speciality Coffee</span></a>
+      <p>Coffee to enjoy. Machines to explore.<br>Experiences to share.</p>
+      <p class="footer-location">Marine Drive, Cape Town, South Africa</p>
+      <a class="footer-talk" href="wosc-contact-notes.html">Let’s Talk Coffee ↗</a>
+    </div>
+    <nav aria-label="Shop & Discover">
+      <h3>Shop & Discover</h3>
+      <a href="wosc-shop-concept.html">Retail Coffee Shop</a>
+      <a href="wosc-our-roasts-notes.html">Our Signature Roasts</a>
+      <a href="wosc-machine-shop-concept.html">Commercial Machines & Parts</a>
+      <a href="wosc-equipment-services.html">Equipment Servicing & Warranty</a>
+      <a href="wosc-showroom-notes.html">Marine Drive Showroom</a>
+    </nav>
+    <nav aria-label="Turnkey Café & B2B">
+      <h3>Turnkey Café & B2B</h3>
+      <a href="wosc-cafe-launch.html">Start a Café (Turnkey Launch)</a>
+      <a href="wosc-training-notes.html">Barista Training</a>
+      <a href="wosc-learning.html">Café Launch eLearning (11 Modules)</a>
+      <a href="wosc-business.html">Wholesale Coffee Supply</a>
+      <a href="wosc-partner-events-notes.html">Venue Hire & Partner Events</a>
+      <a href="wosc-events-notes.html">Coffee Events</a>
+    </nav>
+    <nav aria-label="Customer Care">
+      <h3>Customer Care</h3>
+      <a href="wosc-delivery-notes.html">Delivery & Collection</a>
+      <a href="wosc-returns-notes.html">Returns & Refunds</a>
+      <a href="wosc-warranty-notes.html">Warranty & Servicing</a>
+      <a href="wosc-faq-notes.html">Frequently Asked Questions</a>
+      <a href="wosc-account-notes.html">My Account</a>
+      <a href="wosc-basket-notes.html">Cart & Checkout</a>
+      <a href="wosc-about-notes.html">About WOSC</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 WOSC · World of Speciality Coffee (Pty) Ltd · Cape Town, South Africa</span>
+    <nav aria-label="Legal and privacy">
+      <a href="wosc-privacy-notes.html">Privacy Policy</a>
+      <a href="wosc-terms-notes.html">Terms & Conditions</a>
+      <a href="wosc-cookies-notes.html">Cookie Policy</a>
+      <a href="review-notes.html">Review Dashboard</a>
+    </nav>
+    <a href="#" class="footer-back" style="color:var(--copper-gold);">Back to top ↑</a>
+  </div>
+</footer>
+</body>
+</html>
