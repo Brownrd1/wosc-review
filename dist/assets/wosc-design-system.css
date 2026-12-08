@@ -623,3 +623,17 @@ html body.ds.ds.ds.ds strong.to-confirm{display:inline-block;margin-top:6px;padd
 
 html body.ds .service-cards a.is-featured>img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 14px;display:block}
 html body.ds.ds.ds section.callout.train-cta{padding:56px max(24px,calc((100% - 1296px)/2))!important;margin:0!important;max-width:none!important;text-align:left}
+
+/* starter bundles on the equipment page */
+html body.ds .starter-bundles{margin:48px 0}
+html body.ds .starter-bundles h2{margin:0 0 8px}
+html body.ds .bundle-note{margin:0 0 20px;font-size:14px;color:var(--ds-ink)}
+html body.ds .bundle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+html body.ds .bundle-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--ds-line);border-top:3px solid var(--ds-indigo);border-radius:4px;padding:24px}
+html body.ds .bundle-card h3{margin:0 0 4px;font-size:19px}
+html body.ds .bundle-who{margin:0 0 12px;font-size:14px}
+html body.ds .bundle-card ul{margin:0 0 12px;padding-left:18px;font-size:14px;line-height:1.7}
+html body.ds .bundle-extra{margin:0 0 12px;font-size:14px}
+html body.ds .bundle-total{margin:auto 0 2px;padding-top:12px;border-top:1px solid var(--ds-line);font-size:22px;font-weight:800;color:var(--ds-indigo)}
+html body.ds .bundle-rent{margin:0 0 4px;font-size:13px}
+html body.ds .bundle-card .btn{margin-top:12px;text-align:center}
